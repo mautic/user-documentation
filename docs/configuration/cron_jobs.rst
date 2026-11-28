@@ -326,6 +326,40 @@ Command parameters:
 
 - ``--min-contact-id`` and ``--max-contact-id`` allows the separation of Email sending by smaller chunks, by specifying contact ID ranges. If those ranges won't overlap, this allows you to run several broadcast commands in parallel.
 
+.. _broadcast send cursor:
+
+Speed up sends to large Segments
+********************************
+
+By default, each run of ``mautic:broadcasts:send`` looks for the next Contacts to send to, starting from the lowest Contact ID in the Segment. On a large Segment, every run reads past all the Contacts that already received the Email, so runs get slower as the send goes on and can overload the database.
+
+To keep each run fast, turn on the send cursor by adding the following option to your ``config/local.php`` file:
+
+.. code-block:: php
+
+    'email_broadcast_cursor_enabled' => true,
+
+With the send cursor on, Mautic stores in its cache the highest Contact ID it has sent the Email to in each Segment. The next run continues from the Contact after that ID. If you split the send with ``--thread-id`` and ``--max-threads``, each thread keeps its own cursor.
+
+The send cursor only applies to runs of the command that use ``--batch`` and don't use ``--min-contact-id`` or ``--max-contact-id``. Sends you start from the Mautic interface or through the API don't use it.
+
+Some Contacts that still need the Email have a lower ID than the cursor, such as Contacts added to the Segment later or Contacts whose send failed. Mautic reaches them when it reads the Segment again from the lowest Contact ID. For each cursor, Mautic does this:
+
+* once per interval, every 300 seconds by default
+* on the next run after a run reaches the end of the Segment
+* on every run within one interval of the Email's deactivation date
+
+To change the interval, set it in seconds in your ``config/local.php`` file:
+
+.. code-block:: php
+
+    'email_broadcast_cursor_rescan_interval' => 600,
+
+While the send cursor is on, keep the following in mind:
+
+* To end a send without leaving Contacts behind, set a deactivation date at least one interval ahead rather than deactivating the Email right away.
+* The command's progress bar doesn't show the total number of Contacts.
+
 .. _determine ab test winner:
 
 .. vale off
