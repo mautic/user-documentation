@@ -528,6 +528,39 @@ How to track links in Emails
 
 Mautic tracks clicks of each link in an Email, with the stats displayed at the bottom of each Email detail view under the Click Counts tab.
 
+.. vale off
+
+How to collect link scanner diagnostics
+=======================================
+
+.. vale on
+
+Corporate Email security gateways, such as Microsoft Defender Safe Links, open Emails and follow their links before the recipient sees them. Mautic can count these requests as real opens and clicks, and they can trigger Campaign decisions. Bot detection doesn't catch every scanner. To help design better detection, you can turn on scanner diagnostics. Mautic then records anonymous data about how requests reach your Emails, so you can study scanner behavior on your instance.
+
+Scanner diagnostics don't block or ignore any request. Your open and click statistics, Campaign decisions, and Contact activity stay the same whether diagnostics are on or off.
+
+Scanner diagnostics are off by default. To turn them on, add the following parameter to your ``config/local.php`` file, then clear the cache:
+
+.. code-block:: php
+
+   'email_scanner_diagnostics_enabled' => true,
+
+When you turn on scanner diagnostics and set **Append tracking pixel into Email body?** to **Yes**, Mautic adds a hidden link at the end of each HTML Email it sends, after the tracking pixel. Recipients can't see or select the link, but link scanners follow every link in an Email, so a request to it strongly suggests a scanner. The link opens ``/email/check/{hash}`` on your Mautic instance and returns an empty page. A request to it doesn't count as an open or a click, and doesn't appear in the Contact's activity. Mautic leaves the link out of the plain text version of the Email and out of the browser view that the ``{webview_url}`` token opens.
+
+Mautic stores a record in the ``email_scanner_diagnostics`` database table for each request to the hidden link, each tracked link click, and each tracking pixel load. Each record contains:
+
+* The type of request - ``honeypot`` for the hidden link, ``click``, or ``open``
+* The Email and the number of seconds between sending the Email and the request
+* A hash of the IP address and its network prefix - ``/24`` for IPv4 and ``/48`` for IPv6 addresses
+* The ``User-Agent`` header and a fixed list of other request headers, such as ``Accept``, ``Accept-Language``, and the ``Sec-Fetch-*`` headers
+* Whether the request used a secure connection and whether Mautic's bot detection flagged it
+
+The records don't contain a Contact ID or the full IP address. Mautic only records requests that it would track anyway, so it skips requests that :ref:`Automatic tracking filtering<automatic tracking filtering>` excludes, and requests from Contacts who turned off activity tracking. If you set **Anonymize IP** to **Yes** in the Tracking settings, Mautic doesn't record any diagnostics.
+
+To delete old records, run the ``mautic:maintenance:cleanup`` command. It removes diagnostic records older than the number of days you set with ``--days-old``, together with the other data it cleans up. See :ref:`Clean up old data cron job<clean up old data cron job>`.
+
+To stop collecting data, set ``email_scanner_diagnostics_enabled`` to ``false`` and clear the cache. Emails you send afterward don't contain the hidden link, and Mautic stops adding records.
+
 
 Form settings
 *************
