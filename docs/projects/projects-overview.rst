@@ -225,7 +225,7 @@ Use **Quick filters** on the Projects list to narrow it to the Projects you own 
 
    |
 
-#. Select one or more filters from the following table.
+#. Select one or more filters in the **Ownership** or **Associated resources** section.
 #. Click **Apply selected**.
 
    .. image:: images/projects-quick-filters-options.png
