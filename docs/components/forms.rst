@@ -189,8 +189,6 @@ To add a new field to your Form:
 
    - **Slider** - This field provides an interactive slider control that allows visitors to select a numeric value from a predefined range by dragging a handle along a track. The slider displays the minimum and maximum values at each end and shows the current selected value as the visitor moves the handle.
 
-   - **Social login** - This allows the visitor to connect their Twitter, Facebook or LinkedIn profiles with their Contact record. You must configure the Plugin for the social network before using this field.
-
    - **Text: Short answer** - This field shows a text box with 255 characters available. Common uses include specifying the visitor's first name, last name, city, and so forth.
 
    - **Text: Paragraph** - Similar to the text field, but without the 255 character limitation. The text area field has a character limit of 65,535 characters.
@@ -504,12 +502,41 @@ You can style the message itself as you like, and you can click to insert the su
 
 .. vale off
 
+Finding Forms with Form actions
+===============================
+
+.. vale on
+
+To review which Forms change Contacts or send notifications when someone submits them, filter the Forms list to Forms with Form actions.
+
+#. Go to **Components > Forms**.
+#. Click the **Quick filters** funnel icon next to the search box. The **Others** group contains **With actions**.
+#. Select **With actions** and click **Apply selected**.
+
+   .. image:: images/forms/forms_quick_filters_with_actions.png
+      :width: 600
+      :alt: Forms list with the Quick filters panel open, and the Quick filters icon, the With actions option, and the Apply selected button highlighted
+
+   Mautic adds the ``has:actions`` search filter to the search box and lists only Forms with at least one Form action.
+
+   .. image:: images/forms/forms_list_has_actions_filter.png
+      :width: 600
+      :alt: Forms list with has:actions in the search box, listing only the two Forms that have Form actions
+
+You can also type ``has:actions`` in the search box and combine it with other search filters. For the other Forms search filters, such as ``is:expired``, ``is:pending``, and ``has:results``, see :ref:`Forms search filters <Forms search filters>`.
+
+.. vale off
+
 Adding Forms to Pages
 *********************
 
 .. vale on
 
 There are several ways to add your Mautic Forms to Landing Pages or Websites.
+
+.. note::
+
+   If you add a Form to a website outside your Mautic instance, add the website's domain to **Valid Domains** in the :ref:`CORS settings <CORS Settings>`. After a submission, Mautic checks the return URL, which is usually the address where the visitor filled in the Form. Mautic only sends the Contact back to that URL when it's a relative URL, a URL on your Mautic site, or a URL on a domain listed in **Valid Domains**, even if you set **Restrict Domains** to **No**. Otherwise, Mautic ignores the return URL, so the submission records only the referrer URL from the visitor's browser. If Mautic ignores the return URL, the Form's **Successful Submit Action** is **Remain at Form**, and the Form submits without Mautic's JavaScript, Mautic shows a 'Thank you!' message in Mautic instead of returning the Contact to your website. This doesn't affect the **Redirect URL** action, which always sends the Contact to the URL you set.
 
 .. vale off
 
