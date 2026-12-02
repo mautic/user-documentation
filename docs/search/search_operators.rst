@@ -175,12 +175,32 @@ The list then shows only the Webhooks subscribed to at least one event of that t
 
 .. vale off
 
-* **Company** - **Company Create/Update Event**, **Company Deleted Event**, and **Contact Company Subscription Change Event**
-* **Contact** - **Contact Identified Event**, **Contact Updated Event**, **Contact Points Changed Event**, **Contact Deleted Event**, **Contact Channel Subscription Change Event**, and **Contact Segment Membership Change Event**
-* **Email** - **Email Send Event** and **Email Open Event**
-* **Form** - **Form Submit Event**
-* **Page** - **Page Hit Event**
-* **Text message** - **Text Send Event**
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Event type
+     - Webhook Events
+   * - **Company**
+     - * Company Create/Update Event
+       * Company Deleted Event
+       * Contact Company Subscription Change Event
+   * - **Contact**
+     - * Contact Identified Event
+       * Contact Updated Event
+       * Contact Points Changed Event
+       * Contact Deleted Event
+       * Contact Channel Subscription Change Event
+       * Contact Segment Membership Change Event
+   * - **Email**
+     - * Email Send Event
+       * Email Open Event
+   * - **Form**
+     - * Form Submit Event
+   * - **Page**
+     - * Page Hit Event
+   * - **Text message**
+     - * Text Send Event
 
 .. vale on
 
