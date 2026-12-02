@@ -728,7 +728,9 @@ A Contact can turn off tracking in the :doc:`Preference Center</contacts/prefere
 * Mautic expires the ``mautic_device_id``, ``mtc_id``, and ``mautic_referer_id`` cookies right away.
 * Mautic removes the tracking ID from each of the Contact's devices, so a device ID that the browser keeps in local storage or in an old cookie no longer identifies the Contact.
 
-While tracking is off, Mautic doesn't write tracking cookies for the Contact, and the tracking script gets no Contact ID or device ID back. This also applies when a tracked link in an Email identifies the Contact. The link still opens. If your website loads the tracking script, Mautic tracks the browser as a new anonymous visitor.
+While tracking is off, Mautic doesn't give the Contact's devices a tracking ID or write tracking cookies for the Contact. The tracking script gets no Contact ID or device ID back, including when it loads Dynamic Content for the Contact. This also applies when a tracked link in an Email identifies the Contact. The link still opens. If your website loads the tracking script, Mautic tracks the browser as a new anonymous visitor.
+
+When the Contact downloads an Asset while tracking is off, the download adds to the Asset's **Total downloads** but not to its **Unique downloads**, because Mautic has no tracking ID to tell whether the browser downloaded the Asset before.
 
 If the Contact selects **Yes** again later, Mautic tracks them with new identifiers. It doesn't restore the old ones.
 
