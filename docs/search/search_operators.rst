@@ -8,14 +8,13 @@ Searching Mautic
 Search operators and filters
 ****************************
 
-Mautic offers a variety of search operators and filters for drilling down into relevant resources. You can find the available search filters and operators by clicking on the button with a question mark next to the search input.
+Mautic offers a variety of search operators and filters for drilling down into relevant resources. To filter a list view, type a search filter in the search box, or use the filter dropdown and the **Quick filters** button next to it. The following sections describe the available search filters and operators.
 
-The search filters for that entity aren't available if such a button is missing.
-
-.. image:: images/contacts-search.png
+.. image:: images/contacts-list-search-filters.png
    :align: center
-   :alt: Mautic Contact search
-   
+   :alt: Contacts list toolbar with the filter dropdown, search box, and Quick filters button highlighted
+   :width: 600
+
 |
 
 Mautic also has a 'global search' feature. In the top left-hand corner, click the magnifying glass icon next to the Mautic logo/notifications icon. This opens a search input where you can search across multiple different entities.
@@ -117,6 +116,57 @@ The list then shows only the Webhooks subscribed to at least one event of that t
 
 Each event type adds an ``event:`` search filter to the search box, such as ``event:email``. If you select more than one event type, the list shows only the Webhooks subscribed to all of them. To show Webhooks subscribed to any of several event types, type the event types separated by commas, for example ``event:email,form``. To exclude Webhooks subscribed to an event type, add an exclamation mark, for example ``!event:email``.
 
+.. vale off
+
+Filter Segments and Emails by type
+==================================
+
+.. vale on
+
+Use the type quick filters to show only one kind of Segment or Email, for example to review the Segments you maintain by hand or the Emails that Campaigns and Forms send.
+
+To filter a list by type:
+
+#. Open the **Segments** or **Emails** list view.
+#. Next to the search box, click the **Quick filters** button.
+#. Select a type:
+
+   .. vale off
+
+   * On the Segments list, under **Segment type**, select **Dynamic segment** or **Static segment**.
+   * On the Emails list, under **Type**, select **Segment emails** or **Triggered emails**.
+
+   .. vale on
+
+#. Click **Apply selected**.
+
+   .. vale off
+
+   |
+
+   .. image:: images/segments-quick-filters-type.png
+      :align: center
+      :alt: Quick filters popover on the Segments list with Dynamic segment selected under Segment type and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+   .. image:: images/emails-quick-filters-type.png
+      :align: center
+      :alt: Quick filters popover on the Emails list with Segment emails selected under Type and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+   .. vale on
+
+Each type adds a search filter to the search box, so you can also type it directly:
+
+* ``is:dynamic`` shows Segments that have filters, so Mautic adds and removes Contacts automatically.
+* ``is:static`` shows Segments without filters, where Contacts only change when you add or remove them manually.
+* ``is:segment`` shows Segment Emails.
+* ``is:triggered`` shows Triggered Emails.
+
 Search operators
 ================
 
@@ -146,6 +196,7 @@ Contacts search filters
     
     is:anonymous
     is:unowned
+    is:unsegmented (Contacts that aren't in any Segment)
     is:mine
     email:*
     segment:{segment_alias}
@@ -197,6 +248,8 @@ Segments search filters
 
     ids:ID1,ID2 (comma separated IDs, no spaces)
     is:global
+    is:dynamic
+    is:static
     name:*
     category:category-alias
 
@@ -222,10 +275,22 @@ Forms search filters
     is:mine
     is:published
     is:unpublished
+    is:expired
+    is:pending
     has:results
+    has:actions
     name:*
     is:uncategorized
     category:{category alias}
+
+The Form status and content filters match these Forms:
+
+.. vale off
+
+* ``is:expired`` - active Forms whose **Deactivate at (date/time)** has passed.
+* ``is:pending`` - active Forms whose **Activate at (date/time)** is still in the future.
+* ``has:results`` - Forms with at least one submission.
+* ``has:actions`` - Forms with at least one Form action, such as sending an Email or adding the Contact to a Segment.
 
 .. vale off
 
@@ -273,6 +338,8 @@ Emails search filters
     is:unpublished
     is:mine
     is:uncategorized
+    is:segment
+    is:triggered
     category:{category alias}
     lang:{lang code}
 
@@ -299,6 +366,9 @@ Manage actions search filters
     is:mine
     is:uncategorized
     category:{category alias}
+    type:gain (actions that add Points)
+    type:loss (actions that deduct Points)
+    is:repeatable
 
 Manage triggers search filters
 ------------------------------
@@ -334,8 +404,7 @@ Reports search filters
     is:unpublished
     is:mine
     is:scheduled
-    Categories
-    ids:ID1,ID2 (comma separated IDs, no spaces) is:published is:unpublished
+    source:{data source}
 
 Users search filters
 --------------------
