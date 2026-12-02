@@ -223,6 +223,7 @@ Segments search filters
     is:global
     is:dynamic
     is:static
+    is:preference
     name:*
     category:category-alias
 
