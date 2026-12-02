@@ -8,14 +8,13 @@ Searching Mautic
 Search operators and filters
 ****************************
 
-Mautic offers a variety of search operators and filters for drilling down into relevant resources. You can find the available search filters and operators by clicking on the button with a question mark next to the search input.
+Mautic offers a variety of search operators and filters for drilling down into relevant resources. To filter a list view, type a search filter in the search box, or use the filter dropdown and the **Quick filters** button next to it. The following sections describe the available search filters and operators.
 
-The search filters for that entity aren't available if such a button is missing.
-
-.. image:: images/contacts-search.png
+.. image:: images/contacts-list-search-filters.png
    :align: center
-   :alt: Mautic Contact search
-   
+   :alt: Contacts list toolbar with the filter dropdown, search box, and Quick filters button highlighted
+   :width: 600
+
 |
 
 Mautic also has a 'global search' feature. In the top left-hand corner, click the magnifying glass icon next to the Mautic logo/notifications icon. This opens a search input where you can search across multiple different entities.
@@ -119,9 +118,12 @@ Contacts search filters
     
     is:anonymous
     is:unowned
+    is:unsegmented (Contacts that aren't in any Segment)
     is:mine
     email:*
     segment:{segment_alias}
+    segment_source:manually_added (use with segment:{segment_alias})
+    segment_source:filter_added (use with segment:{segment_alias})
     name:*
     company:*
     owner:*
@@ -135,6 +137,10 @@ Contacts search filters
     email_read:EMAIL_ID
     email_queued:EMAIL_ID
     email_pending:EMAIL_ID
+
+.. note::
+
+   The ``segment_source`` filter finds Contacts by how they joined a Segment, so it only works together with a ``segment`` filter. For example, ``segment:newsletter segment_source:manually_added`` returns the Contacts added to the ``newsletter`` Segment manually, and ``segment:newsletter segment_source:filter_added`` returns the ones that Mautic added because they match the Segment's filters. On its own, ``segment_source`` returns no Contacts.
 
 Custom Fields search filters
 ----------------------------
@@ -153,6 +159,7 @@ Companies search filters
     is:published
     is:unpublished
     is:mine
+    is:unowned
     is:uncategorized
     category:{category alias}
 
