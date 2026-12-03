@@ -508,7 +508,7 @@ Use **Send tests to me** to review several Emails without opening each one. Maut
 
    |
 
-#. Open the **Options** menu and select **Send tests to me**.
+#. In the selection bar at the top of the table, click the three-dots icon to open the **Options** menu, then select **Send tests to me**.
 
    |
 
@@ -518,7 +518,7 @@ Use **Send tests to me** to review several Emails without opening each one. Maut
 
    |
 
-#. In the confirmation dialog, review the destination address, then select **Send tests to me**.
+#. In the confirmation dialog, review the destination address, then click **Send tests to me**.
 
    |
 
@@ -528,7 +528,7 @@ Use **Send tests to me** to review several Emails without opening each one. Maut
 
    |
 
-Mautic shows how many tests it sent and to which address, for example '2 test emails were sent to admin@example.com.' If a test fails to send, Mautic names the Email in an error message, for example 'A test of “Welcome Email” could not be sent.'
+Mautic shows how many tests it sent and to which address, for example, '2 test emails were sent to admin@example.com.' If a test fails to send, Mautic names the Email in an error message, such as 'A test of “Welcome Email” could not be sent.'
 
 .. vale on
 
@@ -536,7 +536,7 @@ Mautic doesn't send tests of Emails that your Role doesn't allow you to view.
 
 .. note::
 
-   Test Emails go to a Mautic User rather than a Contact, so trackable links and the unsubscribe link behave differently. See :ref:`Email link tracking` and :ref:`Unsubscribe link doesn't work` for details.
+   Test Emails go to a Mautic User rather than a Contact, so trackable links and the unsubscribe link behave differently. See :ref:`Email link tracking` and :ref:`Unsubscribe link doesn't work` sections for details.
 
 .. vale off
 
