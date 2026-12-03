@@ -530,9 +530,9 @@ Use **Send tests to me** to review several Emails without opening each one. Maut
 
 Mautic shows how many tests it sent and to which address, for example, '2 test emails were sent to admin@example.com.' If a test fails to send, Mautic names the Email in an error message, such as 'A test of “Welcome Email” could not be sent.'
 
-.. vale on
+If your Role doesn't allow you to view a selected Email, Mautic doesn't send its test and shows the error 'You do not have access to the requested area/action.' If Mautic can't find a selected Email, it shows the error 'No email with an id of {id} was found!' In both cases, Mautic still sends tests of the other selected Emails.
 
-Mautic doesn't send tests of Emails that your Role doesn't allow you to view.
+.. vale on
 
 .. note::
 
