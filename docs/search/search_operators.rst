@@ -140,6 +140,72 @@ Each type adds a search filter to the search box, so you can also type it direct
 * ``is:segment`` shows Segment Emails.
 * ``is:triggered`` shows Triggered Emails.
 
+Filter Webhooks by event type
+=============================
+
+Filter the Webhooks list by event type to find the Webhooks that send a specific kind of activity, such as Email opens or Form submissions.
+
+To filter Webhooks by event type:
+
+#. Click the settings wheel in the top right corner and select **Webhooks**.
+
+   |
+
+   .. image:: images/webhooks-quick-filters-button.png
+      :align: center
+      :alt: Settings menu open from the settings wheel in the top right corner, with the settings wheel and the Webhooks item highlighted
+      :width: 300
+
+   |
+
+#. Next to the search box, click the **Quick filters** button. The popover that opens includes the **Event type** group.
+#. Under **Event type**, select an event type.
+#. Click **Apply selected**.
+
+   |
+
+   .. image:: images/webhooks-quick-filters-event-type.png
+      :align: center
+      :alt: Quick filters popover on the Webhooks list with the Email event type selected and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+The list then shows only the Webhooks subscribed to at least one event of that type. Each event type covers these options from the **Webhook Events** list that you choose from when you create or edit a Webhook:
+
+.. vale off
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Event type
+     - Webhook Events
+   * - **Company**
+     - * Company Create/Update Event
+       * Company Deleted Event
+       * Contact Company Subscription Change Event
+   * - **Contact**
+     - * Contact Identified Event
+       * Contact Updated Event
+       * Contact Points Changed Event
+       * Contact Deleted Event
+       * Contact Channel Subscription Change Event
+       * Contact Segment Membership Change Event
+   * - **Email**
+     - * Email Send Event
+       * Email Open Event
+   * - **Form**
+     - Form Submit Event
+   * - **Page**
+     - Page Hit Event
+   * - **Text message**
+     - Text Send Event
+
+.. vale on
+
+Each event type adds an ``event:`` search filter to the search box, such as ``event:email``. If you select more than one event type, the list shows only the Webhooks subscribed to all of them. To show Webhooks subscribed to any of several event types, type the event types separated by commas, for example ``event:email,form``. To exclude Webhooks subscribed to an event type, add an exclamation mark, for example ``!event:email``.
+
 Search operators
 ================
 
@@ -430,6 +496,11 @@ Webhooks search filters
     is:unpublished
     is:mine
     is:uncategorized
-    is:prefcenter
+    name:*
     category:{category alias}
-    lang:{lang code}
+    event:company
+    event:lead (or event:contact)
+    event:email
+    event:form
+    event:page
+    event:text-message
