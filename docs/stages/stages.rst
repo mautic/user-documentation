@@ -85,6 +85,18 @@ The **# contacts** column shows a label such as **View 3 Contacts** for each Sta
 
 You can also open the same filtered Contacts list from the Stage's **Options** menu. Click the three-dots icon on the Stage's row and select **View Contacts**.
 
+.. vale off
+
+|
+
+.. image:: images/stage_contact_count.png
+   :align: center
+   :alt: Stages list with the # contacts column highlighted and the Options menu open on a Stage row with View Contacts highlighted
+
+|
+
+.. vale on
+
 What you see depends on your Contact permissions:
 
 .. vale off
@@ -94,7 +106,7 @@ What you see depends on your Contact permissions:
 
 .. vale on
 
-The filtered Contacts list uses the ``stage_id:{Stage ID}`` search filter, which you can also type in the Contacts search box. You can find a Stage's ID in the **ID** column of the Stages list. For more information, see :ref:`Contacts search filters`.
+The filtered Contacts list uses the ``stage_id:STAGE_ID`` search filter, which you can also type in the Contacts search box. Replace ``STAGE_ID`` with the Stage's ID, which you can find in the **ID** column of the Stages list. For more information, see :ref:`Contacts search filters`.
 
 .. vale off
 
