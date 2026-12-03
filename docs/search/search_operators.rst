@@ -8,14 +8,13 @@ Searching Mautic
 Search operators and filters
 ****************************
 
-Mautic offers a variety of search operators and filters for drilling down into relevant resources. You can find the available search filters and operators by clicking on the button with a question mark next to the search input.
+Mautic offers a variety of search operators and filters for drilling down into relevant resources. To filter a list view, type a search filter in the search box, or use the filter dropdown and the **Quick filters** button next to it. The following sections describe the available search filters and operators.
 
-The search filters for that entity aren't available if such a button is missing.
-
-.. image:: images/contacts-search.png
+.. image:: images/contacts-list-search-filters.png
    :align: center
-   :alt: Mautic Contact search
-   
+   :alt: Contacts list toolbar with the filter dropdown, search box, and Quick filters button highlighted
+   :width: 600
+
 |
 
 Mautic also has a 'global search' feature. In the top left-hand corner, click the magnifying glass icon next to the Mautic logo/notifications icon. This opens a search input where you can search across multiple different entities.
@@ -90,6 +89,57 @@ The list then shows only the items assigned to any of the selected Categories. O
 
 Mautic adds a ``category:{category alias}`` search filter to the search box for each Category you select. You can combine the Category filter with the status and ownership quick filters, a typed search, sorting, and pagination. To clear the Category filter, click the **Quick filters** button and click **Reset**. Reset keeps any text in the search box, so clear that text too to show the full list.
 
+.. vale off
+
+Filter Segments and Emails by type
+==================================
+
+.. vale on
+
+Use the type quick filters to show only one kind of Segment or Email, for example to review the Segments you maintain by hand or the Emails that Campaigns and Forms send.
+
+To filter a list by type:
+
+#. Open the **Segments** or **Emails** list view.
+#. Next to the search box, click the **Quick filters** button.
+#. Select a type:
+
+   .. vale off
+
+   * On the Segments list, under **Segment type**, select **Dynamic segment** or **Static segment**.
+   * On the Emails list, under **Type**, select **Segment emails** or **Triggered emails**.
+
+   .. vale on
+
+#. Click **Apply selected**.
+
+   .. vale off
+
+   |
+
+   .. image:: images/segments-quick-filters-type.png
+      :align: center
+      :alt: Quick filters popover on the Segments list with Dynamic segment selected under Segment type and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+   .. image:: images/emails-quick-filters-type.png
+      :align: center
+      :alt: Quick filters popover on the Emails list with Segment emails selected under Type and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+   .. vale on
+
+Each type adds a search filter to the search box, so you can also type it directly:
+
+* ``is:dynamic`` shows Segments that have filters, so Mautic adds and removes Contacts automatically.
+* ``is:static`` shows Segments without filters, where Contacts only change when you add or remove them manually.
+* ``is:segment`` shows Segment Emails.
+* ``is:triggered`` shows Triggered Emails.
+
 Search operators
 ================
 
@@ -119,9 +169,13 @@ Contacts search filters
     
     is:anonymous
     is:unowned
+    is:unsegmented (Contacts that aren't in any Segment)
     is:mine
     email:*
     segment:{segment_alias}
+    segment_source:manually_added (use with segment:{segment_alias})
+    segment_source:filter_added (use with segment:{segment_alias})
+    segment_source:manually_removed (use with segment:{segment_alias})
     name:*
     company:*
     owner:*
@@ -136,6 +190,10 @@ Contacts search filters
     email_queued:EMAIL_ID
     email_pending:EMAIL_ID
 
+.. note::
+
+   The ``segment_source`` filter finds Contacts by how they joined or left a Segment, so it only works together with a ``segment`` filter. For example, ``segment:newsletter segment_source:manually_added`` returns the Contacts added to the ``newsletter`` Segment manually, and ``segment:newsletter segment_source:filter_added`` returns the ones that Mautic added because they match the Segment's filters. ``segment:newsletter segment_source:manually_removed`` returns the Contacts removed from the Segment manually. They aren't Segment members, so ``segment:newsletter`` alone doesn't return them. Without a ``segment`` filter, ``segment_source`` returns no Contacts.
+
 Custom Fields search filters
 ----------------------------
 
@@ -143,6 +201,8 @@ Custom Fields search filters
 
     is:indexed
     is:unique
+    is:systemdefault
+    is:usercreated
 
 Companies search filters
 ------------------------
@@ -153,6 +213,7 @@ Companies search filters
     is:published
     is:unpublished
     is:mine
+    is:unowned
     is:uncategorized
     category:{category alias}
 
@@ -163,6 +224,9 @@ Segments search filters
 
     ids:ID1,ID2 (comma separated IDs, no spaces)
     is:global
+    is:dynamic
+    is:static
+    is:preference
     name:*
     category:category-alias
 
@@ -188,10 +252,22 @@ Forms search filters
     is:mine
     is:published
     is:unpublished
+    is:expired
+    is:pending
     has:results
+    has:actions
     name:*
     is:uncategorized
     category:{category alias}
+
+The Form status and content filters match these Forms:
+
+.. vale off
+
+* ``is:expired`` - active Forms whose **Deactivate at (date/time)** has passed.
+* ``is:pending`` - active Forms whose **Activate at (date/time)** is still in the future.
+* ``has:results`` - Forms with at least one submission.
+* ``has:actions`` - Forms with at least one Form action, such as sending an Email or adding the Contact to a Segment.
 
 .. vale off
 
@@ -239,6 +315,8 @@ Emails search filters
     is:unpublished
     is:mine
     is:uncategorized
+    is:segment
+    is:triggered
     category:{category alias}
     lang:{lang code}
 
@@ -265,6 +343,9 @@ Manage actions search filters
     is:mine
     is:uncategorized
     category:{category alias}
+    type:gain (actions that add Points)
+    type:loss (actions that deduct Points)
+    is:repeatable
 
 Manage triggers search filters
 ------------------------------
@@ -300,8 +381,7 @@ Reports search filters
     is:unpublished
     is:mine
     is:scheduled
-    Categories
-    ids:ID1,ID2 (comma separated IDs, no spaces) is:published is:unpublished
+    source:{data source}
 
 Users search filters
 --------------------
