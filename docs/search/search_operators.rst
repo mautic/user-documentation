@@ -8,14 +8,13 @@ Searching Mautic
 Search operators and filters
 ****************************
 
-Mautic offers a variety of search operators and filters for drilling down into relevant resources. You can find the available search filters and operators by clicking on the button with a question mark next to the search input.
+Mautic offers a variety of search operators and filters for drilling down into relevant resources. To filter a list view, type a search filter in the search box, or use the filter dropdown and the **Quick filters** button next to it. The following sections describe the available search filters and operators.
 
-The search filters for that entity aren't available if such a button is missing.
-
-.. image:: images/contacts-search.png
+.. image:: images/contacts-list-search-filters.png
    :align: center
-   :alt: Mautic Contact search
-   
+   :alt: Contacts list toolbar with the filter dropdown, search box, and Quick filters button highlighted
+   :width: 600
+
 |
 
 Mautic also has a 'global search' feature. In the top left-hand corner, click the magnifying glass icon next to the Mautic logo/notifications icon. This opens a search input where you can search across multiple different entities.
@@ -90,6 +89,123 @@ The list then shows only the items assigned to any of the selected Categories. O
 
 Mautic adds a ``category:{category alias}`` search filter to the search box for each Category you select. You can combine the Category filter with the status and ownership quick filters, a typed search, sorting, and pagination. To clear the Category filter, click the **Quick filters** button and click **Reset**. Reset keeps any text in the search box, so clear that text too to show the full list.
 
+.. vale off
+
+Filter Segments and Emails by type
+==================================
+
+.. vale on
+
+Use the type quick filters to show only one kind of Segment or Email, for example to review the Segments you maintain by hand or the Emails that Campaigns and Forms send.
+
+To filter a list by type:
+
+#. Open the **Segments** or **Emails** list view.
+#. Next to the search box, click the **Quick filters** button.
+#. Select a type:
+
+   .. vale off
+
+   * On the Segments list, under **Segment type**, select **Dynamic segment** or **Static segment**.
+   * On the Emails list, under **Type**, select **Segment emails** or **Triggered emails**.
+
+   .. vale on
+
+#. Click **Apply selected**.
+
+   .. vale off
+
+   |
+
+   .. image:: images/segments-quick-filters-type.png
+      :align: center
+      :alt: Quick filters popover on the Segments list with Dynamic segment selected under Segment type and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+   .. image:: images/emails-quick-filters-type.png
+      :align: center
+      :alt: Quick filters popover on the Emails list with Segment emails selected under Type and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+   .. vale on
+
+Each type adds a search filter to the search box, so you can also type it directly:
+
+* ``is:dynamic`` shows Segments that have filters, so Mautic adds and removes Contacts automatically.
+* ``is:static`` shows Segments without filters, where Contacts only change when you add or remove them manually.
+* ``is:segment`` shows Segment Emails.
+* ``is:triggered`` shows Triggered Emails.
+
+Filter Webhooks by event type
+=============================
+
+Filter the Webhooks list by event type to find the Webhooks that send a specific kind of activity, such as Email opens or Form submissions.
+
+To filter Webhooks by event type:
+
+#. Click the settings wheel in the top right corner and select **Webhooks**.
+
+   |
+
+   .. image:: images/webhooks-quick-filters-button.png
+      :align: center
+      :alt: Settings menu open from the settings wheel in the top right corner, with the settings wheel and the Webhooks item highlighted
+      :width: 300
+
+   |
+
+#. Next to the search box, click the **Quick filters** button. The popover that opens includes the **Event type** group.
+#. Under **Event type**, select an event type.
+#. Click **Apply selected**.
+
+   |
+
+   .. image:: images/webhooks-quick-filters-event-type.png
+      :align: center
+      :alt: Quick filters popover on the Webhooks list with the Email event type selected and the Apply selected button highlighted
+      :width: 600
+
+   |
+
+The list then shows only the Webhooks subscribed to at least one event of that type. Each event type covers these options from the **Webhook Events** list that you choose from when you create or edit a Webhook:
+
+.. vale off
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Event type
+     - Webhook Events
+   * - **Company**
+     - * Company Create/Update Event
+       * Company Deleted Event
+       * Contact Company Subscription Change Event
+   * - **Contact**
+     - * Contact Identified Event
+       * Contact Updated Event
+       * Contact Points Changed Event
+       * Contact Deleted Event
+       * Contact Channel Subscription Change Event
+       * Contact Segment Membership Change Event
+   * - **Email**
+     - * Email Send Event
+       * Email Open Event
+   * - **Form**
+     - Form Submit Event
+   * - **Page**
+     - Page Hit Event
+   * - **Text message**
+     - Text Send Event
+
+.. vale on
+
+Each event type adds an ``event:`` search filter to the search box, such as ``event:email``. If you select more than one event type, the list shows only the Webhooks subscribed to all of them. To show Webhooks subscribed to any of several event types, type the event types separated by commas, for example ``event:email,form``. To exclude Webhooks subscribed to an event type, add an exclamation mark, for example ``!event:email``.
+
 Search operators
 ================
 
@@ -119,11 +235,13 @@ Contacts search filters
     
     is:anonymous
     is:unowned
+    is:unsegmented (Contacts that aren't in any Segment)
     is:mine
     email:*
     segment:{segment_alias}
     segment_source:manually_added (use with segment:{segment_alias})
     segment_source:filter_added (use with segment:{segment_alias})
+    segment_source:manually_removed (use with segment:{segment_alias})
     name:*
     company:*
     owner:*
@@ -140,7 +258,7 @@ Contacts search filters
 
 .. note::
 
-   The ``segment_source`` filter finds Contacts by how they joined a Segment, so it only works together with a ``segment`` filter. For example, ``segment:newsletter segment_source:manually_added`` returns the Contacts added to the ``newsletter`` Segment manually, and ``segment:newsletter segment_source:filter_added`` returns the ones that Mautic added because they match the Segment's filters. On its own, ``segment_source`` returns no Contacts.
+   The ``segment_source`` filter finds Contacts by how they joined or left a Segment, so it only works together with a ``segment`` filter. For example, ``segment:newsletter segment_source:manually_added`` returns the Contacts added to the ``newsletter`` Segment manually, and ``segment:newsletter segment_source:filter_added`` returns the ones that Mautic added because they match the Segment's filters. ``segment:newsletter segment_source:manually_removed`` returns the Contacts removed from the Segment manually. They aren't Segment members, so ``segment:newsletter`` alone doesn't return them. Without a ``segment`` filter, ``segment_source`` returns no Contacts.
 
 Custom Fields search filters
 ----------------------------
@@ -149,6 +267,8 @@ Custom Fields search filters
 
     is:indexed
     is:unique
+    is:systemdefault
+    is:usercreated
 
 Companies search filters
 ------------------------
@@ -163,6 +283,22 @@ Companies search filters
     is:uncategorized
     category:{category alias}
 
+Campaigns search filters
+------------------------
+
+.. code-block::
+
+    ids:ID1,ID2 (comma separated IDs, no spaces)
+    is:published
+    is:unpublished
+    is:expired
+    is:pending
+    is:mine
+    is:uncategorized
+    category:{category alias}
+    source:segment
+    source:form
+
 Segments search filters
 -----------------------
 
@@ -170,6 +306,9 @@ Segments search filters
 
     ids:ID1,ID2 (comma separated IDs, no spaces)
     is:global
+    is:dynamic
+    is:static
+    is:preference
     name:*
     category:category-alias
 
@@ -195,10 +334,22 @@ Forms search filters
     is:mine
     is:published
     is:unpublished
+    is:expired
+    is:pending
     has:results
+    has:actions
     name:*
     is:uncategorized
     category:{category alias}
+
+The Form status and content filters match these Forms:
+
+.. vale off
+
+* ``is:expired`` - active Forms whose **Deactivate at (date/time)** has passed.
+* ``is:pending`` - active Forms whose **Activate at (date/time)** is still in the future.
+* ``has:results`` - Forms with at least one submission.
+* ``has:actions`` - Forms with at least one Form action, such as sending an Email or adding the Contact to a Segment.
 
 .. vale off
 
@@ -246,6 +397,8 @@ Emails search filters
     is:unpublished
     is:mine
     is:uncategorized
+    is:segment
+    is:triggered
     category:{category alias}
     lang:{lang code}
 
@@ -260,6 +413,16 @@ Focus Items search filters
     is:mine
     is:uncategorized
     category:{category alias}
+    style:bar
+    style:modal
+    style:notification
+    style:fullpage
+
+.. vale off
+
+Use the ``style:`` filters to show only the Focus Items that use a given :ref:`style <Focus Items styles>`. You can also open **Quick filters** on the Focus Items list, select **Bar**, **Modal**, **Notification**, or **Full Page** under **Style**, and click **Apply selected** to add the matching filter to the search box. You can select only one style at a time.
+
+.. vale on
 
 Manage actions search filters
 -----------------------------
@@ -272,6 +435,9 @@ Manage actions search filters
     is:mine
     is:uncategorized
     category:{category alias}
+    type:gain (actions that add Points)
+    type:loss (actions that deduct Points)
+    is:repeatable
 
 Manage triggers search filters
 ------------------------------
@@ -307,8 +473,7 @@ Reports search filters
     is:unpublished
     is:mine
     is:scheduled
-    Categories
-    ids:ID1,ID2 (comma separated IDs, no spaces) is:published is:unpublished
+    source:{data source}
 
 Users search filters
 --------------------
@@ -341,6 +506,11 @@ Webhooks search filters
     is:unpublished
     is:mine
     is:uncategorized
-    is:prefcenter
+    name:*
     category:{category alias}
-    lang:{lang code}
+    event:company
+    event:lead (or event:contact)
+    event:email
+    event:form
+    event:page
+    event:text-message
