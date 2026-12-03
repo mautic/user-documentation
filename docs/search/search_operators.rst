@@ -148,17 +148,17 @@ Filter the Webhooks list by event type to find the Webhooks that send a specific
 To filter Webhooks by event type:
 
 #. Click the settings wheel in the top right corner and select **Webhooks**.
-#. Next to the search box, click the **Quick filters** button. The popover that opens includes the **Event type** group.
 
    |
 
    .. image:: images/webhooks-quick-filters-button.png
       :align: center
-      :alt: Webhooks list with the Quick filters popover open and the Quick filters button and Event type group highlighted
-      :width: 600
+      :alt: Settings menu open from the settings wheel in the top right corner, with the settings wheel and the Webhooks item highlighted
+      :width: 300
 
    |
 
+#. Next to the search box, click the **Quick filters** button. The popover that opens includes the **Event type** group.
 #. Under **Event type**, select an event type.
 #. Click **Apply selected**.
 
