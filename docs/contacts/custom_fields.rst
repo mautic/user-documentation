@@ -152,7 +152,7 @@ Adding a Custom Field Group
 .. vale on
 
 #. Go to **Settings > Custom Field Groups** and select **New**.
-#. Enter a **Name**. The name can contain only letters, numbers, and spaces.
+#. Enter a **Name**. The name can contain only letters, numbers, and spaces, and it must be unique. You can't use the name or alias of a built-in group, such as Personal or core, in any letter case.
 #. Optionally, add a **Description**.
 #. Use the **Group order** dropdown to choose the group this one should appear before. Leave it empty to place the group last. This controls the tab order on Contact and Company views.
 #. Select **Save & Close**.
