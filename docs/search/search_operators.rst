@@ -196,11 +196,11 @@ The list then shows only the Webhooks subscribed to at least one event of that t
      - * Email Send Event
        * Email Open Event
    * - **Form**
-     - * Form Submit Event
+     - Form Submit Event
    * - **Page**
-     - * Page Hit Event
+     - Page Hit Event
    * - **Text message**
-     - * Text Send Event
+     - Text Send Event
 
 .. vale on
 
