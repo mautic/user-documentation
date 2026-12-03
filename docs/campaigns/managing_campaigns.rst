@@ -193,7 +193,16 @@ Filtering Campaigns by Contact source
 When you have many Campaigns, filter the Campaigns list by Contact source type to find the Campaigns that add Contacts from Segments or from Forms.
 
 #. Go to the Campaigns list.
-#. Next to the search box, click the **Quick filters** button.
+#. Next to the search box, click the **Quick filters** button - the funnel icon.
+
+   |
+
+   .. image:: images/campaigns-quick-filters-button.png
+      :align: center
+      :alt: Campaigns list with Campaigns highlighted in the main menu and the Quick filters funnel icon highlighted next to the search box
+
+   |
+
 #. Under **Source type**, select one of the following options:
 
    .. vale off
@@ -204,6 +213,18 @@ When you have many Campaigns, filter the Campaigns list by Contact source type t
    .. vale on
 
 #. Click **Apply selected**.
+
+   |
+
+   .. vale off
+
+   .. image:: images/campaigns-quick-filters-source-type.png
+      :align: center
+      :alt: Open Quick filters panel with the Contact segments option selected under Source type and the Apply selected button highlighted
+
+   .. vale on
+
+   |
 
 .. vale off
 
