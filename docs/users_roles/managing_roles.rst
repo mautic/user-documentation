@@ -52,7 +52,7 @@ Creating a new Role
 Full system access
 ==================
 
-If you select **Yes** on the **Has full system access** switch, you are creating an Administrator account which has the highest level of access to your Mautic instance.
+If you select **Yes** on the **Has full system access** switch, you are creating an Administrator Role which has the highest level of access to your Mautic instance.
 
 .. image:: images/full-access-roles.png
   :alt: Screenshot showing Mautic Roles
