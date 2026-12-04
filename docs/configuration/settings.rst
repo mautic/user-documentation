@@ -98,29 +98,23 @@ Miscellaneous settings
   :width: 600
   :alt: Miscellaneous Settings Configuration in Mautic
 
+.. vale off
+
 * **IP lookup service** - By default, Mautic uses :xref:`MaxMind's` database to identify the city of a website visitor, based on the location of the Internet Service Provider - ISP - for their IP address.
 
 * **IP lookup service authentication** - To use any IP lookup service which requires authentication, enter your credentials.
   
-.. vale off
-
 * **List of IPs to not track Contacts with (one per line)** - To turn off tracking for particular IP addresses, enter the addresses, one per line. Mautic doesn't recommend adding your office IP address. If you list your internal IP address, Mautic doesn't track any activity from that IP address, such as clicks and website visits, **including when you're testing**, which can cause difficulties.
 
 * **Additional custom bots (optional - advanced only)** - Mautic doesn't track activity from a visitor whose user agent contains an entry from this list. The list starts with several common bots. To stop tracking another bot, add part of its user agent here - one per line. Removing a bot from this list doesn't turn on tracking for it when Mautic also detects it automatically, as described in the following note.
 
   .. note::
 
-     .. vale off
-
      In addition to this configurable list, Mautic automatically detects common bots using the Matomo device-detector library. This includes well-known bots like Googlebot, Bingbot, and social media crawlers, which improves the accuracy of your Email open and page visit statistics without any additional setup.
 
-     .. vale on
-  
 * **Shortener service** - Select the URL shortener Plugin to use, and choose whether to shorten links in **Email** and **SMS** messages. Install and configure a shortener Plugin first. See :doc:`/configuration/shortener`.
 
 * **Item max lock time** - When a User edits an item such as a Campaign, Email, or Landing Page, Mautic locks the item to prevent simultaneous edits by other Users. When the initial User saves and closes or cancels out, the item may remain locked for this period of time. The default is ``0 seconds``.
-
-.. vale off
 
 * **Transliterate page titles** - To transliterate page titles in the Contact activity history from non-Latin characters to Latin - English - characters.
 
@@ -173,15 +167,15 @@ Asset settings
   :width: 600
   :alt: Assets Settings Configuration in Mautic
 
-* **Path to the Asset directory** - Set the absolute path to the Assets upload folder. In order to prevent the public from accessing Assets, use a directory outside of the public web root.
-
 .. vale off
+
+* **Path to the Asset directory** - Set the absolute path to the Assets upload folder. In order to prevent the public from accessing Assets, use a directory outside of the public web root.
 
 * **Maximum size (MB)** - Set the maximum size of uploaded Assets in megabytes.
 
-.. vale on
-
 * **Allowed file extensions** - Extensions of files separated by commas. You can only upload files with the specified file extensions.
+
+.. vale on
 
 Campaign settings
 *****************
