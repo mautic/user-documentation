@@ -81,7 +81,7 @@ With the bucket details and a user with the correct credentials, it's time to se
   :width: 400
   :align: center
 
-9. Click **Save & Close**, and refresh the Plugins page - the Amazon S3 Plugin icon will be in color rather than ``Grayscale``, indicating that it's active.
+9. Click **Save & Close**. On the Plugins page, the Amazon S3 card shows the 'Enabled' status, indicating that it's active.
 
 To use a file from your S3 bucket as an Asset, create a new Asset, set **Storage Location** to **Remote**, and select **Browse Remote Files**. Then select **Amazon S3** and choose the file.
 
