@@ -328,7 +328,9 @@ Configuring Segment filters
 
     * Negative operators also need only one matching Company. **Country** **is not equal to** 'Belgium' matches a Contact with a Company in France, even if another of its Companies is in Belgium.
 
-    * Contacts without any associated Company never match these filters, including negative operators.
+    * Negative operators, such as **is not equal to**, **doesn't contain**, and **is empty**, also match Contacts that have no associated Company.
+
+    * When you combine several of these filters with **And**, one Company must match all of them. For example, **Country** **is equal to** 'Germany' and **Industry** **is equal to** 'Manufacturing' doesn't match a Contact whose German Company is in Retail and whose French Company is in Manufacturing.
 
     * Company filters saved in a Mautic version earlier than 7.3 appear in this group after you update and keep matching every associated Company, as they did before. To match only the primary Company, replace the filter with the same field from **Contact's primary company**.
 
