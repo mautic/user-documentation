@@ -435,11 +435,11 @@ Message settings
   :width: 600
   :alt: Screenshot showing Message Settings Configuration in Mautic
 
+.. vale off
+
 * **Text for the** ``{webview_text``} **token** - The message indicating the reader can view the Email in their browser. The default is; ``Having trouble reading this Email? Click here``.
   
   To change the text, change the message between the ``<a href="|URL|">`` and ``</a>`` tags. Don't change the ``|URL|`` text, because that's a token, which creates a unique URL for each Contact.
-
-.. vale off
 
 * **Text for the {forward_text} token** - The link that the ``{forward_text}`` token inserts. The default is ``<a href='|URL|'>Forward this email</a>``. To change the text, edit the text between the ``<a>`` and ``</a>`` tags. Keep the ``|URL|`` token, which Mautic replaces with the forward link. See :ref:`Forward a copy` for how forwarding works.
 
