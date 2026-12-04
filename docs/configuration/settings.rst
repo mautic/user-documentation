@@ -4,6 +4,18 @@ Mautic configuration settings
 Proper configuration is important for branding, performance, and the User experience for your team as they do their jobs. 
 These settings mostly don't need changing after initial configuration.
 
+To open the settings, go to **Settings** > **Configuration**. Each section in the left navigation, such as **System Settings** or **Email Settings**, opens on its own screen. Saving updates only the settings in the current section, so save your changes before you open another section:
+
+* **Save** saves the section and keeps it open.
+* **Save & Close** saves the section and returns you to the Dashboard.
+* **Cancel** discards your changes and returns you to the Dashboard.
+
+If you select a link in Mautic before you save, such as another section or a menu item, Mautic asks you to confirm that you want to discard your changes. Select **Confirm** to leave without saving, or **Cancel** to stay. If you close or reload the browser tab instead, your browser shows its own prompt to confirm that you want to leave.
+
+Choosing a file to upload, such as the **Identity provider metadata file** in **User/Authentication Settings**, doesn't count as an unsaved change. Mautic uploads the file only when you save the section. If the file is your only change and you leave the section without saving, neither Mautic nor your browser asks you to confirm, and Mautic doesn't upload the file.
+
+If a setting in the section isn't valid, Mautic shows an alert at the top of the screen and expands the panel that contains the field to correct.
+
 System settings
 ***************
 
@@ -836,11 +848,13 @@ Mautic tracking settings
 
 * **Record aggregate analytics** - Aggregate analytics are totals that Mautic doesn't link to any Contact, such as the number of submissions a Form receives. Mautic sets this to **Yes** by default. Select **No** to stop recording these totals in the features that support this setting. This setting doesn't change how Mautic tracks Contacts.
 
-* **Track asset downloads** - This setting is **Yes** by default. Select **No** to stop linking Asset downloads to the people who download them. Mautic still serves the file, but it doesn't use the Email or Form link, or existing ``mtc_id`` and ``mautic_device_id`` cookies, to recognize the Contact. The download also doesn't set tracking cookies, store an IP address, or record the download on a Contact, so it doesn't trigger the **Downloads asset** Campaign decision or the **Downloads an asset** Point Action. When Mautic sends an Asset as an Email attachment, it doesn't record the send on the Contact either.
+* **Track asset downloads** - The value that new Assets start with for their own **Track downloads** option. This setting is **Yes** by default. Changing it doesn't change existing Assets. Each Asset follows its own **Track downloads** option, so an Asset set to **Yes** tracks downloads even when this setting is **No**. For more information, see :doc:`/components/assets`.
 
-  This setting covers only the download. When Mautic tracks the links in an Email, a click on a link to an Asset still passes through Mautic's link tracking first. Mautic records that click on the Contact and can set tracking cookies before it serves the file.
+  When an Asset's **Track downloads** option is **No**, Mautic still serves the file, but it doesn't use the Email or Form link, or existing ``mtc_id`` and ``mautic_device_id`` cookies, to recognize the Contact. It also doesn't set tracking cookies, store an IP address, or record the download on a Contact, so the download doesn't trigger the **Downloads asset** Campaign decision or the **Downloads an asset** Point Action. When Mautic sends an Asset as an Email attachment, it doesn't record the send on the Contact either.
 
   Mautic still counts these downloads. Downloads from the Asset's link add to the Asset's **Total downloads**, but not to its **Unique downloads**. Downloads from bots, from addresses in **List of IPs not to track Contacts with**, and from ``HTTP HEAD`` or speculative loading requests don't count. For more information, see :ref:`Automatic tracking filtering<automatic tracking filtering>`. Download counts are aggregate analytics, so the **Record aggregate analytics** setting controls them, not this one.
+
+  The **Track downloads** option covers only the download. When Mautic tracks the links in an Email, a click on a link to an Asset still passes through Mautic's link tracking first. Mautic records that click on the Contact and can set tracking cookies before it serves the file.
 
 .. vale on
 
@@ -931,7 +945,7 @@ OpenID Connect settings
 
 Use these settings to let Users log in through an OpenID Connect provider. For setup steps and how Users log in, see :ref:`OpenID Connect <OpenID Connect authentication>`.
 
-* **Enable** - Turns OpenID Connect login on or off. The other settings in this section are available only when you set this to **Yes**.
+* **Enable** - Turns OpenID Connect login on or off. The other settings in this section are available only when you set this to **Yes**. Turning OpenID Connect off keeps the other settings and the links between Users and their provider accounts.
 
   .. vale off
 
@@ -941,7 +955,7 @@ Use these settings to let Users log in through an OpenID Connect provider. For s
 
 * **Role for new users** - The Role Mautic assigns to Users it creates through OpenID Connect. Required when **Allow new user registration** is on. For more information, see :doc:`Users and Roles</users_roles/managing_roles>`.
 
-* **Client URL** - The URL of your OpenID Connect provider, also called the issuer URL.
+* **Client URL** - The URL of your OpenID Connect provider, also called the issuer URL. Changing this value deletes the links between all Mautic Users and their provider accounts.
 
   .. vale on
 
@@ -974,7 +988,7 @@ Use a custom X.509 certificate and private key to secure communication between M
 Upload your:
 
 * **X.509 certificate**
-* **Private key file**
+* **Private key**
 
 Enter your **Private key encryption password**
 
