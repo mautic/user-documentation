@@ -81,7 +81,7 @@ With the bucket details and a user with the correct credentials, it's time to se
   :width: 400
   :align: center
 
-9. Click **Save & Close**, and refresh the Plugins page - the Amazon S3 Plugin icon will be in color rather than ``Grayscale``, indicating that it's active.
+9. Click **Save & Close**. On the Plugins page, the Amazon S3 card shows the 'Enabled' status, indicating that it's active.
 
 When you upload an Asset to your S3 bucket you can select it by creating a new Asset and choosing Remote Files > S3.
 
