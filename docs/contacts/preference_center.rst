@@ -124,11 +124,11 @@ The choice only covers Email opens. Mautic still records other activity, such as
 The choice works as follows:
 
 * The choice starts on **Yes**, so Mautic records a Contact's Email opens as usual until they select **No**.
-* When a Contact selects **No** and saves their preferences, Mautic stops recording their Email opens. The Email still displays normally, but Mautic doesn't mark it as read, store the Contact's IP address or device, add the open to the Contact's history, or trigger the **Opens Email** Campaign decision.
+* When a Contact selects **No** and saves their preferences, Mautic stops recording their Email opens. The Email still displays normally, but Mautic doesn't mark it as read or add the open to the Contact's history. Mautic also doesn't store the Contact's IP address or device, or trigger the **Opens Email** Campaign decision.
 * The Contact can return to the Preference Center and select **Yes** at any time to resume Email open tracking.
 * When two Contacts merge, the merged Contact keeps **No** if either Contact selected it. See :ref:`Merge two Contacts`.
 
-When the Contact saves their preferences, Mautic saves the choice only if it differs from the Contact's current choice, which is **Yes** until they select **No**. Saving preferences without changing the choice doesn't record a choice the Contact never made.
+A Contact's current choice is **Yes** until they select **No**. When the Contact saves their preferences, Mautic saves the choice only if it differs from the current choice. Saving preferences without changing the choice doesn't record a choice the Contact never made.
 
 When you turn on **Show Contact Preference Settings**, the default Preference Center always shows the choice. On a Preference Center Landing Page, add the ``{trackingpreference}`` token to show it - see :ref:`Preference tokens`.
 
@@ -167,7 +167,7 @@ You can use :ref:`Preference Center Landing Page tokens` to insert the different
 
 See the :ref:`Variables<preference center landing page tokens>` documentation for a full list of tokens available for use with a Preference Center.
 
-To let Contacts turn Email open tracking on or off from a Preference Center Landing Page, add the ``{trackingpreference}`` token, which shows as **Tracking choice** in the Builder. If the Landing Page doesn't include this token, it doesn't show the choice, and saving preferences there keeps the Contact's existing choice. See :ref:`Contact's tracking choice` for how the choice works.
+To let Contacts turn Email open tracking on or off from a Preference Center Landing Page, add the ``{trackingpreference}`` token. In the Builder, the token shows as **Tracking choice**. If the Landing Page doesn't include this token, it doesn't show the choice, and saving preferences there keeps the Contact's existing choice. See :ref:`Contact's tracking choice` for how the choice works.
 
 In addition, add a **Save preferences** button if you wish to save the preferences, otherwise the Contact can't save their preferences:
 

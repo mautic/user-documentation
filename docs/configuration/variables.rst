@@ -440,10 +440,10 @@ Alphabetical list
      - ``{contactfield=companystate}``
    * - Subject
      - ``{subject}`` 
-   * - Tracking Choice (Preference Center)
-     - ``{trackingpreference}``
    * - Twitter
      - ``{contactfield=twitter}``
+   * - Preference Center Tracking Choice
+     - ``{trackingpreference}``
    * - Preferred Channel (Preference Center)
      - ``{preferredchannel}``
    * - Resubscribe URL
