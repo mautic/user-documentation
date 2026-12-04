@@ -79,7 +79,7 @@ When a Form reaches its submission limit:
 Form submission stats
 *********************
 
-A Form's page shows these submission stats:
+The Form detail view shows these submission stats:
 
 .. vale off
 
@@ -93,7 +93,7 @@ The **Submissions** chart shows recorded submissions over time and uses the same
 
 Mautic doesn't add a submission to **Submissions recorded** or the **Submissions** chart when:
 
-* Someone submits the Form from the preview that the **Preview** button opens in Mautic. Mautic treats these as test submissions. Submissions from the Form's public page, which the iframe embed code loads, still count.
+* Someone submits the Form from the preview that the **Preview** button opens in Mautic. Mautic treats these as test submissions. Submissions from the Form's public URL, which the iframe embed code loads, still count.
 * You've set **Record aggregate analytics** to **No** in the :ref:`Mautic tracking settings`. If you turn the setting back on later, Mautic doesn't add the submissions it received while the setting was off.
 
 When you upgrade Mautic to a version that shows **Submissions recorded**, Mautic starts these totals from the results each Form has at that time. The starting totals include any preview submissions Mautic saved as results before the upgrade.
