@@ -703,6 +703,23 @@ It's advised to provide a helpful message to display if the visitor tries to use
 
 .. vale off
 
+Exporting Form results
+**********************
+
+.. vale on
+
+To export a Form's submissions, open the Form and select **Results**. Filter the results if you only need some of them, then select **Export to CSV**, **Export to Excel**, or **Export to HTML**. The export includes the results that match your filters. To export results, your Role needs the **Export** permission for Forms.
+
+.. vale off
+
+By default, Mautic prepares CSV exports in the background, so large exports don't time out in the browser. After you select **Export to CSV**, Mautic shows the message 'File is queued for processing' and, once the :ref:`Export Form results cron job` runs, sends an Email to the address on your User profile. The Email contains a link to download a ZIP file with the CSV file inside. Only you and administrators can download it, and the link stops working when Mautic deletes old export files. Excel and HTML exports download straight away.
+
+.. vale on
+
+If the export has more results than the export limit, Mautic shows an error instead. Filter the results to export fewer at a time. Administrators set the limit and turn background CSV exports on or off in :ref:`Form results settings`.
+
+.. vale off
+
 Form data maintenance commands
 ******************************
 

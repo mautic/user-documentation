@@ -543,6 +543,19 @@ Form settings
 
 .. vale on
 
+Form results settings
+=====================
+
+These settings control how Users export Form results. For the export steps, see :ref:`Exporting Form results`.
+
+.. vale off
+
+* **Maximum number of form results to export** - Limits how many Form results a User can export at once, in any format. When an export has more results than the limit, Mautic shows an error and doesn't export the results. Set to 0, the default, for no limit.
+* **Export CSV form results in the background** - When set to **Yes**, the default, Mautic queues each CSV export of Form results instead of downloading it straight away. The :ref:`Export Form results cron job` prepares the file, and Mautic sends the User who requested the export an Email with a download link. Excel and HTML exports always download straight away. When set to **No**, CSV exports also download straight away, which can fail or take a long time for Forms with many results.
+* **Notify administrators about form result exports** - When set to **Yes**, the default, administrators get an in-app notification whenever another User requests a CSV export of Form results, plus a completion Email - without the download link - once the export finishes. When set to **No**, administrators receive neither. This setting doesn't change what the requesting User gets. It only takes effect when you turn on **Export CSV form results in the background**.
+
+.. vale on
+
 Contact settings
 ****************
 
