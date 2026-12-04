@@ -17,17 +17,15 @@ To create a new Form, go to **Components > Forms** and click **New**.
 
 The following fields are available:
 
+.. vale off
+
 - **Category** - Assign a Category to help you organize your Forms.
 
 - **Available for use** - Whether visitors can view and submit the Form. When set to **No**, the Form is unavailable: it isn't visible when you've added it using JavaScript. If you used the manual method to copy and paste the Form HTML, the Form remains visible but visitors **can't** submit it - an error message prevents them from submitting an unavailable Form.
 
-.. vale off
-
 - **Activate at (date/time)** - The date and time at which the Form becomes available for submissions.
 
 - **Deactivate at (date/time)** - The date and time at which the Form stops accepting submissions.
-
-.. vale on
 
 - **Disable search indexing** - If set to **Yes**, Mautic prevents search engines from finding and displaying the Form in search results by sending the ``noindex`` http header.
 
@@ -36,6 +34,8 @@ The following fields are available:
 - **Use Theme style** - If set to **Yes**, the Form displays with the styling from either the selected Mautic Theme or the Attributes tab of the Form Fields. If set to **No**, the Form adopts the styling of where it's embedded.
 
 - **Theme** - Select a Mautic Theme which has styling for a Form. When you set **Use Theme style** to **Yes**, this Theme dictates the styling of the Form on an external website or Application.
+
+.. vale on
 
 .. note::
     Not all Themes include Form styling. Check the Features column on your Themes listing in the Theme Manager to see which Themes include styling for Forms.
@@ -98,11 +98,11 @@ Details
 
 The available details fields are:
 
+.. vale off
+
 * **Name** - Title of your Form, including any terms you may want to use to search for the Form.
 * **Description** - A description to describe the goal of the Form. It may help to include information such as the location where the Form appears.
 * **Successful Submit Action** - Options include:
-
-   .. vale off
 
    * **Remain at Form** - the Contact stays on the same page and the Form resets, allowing for another submission or continued browsing
    * **Redirect URL** - sends the Contact to a different website or a specific Mautic Landing Page after they click submit
@@ -114,11 +114,7 @@ The available details fields are:
    * **Redirect URL** - paste the URL where you'd like to direct submitters
    * **Display message** or **Hide Form (+ display message)** - enter the message to display
 
-   .. vale on
-
   For these options, you can use placeholders to personalize the experience for your Contacts. Mautic automatically replaces these placeholders with specific details when the Contact submits the Form:
-
-  .. vale off
 
   .. list-table::
    :widths: 25 25 50
