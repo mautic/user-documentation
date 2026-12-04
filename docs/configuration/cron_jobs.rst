@@ -258,6 +258,14 @@ Currently supported are audit log entries, visitors - anonymous Contacts - and v
 
 Use the ``--gdpr`` flag to delete data to fulfill GDPR European regulation. This deletes Contacts that have been inactive for 3 years.
 
+.. vale off
+
+The command also deletes old Form submissions when you enter a number of days in **Delete form submissions after (days)** under **Configuration > Form Settings**. It deletes the submissions older than that number of days, with their values in the Form results and their uploaded files. The ``--days-old`` and ``--gdpr`` options don't change this period.
+
+.. vale on
+
+The command deletes Form submissions by age only, so it also deletes submissions that belong to a Contact. It doesn't change Contacts. The Form's submission statistics stay the same, and the deleted submissions no longer count toward the Form's :ref:`submission limit <Submission limits>`. When the field is empty, the command keeps all Form submissions. With ``--dry-run``, the **Form submissions** row shows how many submissions the command would delete.
+
 **This permanently deletes data. Be sure to verify database backups before using as appropriate.**
 
 .. code-block:: php
