@@ -264,7 +264,13 @@ The command also deletes old Form submissions when you enter a number of days in
 
 .. vale on
 
-The command deletes Form submissions by age only, so it also deletes submissions that belong to a Contact. It doesn't change Contacts. The Form's submission statistics stay the same, and the deleted submissions no longer count toward the Form's :ref:`submission limit <Submission limits>`. When the field is empty, the command keeps all Form submissions. With ``--dry-run``, the **Form submissions** row shows how many submissions the command would delete.
+The command deletes Form submissions by age only, so it also deletes submissions that belong to a Contact. It doesn't change Contacts. The deleted submissions no longer count toward the Form's :ref:`submission limit <Submission limits>`. When the field is empty, the command keeps all Form submissions. With ``--dry-run``, the **Form submissions** row shows how many submissions the command would delete.
+
+.. vale off
+
+In the Form's details, **Total submissions** and **Associated contacts** count only the submissions Mautic still stores, so they can drop after a cleanup. **Submissions recorded** stays the same.
+
+.. vale on
 
 **This permanently deletes data. Be sure to verify database backups before using as appropriate.**
 
