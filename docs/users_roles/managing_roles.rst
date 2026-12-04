@@ -80,6 +80,8 @@ Mautic allows you to create Roles with granular permissions for each bundle - or
 
 To configure a Role, leave the **Has full system access** switch at **No** and click the **Permissions** tab to start building the Role.
 
+.. vale off
+
 1. Navigate to **Settings** > **Roles**.
 
 2. Click **+New** in the top right corner.
@@ -87,8 +89,6 @@ To configure a Role, leave the **Has full system access** switch at **No** and c
 3. In the **Details** tab, add a **Name** and **Description**.
 
 4. Click the Permissions tab. The list of User permissions displays.
-
-.. vale off
 
 .. image:: images/mautic-roles.png
   :width: 800
@@ -103,6 +103,8 @@ Explaining the permission options
 
 There are several options for selecting permissions:
 
+.. vale off
+
 * **View** - this allows the Users with this Role to view this part of Mautic
 
 * **Edit** - this allows the Users with this Role to make changes to this part of Mautic
@@ -111,13 +113,11 @@ There are several options for selecting permissions:
 
 * **Delete** - this allows the Users with this Role to delete resources in this part of Mautic
 
-.. vale off
-
 * **Publish** - this allows the Users with this Role to publish resources in this part of Mautic, which makes them available for use
 
-.. vale on
-
 * **Full** - this allows the Users with this Role all of the permissions.
+
+.. vale on
 
 There are permission levels relating to resources the User has created themselves, and those created by others:
 
