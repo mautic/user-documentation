@@ -493,6 +493,53 @@ Each cloned Email has ``(copy)`` appended to its name and you can edit it indepe
 
 .. vale off
 
+Sending test Emails to yourself
+===============================
+
+Use **Send tests to me** to review several Emails without opening each one. Mautic sends one test of each selected Email to the Email address of your Mautic User. The tests use sample Contact details to fill Contact tokens, add ``[TEST]`` to the start of the subject line, and don't count toward the Email's send statistics. This action is available only from the Email listing.
+
+#. In the Email listing, select the checkbox of each Email you want to test.
+
+   |
+
+   .. image:: images/emails/send_tests_to_me_select.png
+      :width: 800
+      :alt: Email listing with the checkboxes of two selected Emails highlighted
+
+   |
+
+#. In the selection bar at the top of the table, click the three-dots icon to open the **Options** menu, then select **Send tests to me**.
+
+   |
+
+   .. image:: images/emails/send_tests_to_me_options.png
+      :width: 800
+      :alt: Email listing with two Emails selected, the Options menu open, and the Send tests to me option highlighted
+
+   |
+
+#. In the confirmation dialog, review the destination address, then click **Send tests to me**.
+
+   |
+
+   .. image:: images/emails/send_tests_to_me_dialog.png
+      :width: 400
+      :alt: Send tests to me confirmation dialog with the destination address and the Send tests to me button highlighted
+
+   |
+
+Mautic shows how many tests it sent and to which address, for example, '2 test emails were sent to admin@example.com.' If a test fails to send, Mautic names the Email in an error message, such as 'A test of “Welcome Email” could not be sent.'
+
+If your Role doesn't allow you to view a selected Email, Mautic doesn't send its test and shows the error 'You do not have access to the requested area/action.' If Mautic can't find a selected Email, it shows the error 'No email with an id of {id} was found!' In both cases, Mautic still sends tests of the other selected Emails.
+
+.. vale on
+
+.. note::
+
+   Test Emails go to a Mautic User rather than a Contact, so trackable links and the unsubscribe link behave differently. See :ref:`Email link tracking` and :ref:`Unsubscribe link doesn't work` sections for details.
+
+.. vale off
+
 Sending an example Email
 ========================
 
