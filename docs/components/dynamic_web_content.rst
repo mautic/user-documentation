@@ -61,6 +61,8 @@ Mautic provides both Campaign-based and filter-based Dynamic Web Content. To cre
 
 The following values are available:
 
+.. vale off
+
 - **Internal name** - This is how the slot displays in your list of Dynamic Web Content slots. You should include information on what you're personalizing - for example, country - and the content in the slot - for example, United States. If you're creating a personalized slot for people in the United States, you can name the slot Country - United States. If you plan to have more than one personalized content slot for the same audience across your website, include the website section or other identifying information for the particular slot.
 
 - **Content** - Use the WYSIWYG editor to create the Dynamic Web Content slot. You may include images and videos. If you prefer HTML, click the ``</> Source`` icon in the toolbar to switch to the code view. Mautic's Dynamic Web Content supports tokens in the same way as Landing Pages or Emails. To add a token, start typing with the ``{`` character and Mautic displays the available tokens. These include:
@@ -85,23 +87,17 @@ The following values are available:
 
 - **Order/Priority** - shown if using non-Campaign based Dynamic Web Content. When several Dynamic Web Content items share the same slot name, this sets the order in which Mautic evaluates their filters. Select an existing item to place this item right after it.
 
-  .. vale off
-
   To place this item first, select **Put at Beginning**.
 
-  .. vale on
-
   Mautic evaluates the filters of each item in the slot in ascending order - lowest first - and displays the first item whose filters match the Contact.
-
-  .. vale off
 
 - **Publish at (date/time)** - This allows you to define the date and time at which this Dynamic Web Content item is available for displaying to Contacts.
 
 - **Unpublish at (date/time)** - This allows you to define the date and time at which this Dynamic Web Content item ceases to be available for displaying to Contacts.
 
-  .. vale on
-
 - **UTM tags** - Mautic can append UTM tags to tracked links in Dynamic Web Content. See :doc:`/utm_tags/utm_tags_overview` for more information.
+
+.. vale on
 
 .. vale off
 
