@@ -543,6 +543,14 @@ Form settings
 
 .. vale on
 
+The **Form Results Settings** section controls how Mautic handles Form submission data.
+
+.. vale off
+
+* **Delete form submissions after (days)** - empty by default, so Mautic keeps all Form submissions. To delete old Form submissions automatically, enter a whole number of days greater than 0. The ``mautic:maintenance:cleanup`` command then deletes the Form submissions older than that number of days, with their values in the Form results and the files uploaded through **File** fields. For more information, see :ref:`Clean up old data cron job`.
+
+.. vale on
+
 Contact settings
 ****************
 
