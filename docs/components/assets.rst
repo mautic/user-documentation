@@ -56,7 +56,31 @@ Uploading an Asset
 
 .. vale on
 
-To upload an Asset, either drag the file into the box, or click in the box to open a file upload window. On selection of the file, it's automatically uploaded and appears in the boxed area.
+To upload an Asset, either drag the file into the box, or click in the box to open a file upload window. On selection of the file, it's automatically uploaded and appears in the boxed area. Depending on the type of file uploaded, a preview may display after the upload completes.
+
+|
+
+.. image:: images/assets/asset_create.png
+  :width: 600
+  :alt: New Asset screen with the file upload box, the Title, Alias, and Description fields, and the Category, Language, availability, and search engine indexing options
+
+|
+
+The following fields are available:
+
+.. vale off
+
+* **Title** - the title for the Asset
+* **Alias** - used to create the slug on the download URL. Created from the title automatically if not provided.
+* **Description** - an internally used description to inform other Mautic Users what the Asset is and/or where it's used.
+* **Category** - used to organize resources - see :doc:`/categories/categories-overview` for more information
+* **Language** - the language of this Asset - can be helpful in multilingual marketing Campaigns and for reporting purposes
+* **Available for use** - whether the Asset is available. Set it to **Yes** to make the Asset available within the scheduled dates, or **No** to make it unavailable.
+* **Available from (date/time)** - the date and time at which the Asset becomes available
+* **Unavailable from (date/time)** - the date and time at which the Asset stops being available
+* **Block search engines from indexing this file** - If you don't want to index files like ``PDF``, ``DOCx`` and so forth, setting this switch to **Yes** sends the ``X-Robots-Tag no-index`` HTTP header. If set to **No**, the header isn't sent and your files could become indexed by search engines.
+
+.. vale on
 
 By default Mautic allows the following file types:
 
@@ -66,34 +90,13 @@ By default Mautic allows the following file types:
 
 If you need to add extra file types, configure the maximum size of upload or the Assets directory, navigate to Configuration > Asset Settings.
 
+|
+
 .. image:: images/assets/asset_settings.png
   :width: 600
-  :alt: Screenshot of Asset settings
+  :alt: Asset Settings tab in Configuration, with fields for the Asset directory path, maximum upload size, and allowed file extensions
 
-The following fields are available:
-
-- **Title** - the title for the Asset
-- **Alias** - used to create the slug on the download URL. Created from the title automatically if not provided.
-- **Description** - an internally used description to inform other Mautic Users what the Asset is and/or where it's used.
-- **Category** - used to organize resources - see :doc:`/categories/categories-overview` for more information
-- **Language** - the language of this Asset - can be helpful in multilingual marketing Campaigns and for reporting purposes
-- **Published** - Whether the Asset is available for use - published - or not available - unpublished
-
-.. vale off
-
-**Publish at (date/time)** - This allows you to define the date and time at which this Asset is available
-
-**Unpublish at (date/time)** - This allows you to define the date and time at which this Asset ceases to be available
-
-.. vale on
-
-- **Block search engines from indexing this file** - If you don't want to index files like ``PDF``, ``DOCx`` and so forth, setting this switch to Yes sends the ``X-Robots-Tag no-index`` HTTP header. If set to No, the header isn't sent and your files could become indexed by search engines.
-
-Depending on the type of file uploaded, a preview may display after the upload completes.
-
-.. image:: images/assets/asset_create.png
-  :width: 600
-  :alt: Screenshot of create new Asset interface
+|
 
 .. vale off
 
