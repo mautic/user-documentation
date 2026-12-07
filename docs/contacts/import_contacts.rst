@@ -84,11 +84,13 @@ The import can take several minutes. One import might be running when you start 
 Import job list
 ***************
 
-You can access the list of imports by going to the Contacts area, clicking the Action menu at the top right of the Contacts table, and then selecting the Import History option.
+To open the list of imports, go to **Contacts**, click **Data** at the top of the Contacts table, then select **Import History**.
+
+|
 
 .. image:: images/import-history-button.png
     :align: center
-    :alt: Screenshot of Import history button
+    :alt: Contacts list with the Data menu open and the Import History option highlighted
 
 |
 
@@ -149,7 +151,7 @@ How to start an import
 
 1. Go to **Contacts**.
 
-2. In the top right corner of the Contacts page, open the sub menu of actions and select the **Import** option.
+2. Click **Data** at the top of the Contacts table, then select **Import**.
 
 .. tip:: 
 
@@ -189,7 +191,7 @@ How to stop a background import
 
 1. Go to *Contacts*.
 
-2. In the top right corner of the Contacts page, open the sub menu of actions and select the :ref:`Import History<import job list>` option.
+2. Click **Data** at the top of the Contacts table, then select :ref:`Import History<import job list>`.
 
 3. Deactivate the import job you want to stop. The import changes :ref:`status<import job status>` to Stopped. It finishes importing the current batch and then stops.
 
