@@ -273,6 +273,8 @@ See :doc:`customizing preference center</contacts/preference_center>` for more i
      - ``{preferredchannel}``
    * - Channel Frequency
      - ``{channelfrequency}``
+   * - Tracking Choice
+     - ``{trackingpreference}``
    * - Save Preferences
      - ``{saveprefsbutton}``
 
@@ -440,6 +442,8 @@ Alphabetical list
      - ``{subject}`` 
    * - Twitter
      - ``{contactfield=twitter}``
+   * - Preference Center Tracking Choice
+     - ``{trackingpreference}``
    * - Preferred Channel (Preference Center)
      - ``{preferredchannel}``
    * - Resubscribe URL
