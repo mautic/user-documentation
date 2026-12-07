@@ -167,14 +167,14 @@ Find and Replace for all Companies
 
 To update every Company that matches a specific Find and Replace value, you don't need to select any checkboxes. In the Companies list table:
 
-#. Click the gear icon at the top of the table to open **Options**.
+#. Click **Data** at the top of the table.
 #. Select **Find and Replace**.
 #. Choose the **Company field** to update. Search or scroll to find it in the list.
 #. Enter the value to find in **Find value**.
 #. Enter the new value in **Replace with**.
 
 .. image:: images/companies_find_and_replace_list_view.png
-   :alt: Companies list view with the gear icon menu open, showing the Find and Replace option
+   :alt: Companies list with the Data menu open and the Find and Replace option highlighted
 
 Case sensitivity and Role permission requirements are the same as for selected Companies.
 
