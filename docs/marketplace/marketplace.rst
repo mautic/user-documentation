@@ -83,12 +83,15 @@ The detail page gives you enough information together with links to additional r
   :width: 800
   :alt: Screenshot of the Overview tab for a Marketplace package
 
+Description
+===========
+
+The **Description** section below the header shows the package's detailed description, formatted as the package author wrote it. If the author provides expected outcomes, an **Expected outcomes** heading below the description lists what the package helps you achieve. Packages without a detailed description show their short description instead.
+
 Overview
 ========
 
-The **Overview** tab shows the package's description, formatted as the package author wrote it. If the author provides expected outcomes, an **Expected outcomes** panel describes what the package helps you achieve. Packages without a detailed description show their short description instead.
-
-For Plugins and Themes, the **Overview** tab also shows the command to install the package from the command line. Campaign packages don't show this command.
+For Plugins and Themes, the **Overview** tab shows the command to install the package from the command line. Campaign packages don't show this command.
 
 Latest stable version
 =====================
