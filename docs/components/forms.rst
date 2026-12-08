@@ -709,8 +709,12 @@ When you delete Form submissions, Mautic may not always remove the corresponding
 
 This command scans all Form results tables and removes records where the associated Form submission no longer exists. It processes records in batches of 5,000 to prevent performance issues on large databases.
 
+.. vale off
+
 Deleting Form submissions of deleted Contacts
 =============================================
+
+.. vale on
 
 When you delete a Contact, Mautic keeps the Contact's Form submissions and the values they submitted in the Form results tables, such as their name and Email address. These records no longer belong to a Contact, but they still contain personal data and still appear in the Form results. To delete them, for example to meet data protection requirements such as GDPR, run this command.
 
@@ -722,7 +726,7 @@ This command deletes the submissions of deleted Contacts, their records in the F
 
 When you delete a Contact, Mautic also records the deleted Contact in the Contact's Form submissions. This applies when you delete Contacts one at a time or in a batch, in the Mautic UI or through the API. The command only deletes submissions with this record, so it keeps these submissions:
 
-* Submissions that never had a Contact, because Mautic didn't track the person who submitted the Form - for example, with Kiosk Mode, Do Not Track or Global Privacy Control signals, or bots.
+* Submissions that never had a Contact, because Mautic didn't track the person who submitted the Form - for example, with Kiosk Mode, browser privacy signals, or bots. For more information, see :ref:`Automatic tracking filtering`.
 * Submissions of Contacts that you deleted before you updated to a Mautic version that includes this command.
 * Submissions of Contacts that the ``mautic:maintenance:cleanup`` command deletes, because it doesn't record them. This includes anonymous Contacts and the identified Contacts it deletes with the ``--gdpr`` option. For more information, see :ref:`Clean up old data cron job`.
 
