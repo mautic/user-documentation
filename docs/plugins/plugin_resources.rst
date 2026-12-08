@@ -11,7 +11,7 @@ You can find the Plugins in the right Admin menu.
 
 .. vale off
 
-On the Plugins page, Mautic lists enabled Integrations in the **Enabled integrations** section at the top, and all other Plugins in the **Other plugins** section below it. Both sections list cards in alphabetical order. When you turn an Integration's **Active** switch on or off and click **Save & Close**, its card moves to the matching section.
+On the Plugins page, Mautic lists enabled Integrations in the **Enabled integrations** section at the top. All other Plugins appear in the **Other plugins** section below it. Both sections list cards in alphabetical order. When you turn an Integration's **Active** switch on or off and click **Save** or **Save & Close**, its card moves to the matching section.
 
 Install Plugins
 ***************
