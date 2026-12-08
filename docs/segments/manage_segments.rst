@@ -28,7 +28,7 @@ Creating a Segment
 
 #. To choose who can use the Segment, expand **Visibility and identification** in the same panel and set **Visible to other users**. This option determines if the Segment is available for all Users to see and use, or only the User who created the Segment.
 
-#. To let Contacts manage their membership of the Segment, open the **Preference center** tab and set these options:
+#. To let Contacts manage their membership of the Segment, open the **Preference Center** tab and set these options:
 
    * **Available in Preference Center** - If set to **Yes**, Contacts can see and opt into or out of the Segment on a **Preference Center** interface. The Segments display if the Preference Center has the **Segment List** slot type.
    * **Public name** - The name of the Segment that Contacts see in the Preference Center options, if it's different from the Segment's **Name**.
