@@ -865,10 +865,12 @@ To keep your analytics focused on real people, Mautic automatically excludes cer
 * **Bots and crawlers** - Requests Mautic identifies as bots through the IP and User Agent filtering described in :ref:`Miscellaneous Settings<miscellaneous settings>`.
 * **HEAD requests** - Requests that use the ``HTTP HEAD`` method, which monitoring and uptime tools commonly send.
 * **Speculative loading requests** - The prefetch and prerender requests browsers make to load links a visitor hasn't actually opened.
-* **Global Privacy Control signals** - Requests that send a ``Sec-GPC: 1`` header. Honoring this signal is a legal requirement under privacy laws such as the California Consumer Privacy Act.
-* **Do Not Track signals** - Requests that send a ``DNT: 1`` header.
+* **Global Privacy Control signals** - Requests that send a ``Sec-GPC: 1`` header or set the ``global_privacy_control`` parameter to ``true``. Honoring this signal is a legal requirement under privacy laws such as the California Consumer Privacy Act.
+* **Do Not Track signals** - Requests that send a ``DNT: 1`` header or set the ``do_not_track`` parameter to ``true``.
 
 .. vale on
+
+The tracking script reads both settings from the visitor's browser and sends them as the ``global_privacy_control`` and ``do_not_track`` parameters with each tracking request. Mautic respects these signals even when a proxy or content delivery network in front of Mautic removes the headers. The parameters work the same way on the tracking pixel query.
 
 This filtering is always on, and you can't turn it off. Because Mautic doesn't track these requests, it doesn't create anonymous Contacts for them, so your analytics reflect genuine human engagement and respect visitor privacy preferences.
 
