@@ -180,6 +180,7 @@ The IDP may ask for the following settings:
 #. **Assertion Consumer Service** - Use ``https://example.com/s/saml/login_check``.
 #. **Issuer** - It should come from the IDP but is often configurable. If it's a URL, be sure that the scheme - ``http://`` or ``https://`` - isn't part of it.
 #. **Verify request signatures or an SSL certificate** - If the IDP supports encrypting and validating request signatures from Mautic to the IDP, generate a self-signed SSL certificate. Upload the certificate and private key through Mautic's **Configuration** > **User/Authentication Settings** under the "**Use a custom X.509 certificate and private key to secure communication between Mautic and the IDP**" section. Then upload the certificate to the IDP.
+#. **Assertion encryption** - If the IDP encrypts the assertions it sends to Mautic, set its key transport algorithm to RSA-OAEP. Mautic rejects assertions encrypted with RSA-1.5, so SAML logins fail until you change this setting in the IDP.
 #. **Custom attributes** - Mautic requires three custom attributes in the IDP responses - email, first name, and last name - and can optionally include a username. Configure the attribute names used by the IDP in Mautic's **Configuration** > **User/Authentication Settings** under the "**Enter the names of the attributes the configured IDP uses for the following Mautic User fields**" section.
 
 .. vale on
