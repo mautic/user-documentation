@@ -89,4 +89,6 @@ linkcheck_ignore = [
     r"https://developers.facebook.com/products/facebook-login/",
     # 403 client error from this domain
     r"https://www.vtiger.com/",
+    # HTTPS requests to this domain time out for the checker (read timeout=30)
+    r"https://www.nano-editor.org/*",
 ]
