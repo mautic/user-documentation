@@ -896,6 +896,32 @@ It's possible to turn off the tracking pixel entirely if you don't need to use i
 
 .. vale off
 
+Turning off tracking for an Email
+=================================
+
+.. vale on
+
+Some Emails, such as password resets or messages with sensitive information, shouldn't track the people who receive them. To send an Email without open and click tracking:
+
+#. Open the Email you want to edit.
+#. Click the **Advanced** tab.
+#. Set **Track opens and clicks** to **No**.
+#. Save the Email.
+
+With **Track opens and clicks** set to **No**, Mautic sends the Email without a tracking pixel, including one you placed with the ``{tracking_pixel}`` variable. Links in the Email point directly to their destinations instead of to trackable or shortened links, so Mautic doesn't record clicks. Mautic still adds any :doc:`UTM tags </utm_tags/utm_tags_emails>` you set for the Email to these links. Mautic also doesn't record opens for the Email, even when a Contact views it in the browser. The browser version, the resubscribe page, and the Preview URL when someone opens it without a Mautic login leave out the **Analytics script** from the :ref:`Landing Page settings`.
+
+The setting also covers copies of the Email that Mautic sent while tracking was on. Mautic records no opens for them. When a Contact clicks one of their links, Mautic only redirects the Contact to the link's destination. It doesn't record the visit or the click, or store the Contact's IP address. Copies sent while the setting was **No** also stay without tracking after you set it to **Yes**.
+
+Translations and A/B test variants follow their parent Email. When **Track opens and clicks** is **No** on the parent, Mautic sends its translations and variants without tracking too, even if their own setting is **Yes**.
+
+The Email's detail view shows a **Tracking off** tag next to the Email type. Translations and variants that inherit the setting from their parent show the tag too. The **Read** card says that Mautic doesn't count new opens.
+
+Mautic records no opens or clicks for these Emails. So the **Opens Email** and **Clicks Email** Campaign decisions can't happen for them, and neither can Point Actions for opening an Email or clicking its links. An A/B test that picks its winner by **Read rate** or **Clickthrough rate** has no opens or clicks to compare either.
+
+**Track opens and clicks** is **Yes** by default, including for Emails created before the option existed. When it's **Yes**, the tracking settings under :ref:`Message settings` apply. Clones and new A/B test variants of an Email start with its **Track opens and clicks** setting.
+
+.. vale off
+
 Tracking links in Emails
 ========================
 
