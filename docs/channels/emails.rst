@@ -953,6 +953,8 @@ When the Contact selects the link, their mail client opens a new message with a 
 
 .. vale on
 
+The link only works when the Contact's browser or device has a mail client set up to open Email links. Without one, selecting the link does nothing.
+
 The copy opens in a browser, and its link is the same for every recipient of the Email. It has nothing that acts on or identifies the original Contact:
 
 * It has no unsubscribe, resubscribe, or Do Not Contact links.
@@ -960,9 +962,9 @@ The copy opens in a browser, and its link is the same for every recipient of the
 * Contact field tokens show their default value, such as ``Friend`` in ``{contactfield=firstname|Friend}``, or nothing when the token has no default. A token that formats its value, such as ``{contactfield=date_added|date}`` or ``{contactfield=country|label}``, is empty. Contact Owner tokens are empty, and Dynamic Content shows its default content. Contact field tokens in the subject of the new message also show their default value.
 * ``{webview_url}`` and ``{webview_text}`` link to the copy itself.
 
-Mautic builds the copy from the Email's current content, so a copy opened after you edit the Email shows your edits. If you wrapped a token in your own link, such as ``<a href="{unsubscribe_url}">Unsubscribe</a>``, the copy keeps the link text but the link goes nowhere.
+If you wrapped a token in your own link, such as ``<a href="{unsubscribe_url}">Unsubscribe</a>``, the copy keeps the link text, but selecting it only reloads the copy.
 
-Anyone with the link can open the copy, and search engines don't index it. If you deactivate the Email, its copy shows a not-found error.
+Anyone with the link can open the copy, and search engines don't index it. The link doesn't expire. Mautic builds the copy from the Email's current content, so a copy opened after you edit the Email shows your edits. To withdraw the copy, deactivate the Email. Its copy then shows a not-found error.
 
 Bounce management
 *****************
