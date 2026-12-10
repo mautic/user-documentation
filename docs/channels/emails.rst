@@ -305,7 +305,9 @@ To review the Email at full size, or to hand its rendered HTML to someone else, 
 
 You can only preview a Contact's data if you have permission to view that Contact. Otherwise, Mautic shows the preview with sample Contact data and a message that you don't have access to the Contact.
 
-To let people without a Mautic login open the Preview URL, activate the Email and turn on public preview with the toggle beside the Preview URL. Turn the toggle off to stop public access.
+The same applies to Company data. Your Role's **Contacts** permissions control which Companies you can preview. **View Own** covers Companies you own - or created, if the Company has no owner - and **View Others** covers all other Companies. Administrators can preview any Company. Without permission, Mautic ignores the selected Company and uses the selected Contact's Companies, or sample Company data if you haven't selected a Contact. When you download the preview, Mautic leaves the Company's name out of the filename and shows a message that you don't have access to the Company.
+
+To let people without a Mautic login open the Preview URL, activate the Email and turn on public preview with the toggle beside the Preview URL. Turn the toggle off to stop public access. People who open the Preview URL without logging in always see sample Company data, even when the URL includes a Company.
 
 Segments used
 =============
@@ -488,6 +490,53 @@ Each cloned Email has ``(copy)`` appended to its name and you can edit it indepe
 .. note::
 
    The **Clone with translations and variants** option is only available for parent Emails - not for translation children or variant children.
+
+.. vale off
+
+Sending test Emails to yourself
+===============================
+
+Use **Send tests to me** to review several Emails without opening each one. Mautic sends one test of each selected Email to the Email address of your Mautic User. The tests use sample Contact details to fill Contact tokens, add ``[TEST]`` to the start of the subject line, and don't count toward the Email's send statistics. This action is available only from the Email listing.
+
+#. In the Email listing, select the checkbox of each Email you want to test.
+
+   |
+
+   .. image:: images/emails/send_tests_to_me_select.png
+      :width: 800
+      :alt: Email listing with the checkboxes of two selected Emails highlighted
+
+   |
+
+#. In the selection bar at the top of the table, click the three-dots icon to open the **Options** menu, then select **Send tests to me**.
+
+   |
+
+   .. image:: images/emails/send_tests_to_me_options.png
+      :width: 800
+      :alt: Email listing with two Emails selected, the Options menu open, and the Send tests to me option highlighted
+
+   |
+
+#. In the confirmation dialog, review the destination address, then click **Send tests to me**.
+
+   |
+
+   .. image:: images/emails/send_tests_to_me_dialog.png
+      :width: 400
+      :alt: Send tests to me confirmation dialog with the destination address and the Send tests to me button highlighted
+
+   |
+
+Mautic shows how many tests it sent and to which address, for example, '2 test emails were sent to admin@example.com.' If a test fails to send, Mautic names the Email in an error message, such as 'A test of “Welcome Email” could not be sent.'
+
+If your Role doesn't allow you to view a selected Email, Mautic doesn't send its test and shows the error 'You do not have access to the requested area/action.' If Mautic can't find a selected Email, it shows the error 'No email with an id of {id} was found!' In both cases, Mautic still sends tests of the other selected Emails.
+
+.. vale on
+
+.. note::
+
+   Test Emails go to a Mautic User rather than a Contact, so trackable links and the unsubscribe link behave differently. See :ref:`Email link tracking` and :ref:`Unsubscribe link doesn't work` sections for details.
 
 .. vale off
 
