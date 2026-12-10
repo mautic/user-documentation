@@ -70,7 +70,7 @@ When a Form reaches its submission limit:
 
 * The Form stops accepting new submissions and displays the configured message.
 * The Form owner receives a notification that the Form has reached its limit.
-* If you delete submissions - individually or in bulk - and the count drops below the limit, the Form automatically reopens to accept new submissions.
+* If you delete submissions - individually, in bulk, or through the :ref:`maintenance cleanup <Clean up old data cron job>` - and the count drops below the limit, the Form automatically reopens to accept new submissions.
 
 .. note::
 
