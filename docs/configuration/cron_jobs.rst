@@ -272,6 +272,10 @@ In the Form's details, **Total submissions** and **Associated contacts** count o
 
 .. vale on
 
+When you run the command without ``--dry-run`` or ``--no-interaction``, it states the Form submission period before it asks you to confirm. The audit log entry for the run also records the period.
+
+If Mautic can't delete a submission's uploaded file, the command keeps that submission and shows it in a separate row of the results table. A later run tries to delete the file again.
+
 **This permanently deletes data. Be sure to verify database backups before using as appropriate.**
 
 .. code-block:: php
