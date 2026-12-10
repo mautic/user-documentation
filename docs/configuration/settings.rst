@@ -875,12 +875,12 @@ To keep your analytics focused on real people, Mautic automatically excludes cer
 * **Bots and crawlers** - Requests Mautic identifies as bots through the IP and User Agent filtering described in :ref:`Miscellaneous Settings<miscellaneous settings>`.
 * **HEAD requests** - Requests that use the ``HTTP HEAD`` method, which monitoring and uptime tools commonly send.
 * **Speculative loading requests** - The prefetch and prerender requests browsers make to load links a visitor hasn't actually opened.
-* **Global Privacy Control signals** - Requests that send a ``Sec-GPC: 1`` header or set the ``global_privacy_control`` parameter to ``true`` or ``1``. Honoring this signal is a legal requirement under privacy laws such as the California Consumer Privacy Act.
-* **Do Not Track signals** - Requests that send a ``DNT: 1`` header or set the ``do_not_track`` parameter to ``true`` or ``1``.
+* **Global Privacy Control signals** - Requests that send a ``Sec-GPC: 1`` header, and tracking script requests that set the ``global_privacy_control`` parameter to ``true`` or ``1``. Under the California Consumer Privacy Act regulations, a business that sells or shares personal information must treat this signal as an opt-out of that sale and sharing.
+* **Do Not Track signals** - Requests that send a ``DNT: 1`` header, and tracking script requests that set the ``do_not_track`` parameter to ``true`` or ``1``.
 
 .. vale on
 
-The tracking script reads both settings from the visitor's browser and sends them as the ``global_privacy_control`` and ``do_not_track`` parameters with each tracking request. Mautic respects these signals even when a proxy or content delivery network in front of Mautic removes the headers. The parameters work the same way on the tracking pixel query. Mautic ignores letter case and surrounding spaces in the parameter values, and treats any other value, such as ``false``, as no signal.
+The tracking script reads both settings from the visitor's browser. It sends them as the ``global_privacy_control`` and ``do_not_track`` parameters with its requests to ``/mtc/event`` and the ``/mtracking.gif`` tracking pixel. That way, Mautic respects these signals even when a proxy or content delivery network in front of Mautic removes the headers. Mautic ignores letter case and surrounding spaces in the parameter values, and treats any other value, such as ``false``, as no signal. Mautic reads these parameters only on those tracking requests. On a Landing Page, a redirect, or any other link, Mautic ignores them. There, the link's author sets them, not the visitor's browser.
 
 This filtering is always on, and you can't turn it off. Because Mautic doesn't track these requests, it doesn't create anonymous Contacts for them, so your analytics reflect genuine human engagement and respect visitor privacy preferences.
 
