@@ -78,15 +78,15 @@ The following fields are available:
 * **Available for use** - whether the Asset is available. Set it to **Yes** to make the Asset available within the scheduled dates, or **No** to make it unavailable.
 * **Available from (date/time)** - the date and time at which the Asset becomes available
 * **Unavailable from (date/time)** - the date and time at which the Asset stops being available
-* **Block search engines from indexing this file** - If you don't want to index files like ``PDF``, ``DOCx`` and so forth, setting this switch to **Yes** sends the ``X-Robots-Tag no-index`` HTTP header. If set to **No**, the header isn't sent and your files could become indexed by search engines.
+* **Block search engines from indexing this file** - Set this to **Yes** to keep search engines from indexing files such as ``PDF`` or ``DOCX`` files. Mautic then sends the ``X-Robots-Tag: noindex, nofollow, noarchive`` HTTP header with the file. This works only for files you upload to Mautic. For a remote Asset, Mautic redirects the download to the remote URL and doesn't send the header. If set to **No**, Mautic doesn't send the header, and search engines could index your files.
 
 .. vale on
 
 By default Mautic allows the following file types:
 
-.. code-block:: php
+.. code-block:: text
 
-  csv,doc,docx,epub,gif,jpg,jpeg,mpg,mpeg,mp3,odt,odp,ods,pdf,png,ppt,pptx,tif,tiff,txt,xls,xlsx,wav
+  csv, doc, docx, epub, gif, jpg, jpeg, mpg, mpeg, mp3, odt, odp, ods, pdf, png, ppt, pptx, tif, tiff, txt, xls, xlsx, wav
 
 If you need to add extra file types, configure the maximum size of upload or the Assets directory, navigate to **Configuration > Asset Settings**.
 
