@@ -914,7 +914,7 @@ The setting also covers copies of the Email that Mautic sent while tracking was 
 
 Translations and A/B test variants follow their parent Email. When **Track opens and clicks** is **No** on the parent, Mautic sends its translations and variants without tracking too, even if their own setting is **Yes**.
 
-The Email's detail view shows a **Tracking off** tag next to the Email type. Translations and variants that inherit the setting from their parent show the tag too. The **Read** card says that Mautic doesn't count new opens.
+The Email's detail view shows a **Tracking off** tag next to the Email type. Translations and variants that inherit the setting from their parent show the tag too. When you hover over the **Read** card, a note says that Mautic doesn't count new opens for the Email.
 
 Mautic records no opens or clicks for these Emails. So the **Opens Email** and **Clicks Email** Campaign decisions can't happen for them, and neither can Point Actions for opening an Email or clicking its links. An A/B test that picks its winner by **Read rate** or **Clickthrough rate** has no opens or clicks to compare either.
 
