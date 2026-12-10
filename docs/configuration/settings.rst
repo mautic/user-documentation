@@ -892,7 +892,7 @@ Visitors whose requests match these conditions can submit Forms. Mautic saves ea
 * Record an IP address in the Contact's audit log, Points log, or Campaign event logs for changes the submission causes
 * Set tracking cookies such as ``mtc_id`` and ``mautic_device_id``
 
-Mautic also removes the query string and fragment from the submission's referrer URL, because they can carry identifiers.
+From the submission's referrer URL, Mautic keeps only the page address and the UTM parameters, because other parts of the URL can carry identifiers.
 
 .. vale off
 
