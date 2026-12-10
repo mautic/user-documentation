@@ -540,6 +540,7 @@ Form settings
 
 * **Do not accept submission from these domain names** - To block Contacts with specific Email domains from submitting your Forms, enter those domains in the dialog box. Select an option on each Form you want to apply this block to. You can restrict either specific Email aliases that belong to a domain or an entire domain. To block the entire domain, you can use wildcards (*).
 * **Enable form field auto-fill from contact data** - off by default. Keep this setting off unless your organization needs auto-fill and accepts the risk of exposing personally identifiable information in Forms. When it's off, Mautic hides the field-level 'Auto-fill data' option in the Form builder's :ref:`Behavior` tab, doesn't pre-fill Form Fields with a known Contact's data, and doesn't hide fields based on auto-fill data. When it's on, the field-level 'Auto-fill data' option appears and works as normal. When you upgrade, if at least one Form Field already uses auto-fill, Mautic turns this setting on automatically to preserve existing behavior; otherwise it stays off.
+* **Track submitters on form submission** - on when you upgrade an existing installation, so Mautic keeps tracking submitters as before, and off on a new installation, so its Forms set no tracking cookies until you turn it on. Set this to **No** to stop tracking the people who submit any of your Forms, the same way **Kiosk mode** does for a single Form. Mautic still saves each submission. It links the submission to a Contact only when the Form maps fields to Contact or Company fields. If a mapped unique identifier, such as an Email address, matches an existing Contact, mapped fields and Form actions update that Contact; otherwise, Mautic creates a new Contact. A Form without mapped fields saves the submission without a Contact. Mautic doesn't set tracking cookies or store a device or IP address, including when it loads the Form. The submission's referrer keeps only the page address and the ``utm_campaign``, ``utm_source``, ``utm_medium``, ``utm_content``, and ``utm_term`` values, because other query parameters can identify the submitter. When the submission has at least one of these UTM tags, the **Record UTM Tags** Form action saves them to the Contact with that referrer, the Form's submission address without its query string, the submission date, and the referrer's host name, but not the browser's user agent. It ignores existing ``mtc_id`` and ``mautic_device_id`` cookies without refreshing them, so it doesn't link the submission to the Contact it already tracks in that browser or pre-fill the Form with that Contact's data. A Form inside a Focus Item doesn't track the submitter either.
 
 .. vale on
 
@@ -856,6 +857,14 @@ Mautic tracking settings
 
   Links to Assets work differently. Mautic still passes the Contact details from the link to the Asset download, so an Asset with **Track downloads** set to **Yes** links the download to the Contact who clicked. Set **Track downloads** to **No** on an Asset to count its downloads without linking them to anyone.
 
+* **Track asset downloads** - The value that new Assets start with for their own **Track downloads** option. This setting is **Yes** by default. Changing it doesn't change existing Assets. Each Asset follows its own **Track downloads** option, so an Asset set to **Yes** tracks downloads even when this setting is **No**. For more information, see :doc:`/components/assets`.
+
+  When an Asset's **Track downloads** option is **No**, Mautic still serves the file, but it doesn't use the Email or Form link, or existing ``mtc_id`` and ``mautic_device_id`` cookies, to recognize the Contact. It also doesn't set tracking cookies, store an IP address, or record the download on a Contact, so the download doesn't trigger the **Downloads asset** Campaign decision or the **Downloads an asset** Point Action. When Mautic sends an Asset as an Email attachment, it doesn't record the send on the Contact either.
+
+  Mautic still counts these downloads. Downloads from the Asset's link add to the Asset's **Total downloads**, but not to its **Unique downloads**. Downloads from bots, from addresses in **List of IPs not to track Contacts with**, and from ``HTTP HEAD`` or speculative loading requests don't count. For more information, see :ref:`Automatic tracking filtering<automatic tracking filtering>`. Download counts are aggregate analytics, so the **Record aggregate analytics** setting controls them, not this one.
+
+  The **Track downloads** option covers only the download. When Mautic tracks the links in an Email, a click on a link to an Asset still passes through Mautic's link tracking first. Mautic records that click on the Contact and can set tracking cookies before it serves the file.
+
 .. vale on
 
 .. note:: 
@@ -883,6 +892,26 @@ To keep your analytics focused on real people, Mautic automatically excludes cer
 .. vale on
 
 This filtering is always on, and you can't turn it off. Because Mautic doesn't track these requests, it doesn't create anonymous Contacts for them, so your analytics reflect genuine human engagement and respect visitor privacy preferences.
+
+Form submissions from visitors Mautic doesn't track
+---------------------------------------------------
+
+Visitors whose requests match these conditions can submit Forms. Mautic saves each submission and uses the Form's mapped Contact and Company fields to update the matching Contact, or to create a new one. To respect the visitor's privacy, Mautic doesn't:
+
+* Link the submission to the Contact that Mautic already tracks in the visitor's browser
+* Store an IP address or device ID with the submission or the Contact
+* Record an IP address in the Contact's audit log, Points log, or Campaign event logs for changes the submission causes
+* Set tracking cookies such as ``mtc_id`` and ``mautic_device_id``
+
+From the submission's referrer URL, Mautic removes the fragment and every query parameter except the UTM parameters, because these parts of the URL can carry identifiers.
+
+.. vale off
+
+A submission from these visitors that doesn't map any Contact or Company fields isn't linked to a Contact. Without a Contact, the submission doesn't add anyone to the Form's Campaigns, trigger the **Submits form** Campaign decision, or change Points through the **Submits a form** Point Action.
+
+.. vale on
+
+Forms in **Kiosk Mode** with **Protect visitor privacy** selected handle every submission this way, whatever the visitor's request.
 
 Facebook pixel
 ==============
