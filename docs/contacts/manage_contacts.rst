@@ -779,7 +779,7 @@ A Contact can turn off tracking in the :doc:`Preference Center</contacts/prefere
 
 The copies of ``mtc_id`` and ``mautic_device_id`` that the tracking script stored on your website's domain, as cookies and in local storage, stay in the browser. The device ID in them no longer identifies the Contact.
 
-While tracking is off, Mautic doesn't give the Contact's devices a tracking ID or write tracking cookies for the Contact. The tracking script gets no Contact ID or device ID back, including when it loads Dynamic Content for the Contact. This also applies when a tracked link in an Email identifies the Contact. The link still opens. If your website loads the tracking script, Mautic tracks the browser as a new anonymous visitor. With **Identify visitors by IP** set to **Yes** in the :ref:`tracking settings <Mautic tracking settings>`, Mautic can still identify the Contact from their IP address.
+While tracking is off, Mautic doesn't give the Contact's devices a tracking ID or write tracking cookies for the Contact. The tracking script gets no Contact ID or device ID back, including when it loads Dynamic Content for the Contact. This also applies when a tracked link in an Email identifies the Contact. The link still opens. If your website loads the tracking script, Mautic tracks the browser as a new anonymous visitor. Mautic doesn't identify the Contact from their IP address, even with **Identify visitors by IP** set to **Yes** in the :ref:`tracking settings <Mautic tracking settings>`.
 
 When the Contact downloads an Asset while tracking is off, the download adds to the Asset's **Total downloads** but not to its **Unique downloads**. Mautic has no tracking ID to tell whether the browser downloaded the Asset before.
 
