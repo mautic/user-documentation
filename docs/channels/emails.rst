@@ -834,9 +834,11 @@ Some Emails, such as password resets or messages with sensitive information, sho
 
 With **Track opens and clicks** set to **No**, Mautic sends the Email without a tracking pixel, including one you placed with the ``{tracking_pixel}`` variable. Links in the Email point directly to their destinations instead of to trackable or shortened links, so Mautic doesn't record clicks. Mautic still adds any :doc:`UTM tags </utm_tags/utm_tags_emails>` you set for the Email to these links. Mautic also doesn't record opens for the Email, even when a Contact views it in the browser. The browser version, and the Preview URL when someone opens it without a Mautic login, leave out the **Analytics script** from the :ref:`Landing Page settings`. The Email's detail view shows that tracking is off.
 
-Each copy of the Email keeps the setting it had when Mautic sent it. If you later set **Track opens and clicks** to **Yes**, Mautic still doesn't record opens for copies it sent while the setting was **No**, and their browser versions still leave out the **Analytics script**.
+Because Mautic records no opens or clicks for these Emails, the **Opens Email** and **Clicks Email** Campaign decisions can't happen for them. An A/B test that picks its winner by **Read rate** or **Clickthrough rate** has no opens or clicks to compare either.
 
-**Track opens and clicks** is **Yes** by default, including for Emails created before the option existed. When it's **Yes**, the tracking settings under :ref:`Message settings` apply. Clones and A/B test variants of an Email keep its **Track opens and clicks** setting.
+Mautic doesn't track copies of the Email it sent while **Track opens and clicks** was **No**. If you later set it to **Yes**, Mautic still doesn't record opens for those copies. Their browser versions still leave out the **Analytics script**. Copies sent while the setting was **Yes** contain trackable links, so Mautic still records clicks on them after you set it to **No**. It stops recording their opens.
+
+**Track opens and clicks** is **Yes** by default, including for Emails created before the option existed. When it's **Yes**, the tracking settings under :ref:`Message settings` apply. Clones and new A/B test variants of an Email start with its **Track opens and clicks** setting. After that, each A/B test variant and each translation has its own setting, and Mautic uses the setting of the version it sends. A new translation starts with **Yes**, so set **Track opens and clicks** to **No** on each translation and variant that shouldn't track Contacts.
 
 .. vale off
 
