@@ -56,7 +56,32 @@ Uploading an Asset
 
 .. vale on
 
-To upload an Asset, either drag the file into the box, or click in the box to open a file upload window. On selection of the file, it's automatically uploaded and appears in the boxed area.
+To upload an Asset, either drag the file into the box, or click in the box to open a file upload window. On selection of the file, it's automatically uploaded and appears in the boxed area. Depending on the type of file uploaded, a preview may display after the upload completes.
+
+|
+
+.. image:: images/assets/asset_create.png
+  :width: 600
+  :alt: New Asset screen with the file upload box, the Title and Description fields, and the Category, Projects, Language, Track downloads, availability, and search engine indexing options
+
+|
+
+The following fields are available:
+
+.. vale off
+
+* **Title** - the title for the Asset
+* **Description** - an internally used description to inform other Mautic Users what the Asset is and/or where it's used.
+* **Category** - used to organize resources - see :doc:`/categories/categories-overview` for more information
+* **Projects** - the Projects that this Asset belongs to. You can select more than one. To select Projects, you need the **Associate with other entities** Project permission. See :doc:`/projects/projects-overview` for more information.
+* **Language** - the language of this Asset - can be helpful in multilingual marketing Campaigns and for reporting purposes
+* **Track downloads** - whether Mautic links downloads of this Asset to the Contacts who download them. A new Asset that you create in Mautic starts with the value of **Track asset downloads** in the :ref:`Mautic tracking settings`, and then keeps its own value. Changing the global setting later doesn't change existing Assets, and an Asset set to **Yes** tracks downloads even when the global setting is **No**. Set this to **No** for an Asset whose downloads you never want linked to Contacts, such as a public brochure. Mautic still serves the file but doesn't record the download on a Contact. Even with **Yes**, the :ref:`automatic tracking filtering` applies, so Mautic never links downloads from visitors who send Do Not Track or Global Privacy Control signals. When you upgrade, existing Assets start with the value of **Track asset downloads**, so they start at **No** if you had turned the global setting off. Campaign and Marketplace exports don't include this setting, so an imported Asset starts from the global setting of the Mautic instance you import it into.
+* **Available for use** - whether the Asset is available. Set it to **Yes** to make the Asset available within the scheduled dates, or **No** to make it unavailable.
+* **Available from (date/time)** - the date and time at which the Asset becomes available
+* **Unavailable from (date/time)** - the date and time at which the Asset stops being available
+* **Block search engines from indexing this file** - If you don't want to index files like ``PDF``, ``DOCx`` and so forth, setting this switch to **Yes** sends the ``X-Robots-Tag no-index`` HTTP header. If set to **No**, the header isn't sent and your files could become indexed by search engines.
+
+.. vale on
 
 By default Mautic allows the following file types:
 
@@ -64,36 +89,15 @@ By default Mautic allows the following file types:
 
   csv,doc,docx,epub,gif,jpg,jpeg,mpg,mpeg,mp3,odt,odp,ods,pdf,png,ppt,pptx,tif,tiff,txt,xls,xlsx,wav
 
-If you need to add extra file types, configure the maximum size of upload or the Assets directory, navigate to Configuration > Asset Settings.
+If you need to add extra file types, configure the maximum size of upload or the Assets directory, navigate to **Configuration > Asset Settings**.
+
+|
 
 .. image:: images/assets/asset_settings.png
   :width: 600
-  :alt: Screenshot of Asset settings
+  :alt: Asset Settings tab in Configuration, with fields for the Asset directory path, maximum upload size, and allowed file extensions
 
-The following fields are available:
-
-- **Title** - the title for the Asset
-- **Alias** - used to create the slug on the download URL. Created from the title automatically if not provided.
-- **Description** - an internally used description to inform other Mautic Users what the Asset is and/or where it's used.
-- **Category** - used to organize resources - see :doc:`/categories/categories-overview` for more information
-- **Language** - the language of this Asset - can be helpful in multilingual marketing Campaigns and for reporting purposes
-- **Published** - Whether the Asset is available for use - published - or not available - unpublished
-
-.. vale off
-
-**Publish at (date/time)** - This allows you to define the date and time at which this Asset is available
-
-**Unpublish at (date/time)** - This allows you to define the date and time at which this Asset ceases to be available
-
-.. vale on
-
-- **Block search engines from indexing this file** - If you don't want to index files like ``PDF``, ``DOCx`` and so forth, setting this switch to Yes sends the ``X-Robots-Tag no-index`` HTTP header. If set to No, the header isn't sent and your files could become indexed by search engines.
-
-Depending on the type of file uploaded, a preview may display after the upload completes.
-
-.. image:: images/assets/asset_create.png
-  :width: 600
-  :alt: Screenshot of create new Asset interface
+|
 
 .. vale off
 
@@ -118,6 +122,12 @@ Viewing an Asset
 .. vale on
 
 Once you've uploaded an Asset, you'll want to make it available for your Contacts to access it. Using the Download URL from the Asset section in Mautic, you can track which Contacts are downloading or viewing the Assets.
+
+.. vale off
+
+To count an Asset's downloads without linking them to Contacts, set the Asset's **Track downloads** option to **No**.
+
+.. vale on
 
 Copy and paste the link into your website, on a Landing Page, or as a link in an Email. 
 
@@ -200,10 +210,11 @@ Deleting an Asset
 
 .. vale on
 
-It's possible to delete an Asset by clicking on the 'delete' button while viewing the Asset, or by selecting the arrow next to the checkbox for the Asset, and selecting 'delete'. Mautic displays a confirmation screen, prompting confirmation that you wish to delete the Asset.
+It's possible to delete an Asset by clicking on the **Delete** button while viewing the Asset, or by selecting the arrow next to the checkbox for the Asset, and selecting **Delete**. Mautic displays a confirmation screen, prompting confirmation that you wish to delete the Asset.
 
-.. warning:: 
-    Once deleted, you can't retrieve an Asset, and statistics relating to the number of downloads for that Asset are no longer be available. Contact Points accumulated as a result of accessing the resource remain. It's recommended where possible to unpublish Assets which are no longer in use - in future there may be an archive feature.
+.. warning::
+
+   Once you delete an Asset, you can't retrieve it, and Mautic no longer shows the download statistics for that Asset. Contacts keep any Points they earned by accessing the Asset. If Mautic stores the Asset's file locally, deleting the Asset also permanently deletes that file. If the Asset references a remote file - for example a URL or a cloud storage provider such as Amazon S3 - Mautic removes only the Asset record and doesn't delete the remote file. Where possible, set **Available for use** to **No** for Assets that you no longer use instead of deleting them.
 
 Display Assets directly in the browser
 ======================================
