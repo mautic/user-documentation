@@ -461,7 +461,7 @@ Message settings
 
 .. vale on
 
-Mautic picks the row that matches the Email's language, or the default language when the Email has none. A base language such as ``pt`` covers every Portuguese Email, including ``pt_BR``. For languages without a row, Mautic uses its built-in translation. You can't save a row with a language code Mautic doesn't recognize or with empty text.
+Mautic picks the row that matches the Email's language, or the default language when the Email has none. A base language such as ``pt`` covers every Portuguese Email, including ``pt_BR``. For languages without a row, Mautic uses its built-in translation. You can't save a row with a language code Mautic doesn't recognize or with empty text. Mautic shows what to fix under the row. For example, 'Enter a language code such as de or pt_BR.'
 
 * **Default Email signature** - The signature for your default Emails, which pairs with the name & Email address in the **Mail Send** settings.
 
