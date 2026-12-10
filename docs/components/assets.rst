@@ -85,9 +85,9 @@ The following fields are available:
 
 By default Mautic allows the following file types:
 
-.. code-block:: php
+.. code-block:: text
 
-  csv,doc,docx,epub,gif,jpg,jpeg,mpg,mpeg,mp3,odt,odp,ods,pdf,png,ppt,pptx,tif,tiff,txt,xls,xlsx,wav
+  csv, doc, docx, epub, gif, jpg, jpeg, mpg, mpeg, mp3, odt, odp, ods, pdf, png, ppt, pptx, tif, tiff, txt, xls, xlsx, wav
 
 If you need to add extra file types, configure the maximum size of upload or the Assets directory, navigate to **Configuration > Asset Settings**.
 
