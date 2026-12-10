@@ -218,6 +218,8 @@ To promote a variant, select its **Make winner** trophy, then select **Make winn
    * turns off the other variants
    * stops the A/B test
 
+Mautic then sends the winning Email to the remaining Contacts the next time the ``mautic:broadcasts:send`` command runs.
+
 .. vale off
 
 Viewing A/B test results
