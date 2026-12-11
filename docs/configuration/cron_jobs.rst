@@ -273,7 +273,7 @@ Use the ``--gdpr`` flag to delete data to fulfill GDPR European regulation. This
 
 .. vale off
 
-When you set **Delete stored email personalisation after (days)** in the Email settings, the command also deletes the stored personalized values of Emails sent more than that many days ago, in batches. It doesn't delete the Email statistics themselves. With ``--dry-run``, the command reports the number of affected Emails on the 'Stored email personalisation' lines. For more information, see :doc:`/configuration/settings`.
+When you set **Delete stored email personalisation after (days)** in the Email settings, the command also deletes the stored personalized values of Emails sent more than that many days ago, in batches. It uses the number of days in this setting, not ``--days-old``, and runs with ``--gdpr`` too. It doesn't delete the Email statistics themselves. With ``--dry-run``, the command reports the number of affected Emails on the 'Stored email personalisation' lines. For more information, see :doc:`/configuration/settings`.
 
 .. vale on
 
