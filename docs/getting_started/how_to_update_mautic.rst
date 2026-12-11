@@ -106,8 +106,7 @@ Follow the steps below to update your core files.
 .. code-block:: shell
 
     bin/console cache:clear
-    bin/console mautic:update:apply --finish
-    bin/console doctrine:migration:migrate --no-interaction
+    bin/console doctrine:migrations:migrate --no-interaction
     bin/console cache:clear
 
 Updating in the browser
