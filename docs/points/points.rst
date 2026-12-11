@@ -59,9 +59,9 @@ The **Visits specific URL** action awards Points when a Contact visits a tracked
 
 Mautic checks the action on every tracked hit, including visits to Landing Pages, and awards Points only when the Contact meets every condition you set.
 
-**Total time spent** and **Page hits** measure cumulative activity on the matching URL across the Contact's visit history. Once the Contact crosses the threshold, Mautic awards the Points on their next tracked hit to any URL, so the Contact doesn't need to revisit the matching URL. Mautic measures time spent from the tracking script, so the time from the most recent visit counts only after the Contact loads another tracked URL.
+**Total time spent** and **Page hits** count activity on the matching URL across all the Contact's visits. Mautic measures time spent with the tracking script, so a visit's time counts only after the Contact loads another tracked URL. Mautic checks **Total time spent** on that next hit. That hit can be on any tracked URL, so the Contact doesn't need to return to the matching URL. Mautic checks **Page hits** when the Contact visits the matching URL.
 
-**First visit only**, **Returns within**, and **Returns after** describe the current visit, so the Contact meets them only when the current hit matches the **Page URL**. If you combine them with **Total time spent** or **Page hits**, Mautic awards the Points only on a visit to the matching URL. If you set only **Total time spent** or **Page hits**, a visit to any tracked URL can award the Points.
+**First visit only**, **Returns within**, and **Returns after** describe the current visit, so the Contact meets them only when the current hit matches the **Page URL**. If you combine them with **Total time spent**, Mautic checks the total time only on a visit to the matching URL.
 
 .. vale off
 
