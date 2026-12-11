@@ -42,6 +42,27 @@ To add a new action:
 
 4. Click **Save** or **Save & Close**.
 
+Visits specific URL
+===================
+
+The **Visits specific URL** action awards Points when a Contact visits a tracked URL that matches an address you specify. When you choose this action from **Action taken by Contact**, Mautic displays these fields:
+
+* **Page URL** - The address to track. Plain text matches anywhere in the visited URL, and Mautic ignores ``http://`` or ``https://``. For example, ``product/123`` matches ``https://example.com/product/1234``. Wildcard patterns such as ``*product/123*`` also work.
+
+* **Total time spent** - Awards Points once the Contact has spent at least this much time on the matching URL across all their visits.
+
+* **Page hits** - Awards Points once the Contact has visited the matching URL at least this many times.
+
+* **First visit only** - Awards Points only on the Contact's first visit to the matching URL.
+
+* **Returns within** and **Returns after** - Award Points when the Contact returns to the matching URL within, or after, the time period you set.
+
+Mautic checks the action on every tracked hit, including visits to Landing Pages, and awards Points only when the Contact meets every condition you set.
+
+**Total time spent** and **Page hits** count activity on the matching URL across all the Contact's visits. Mautic measures time spent with the tracking script, so a visit's time counts only after the Contact loads another tracked URL. Mautic checks **Total time spent** on that next hit. That hit can be on any tracked URL, so the Contact doesn't need to return to the matching URL. Mautic checks **Page hits** when the Contact visits the matching URL.
+
+**First visit only**, **Returns within**, and **Returns after** describe the current visit, so the Contact meets them only when the current hit matches the **Page URL**. If you combine them with **Total time spent**, Mautic checks the total time only on a visit to the matching URL.
+
 .. vale off
 
 Filter Point Actions with Quick filters
