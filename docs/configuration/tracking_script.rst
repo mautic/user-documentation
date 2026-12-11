@@ -114,3 +114,48 @@ Follow this order in a consent-managed setup:
 #. The tracking add-on automatically waits for the essential script to finish loading, then queues the initial page view—you don't need to time this yourself.
 
 .. vale on
+
+.. vale off
+
+Withdrawn consent
+=================
+
+.. vale on
+
+When a visitor withdraws tracking consent, have your consent manager call ``MauticJS.withdrawTrackingConsent()`` in the browser. Mautic then stops recognizing the visitor's browser:
+
+* Tracking stops on the current webpage.
+* Mautic expires the tracking cookies on its own domain. It also removes the tracking ID from that browser's device, so the old device ID no longer identifies the Contact.
+* After Mautic confirms the withdrawal, the tracking script removes the Contact ID and device ID from your website's cookies and local storage. If the request fails, the script keeps them, so your consent manager can call the function again.
+
+The visitor might withdraw consent while the tracking script is still recording their visit to the current webpage. The script then waits for Mautic's answer to that request before it sends the withdrawal. That way, Mautic also forgets the device that this answer sets.
+
+Mautic doesn't change the Contact's other devices. Mautic can track several browsers that the same Contact uses on one computer or phone as a single device. In that case, withdrawing consent in one of these browsers also stops Mautic from recognizing the others on that device.
+
+The function is part of the tracking add-on. It's only available where the tracking add-on or the **Full tracking** script has loaded. If the tracking add-on isn't loaded, your consent manager can send a ``POST`` request to ``/mtc/withdraw`` on your Mautic instance instead. Mautic can only expire the cookies on its own domain. In that case, your consent manager also needs to remove ``mtc_id`` and ``mautic_device_id`` from your website's cookies and local storage. As with the tracking add-on, a developer or your consent platform usually sets this up.
+
+Your website might be on a different domain than Mautic, with **Restrict Domains** set to **Yes** in the :ref:`CORS settings <CORS Settings>`. If so, add your website's domain to **Valid Domains**. Otherwise, the browser blocks Mautic's answer to the withdrawal request. The tracking script then sends the withdrawal again in a way that needs no answer. Mautic still stops recognizing the browser. Because Mautic can't confirm the withdrawal, your website keeps its copies of the Contact ID and device ID.
+
+If the tracking add-on loads again later, for example after the visitor consents again, Mautic tracks the browser as a new anonymous visitor.
+
+What Mautic keeps
+-----------------
+
+Withdrawing consent only stops Mautic from linking the browser to the Contact. It doesn't delete any data, and Mautic doesn't record the withdrawal. Mautic keeps the Contact and the activity it already recorded for that Contact, including:
+
+* Hits on tracked pages, which still hold the old device ID
+* IP addresses
+* Form submissions
+* Asset downloads
+
+This data stays until you delete the Contact or remove the data yourself.
+
+Where withdrawal applies
+------------------------
+
+Withdrawal covers pages on your website that use the tracking script. It doesn't stop tracking on Mautic Landing Pages or through tracked links:
+
+* Mautic records every Landing Page view on the server, and Landing Pages load the tracking script themselves. If the visitor opens or reloads a Landing Page after withdrawing consent, Mautic tracks the browser again, whatever your consent manager does.
+* Mautic records clicks on tracked links on the server.
+
+You might set **Identify visitors by IP** to **Yes** in the :ref:`Mautic tracking settings`. Then Mautic can link the browser's next visit from the same IP address back to the old Contact.
