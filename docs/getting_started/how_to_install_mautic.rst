@@ -155,6 +155,12 @@ The ``step`` argument sets the step the installation starts from. After each ste
 
 Any other value, including the ``4`` the help text lists, starts at step ``0``.
 
+If step ``0`` finds missing optional settings, such as a low PHP ``memory_limit``, the command lists them and asks 'Continue with install anyway? [yes/no]'. Enter ``yes`` to continue the installation. To skip the question, add ``--force`` to the command. Without ``--force``, a run that can't ask the question, such as one with ``--no-interaction``, stops without installing Mautic.
+
+.. warning::
+
+   Unless you add ``--db_backup_tables=true`` to the command, the installation deletes existing Mautic tables without a backup. This covers any table in the database with the same name as a table Mautic creates. The command ignores ``db_backup_tables`` in ``local.php``, so setting it to ``true`` there doesn't keep your tables. With ``--db_backup_tables=true``, the installation renames those tables with the backup prefix, ``bak_`` by default, instead of deleting them.
+
 Use the syntax below within a ``local.php`` file:
 
 .. code-block:: php
@@ -169,13 +175,12 @@ Use the syntax below within a ``local.php`` file:
     'db_name' => 'mautic',
     'db_user' => 'mautic',
     'db_password' => 'mautic',
-    'db_backup_tables' => false,
     'db_backup_prefix' => 'bak_',
     'admin_email' => 'admin@example.com',
     'admin_password' => '{admin password}',
   );
 
-Replace ``{admin password}`` with a unique, complex password, both in this file and in the command in the next section.
+Replace ``{admin password}`` with a unique, complex password, both in this file and in the command in the next section. The installation keeps the entries from this file in ``local.php``, so the password stays there in plain text. After the installation completes, remove the ``admin_password`` line from ``local.php``.
 
 Installing with a local PHP file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
@@ -203,6 +208,7 @@ As the installation process begins, it flags up warnings and aborts if there are
   0 - Checking installation requirements...
   Missing optional settings:
     - [0] The memory_limit setting in your PHP configuration is lower than the suggested minimum limit of 512M. Mautic can have performance issues with large datasets without sufficient memory.
+  Continue with install anyway? [yes/no]yes
   Ready to Install!
   1 - Creating database...
   1.1 - Creating schema...
