@@ -146,7 +146,14 @@ Use the command ``path/to/php bin/console mautic:install --help`` for the list o
         --admin_email=ADMIN_EMAIL            Admin email.
         --admin_password=ADMIN_PASSWORD      Admin user.
 
-The ``step`` help text lists five steps, but the command has four: ``3`` runs the final step, and any other value starts at step ``0``.
+The ``step`` argument sets the step the installation starts from. After each step succeeds, the command continues with the next one until the installation completes:
+
+* ``0`` checks the installation requirements. This is the default.
+* ``1`` creates the database, its schema, and the default data.
+* ``2`` creates the administrator User.
+* ``3`` runs the final steps. It saves the site URL to the configuration and records the database migrations as applied.
+
+Any other value, including the ``4`` the help text lists, starts at step ``0``.
 
 Use the syntax below within a ``local.php`` file:
 
