@@ -232,7 +232,7 @@ To promote a variant, select its **Make winner** trophy, then select **Make winn
    * turns off the other variants
    * stops the A/B test
 
-   Mautic doesn't automatically send the winning Email to the remaining Contacts.
+Mautic then sends the winning Email to the remaining Contacts the next time the ``mautic:broadcasts:send`` command runs.
 
 .. vale off
 
