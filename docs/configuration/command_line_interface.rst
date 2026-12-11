@@ -210,6 +210,12 @@ These are the commands you may need to use in relation to your Mautic instance.
    * - ``mautic:forms:delete-orphan-form-submission-records-from-form-results-table``
      - Deletes orphan records from results tables for deleted Form submissions.
      -
+   * - ``mautic:forms:scheduled_export``
+     - Processes queued CSV exports of Form results and sends each requesting User an Email with a link to download the file, when the **Export CSV form results in the background** setting is on. See :ref:`Export Form results cron job`.
+     -
+   * - ``mautic:forms:cleanup_exported_files``
+     - Deletes Form results export files older than the number of days you pass as an argument, or than the ``clear_export_files_after_days`` configuration parameter when you pass none.
+     -
 
 .. vale on
 
