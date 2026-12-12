@@ -330,7 +330,7 @@ This is how you would configure Mautic's Email configuration:
     :width: 400
     :alt: Email DSN settings for the SendGrid API with an empty User field, a masked Password field, and a saved DSN preview showing SECRET in place of the key
 
-Enter the API key in **Password**, leave **User** empty, and save the configuration. Mautic now uses the SendGrid API to send Emails.
+Enter ``sendgrid+api`` in **Scheme** and ``default`` in **Host**. Enter the API key in **Password**, leave **User** empty, and save the configuration. Mautic now uses the SendGrid API to send Emails.
 
 This works for any API transport that needs only one credential, not only SendGrid. Mautic reads each transport's credential requirements from its installed package or Plugin, so it doesn't rely on a list of providers. Install the package or Plugin for your transport before you configure it. Mautic saves the DSN in the format the transport expects, such as ``sendgrid+api://KEY@default``, even though you enter the key in **Password**.
 
