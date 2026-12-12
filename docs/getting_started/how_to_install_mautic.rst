@@ -159,7 +159,7 @@ If step ``0`` finds missing optional settings, such as a low PHP ``memory_limit`
 
 .. warning::
 
-   Unless you add ``--db_backup_tables=true`` to the command, the installation deletes existing Mautic tables without a backup. This covers any table in the database with the same name as a table Mautic creates. The command ignores ``db_backup_tables`` in ``local.php``, so setting it to ``true`` there doesn't keep your tables. With ``--db_backup_tables=true``, the installation renames those tables with the backup prefix, ``bak_`` by default, instead of deleting them.
+   Unless you add ``--db_backup_tables=true`` to the command, the installation deletes existing Mautic tables without a backup. This covers any table in the database with the same name as a table Mautic creates. The command ignores ``db_backup_tables`` in ``local.php``, so setting it to ``true`` there doesn't keep your tables. With ``--db_backup_tables=true``, the installation keeps those tables by renaming them with the backup prefix, ``bak_`` by default. Before it renames them, it deletes any existing tables that already use those backup names, such as ``bak_`` tables from an earlier installation. As a result, running the installation again with this option replaces the previous backup. If you need an earlier backup, copy its tables to another database before you run the installation again.
 
 Use the syntax below within a ``local.php`` file:
 
