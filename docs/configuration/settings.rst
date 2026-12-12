@@ -758,6 +758,8 @@ The screenshot below shows the default values.
 
 * **Max delay** - The maximum delay in milliseconds between retry attempts. Set to ``0`` for no limit. Negative values aren't allowed. The default is ``0``.
 
+* **Jitter** - The share of each retry delay that varies at random, from ``0`` to ``1``. For example, with a delay of 1000 ms and a jitter of ``0.1``, the first retry waits between 900 ms and 1100 ms. Set to ``0`` so that every retry of the same step waits the same time. If you use the :ref:`AMQP` transport, set it to ``0`` to keep one delay queue per retry step instead of one for each distinct wait. Values outside ``0`` to ``1`` aren't allowed. The default is ``0.1``. Mautic also applies this setting to retries of messages from the Queue for failures.
+
 Queue for failures
 ------------------
 
