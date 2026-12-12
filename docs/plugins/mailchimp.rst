@@ -139,4 +139,6 @@ The list options control what MailChimp sends to the Contact:
 
 .. vale on
 
-If the Contact has no value in the field mapped to **Email**, or MailChimp rejects the Contact, the action fails and shows the reason. In a Campaign, the reason appears on the failed event.
+If the Contact has no value in the field mapped to **Email**, or MailChimp rejects the Contact, the push fails. In a Campaign, the action fails and the reason appears on the failed event. Form and Point Trigger actions don't show the reason.
+
+If the Contact is already a member of the list, the push succeeds, but Mautic doesn't update the member's fields in MailChimp.
