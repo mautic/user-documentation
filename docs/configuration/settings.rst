@@ -327,8 +327,8 @@ After that, you can configure the transport in the Mautic configuration. The exa
 This is how you would configure Mautic's Email configuration:
 
   .. image:: images/sendgrid-api-dsn.png
-    :width: 600
-    :alt: Email DSN settings for the SendGrid API with an empty User field, a masked Password field, and a saved DSN preview that shows SECRET in place of the key
+    :width: 400
+    :alt: Email DSN settings for the SendGrid API with an empty User field, a masked Password field, and a saved DSN preview showing SECRET in place of the key
 
 Enter the API key in **Password**, leave **User** empty, and save the configuration. Mautic now uses the SendGrid API to send Emails.
 
