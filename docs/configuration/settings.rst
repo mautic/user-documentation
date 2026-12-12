@@ -327,14 +327,20 @@ After that, you can configure the transport in the Mautic configuration. The exa
 This is how you would configure Mautic's Email configuration:
 
   .. image:: images/sendgrid-api-dsn.png
-    :width: 400
-    :alt: SendGrid API DSN example
+    :width: 600
+    :alt: Email DSN settings for the SendGrid API with an empty User field, a masked Password field, and a saved DSN preview that shows SECRET in place of the key
 
-Save the configuration. Mautic now uses the SendGrid API to send Emails.
+Enter the API key in **Password**, leave **User** empty, and save the configuration. Mautic now uses the SendGrid API to send Emails.
 
-For an installed API transport that needs only one credential, such as ``sendgrid+api``, you can enter the API key in either **User** or **Password**. Whichever field you use, Mautic saves the DSN in the format the transport expects, such as ``sendgrid+api://KEY@default``. When you reopen the Email settings, **User** is empty, **Password** shows the key masked, and the current DSN shows ``SECRET`` in place of the key. This also applies to a configuration you saved earlier with the key in **User**. Opening the settings doesn't change the saved configuration. To replace the key, enter the new key in **User** or **Password** and save.
+This works for any API transport that needs only one credential, not only SendGrid. Mautic reads each transport's credential requirements from its installed package or Plugin, so it doesn't rely on a list of providers. Install the package or Plugin for your transport before you configure it. Mautic saves the DSN in the format the transport expects, such as ``sendgrid+api://KEY@default``, even though you enter the key in **Password**.
 
-SMTP transports, and API transports that need two credentials, such as ``ses+api`` or ``mailgun+api``, still need both **User** and **Password**.
+When you reopen the Email settings, **User** is empty, **Password** shows the key masked, and the current DSN shows ``sendgrid+api://SECRET@default``. A configuration saved earlier with the key in **User** shows the same way. Opening the settings doesn't change the saved configuration, so you don't need to regenerate or reconfigure existing configurations. To replace the key, enter the new key in **Password** and save.
+
+.. note::
+
+   For compatibility with earlier configurations, Mautic also accepts a single API key in **User** and saves the same DSN. For new configurations, enter the key in **Password**.
+
+SMTP transports, and API transports that need two credentials, such as ``ses+api``, need both **User** and **Password**.
 
 .. warning::
   It's a nice perk that Mautic can use any transport provided by Symfony Mailer. However, be aware that such transports from Symfony **don't support batch sending, even via API**. They only send one Email per request, as opposed to a thousand Emails per request as is the case with some Mautic transports, which can make them slow at scale. They also **don't support transport callback handling used for bounce management**. If you plan to send larger volumes of Emails or need to use features which require callback handling, please consider using Email transports built specifically for such use. These Plugins are available in the :doc:`Mautic Marketplace </marketplace/marketplace>`.
