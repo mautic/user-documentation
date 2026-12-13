@@ -101,7 +101,7 @@ To create an Administrator account for your Mautic instance, enter values for th
   :width: 600
   :alt: Screenshot showing the create User screen
 
-Select **Next Step**. Mautic finishes the installation and displays the **Mautic Installation - Final Steps** window. Select **Proceed to Mautic** to open the login screen.
+Click **Next Step**. Mautic finishes the installation and displays the **Mautic Installation - Final Steps** window. Click **Proceed to Mautic** to open the login screen.
 
 Logging into Mautic
 ~~~~~~~~~~~~~~~~~~~
@@ -112,7 +112,7 @@ On the Mautic login screen, enter the administrator credentials you set during i
   :width: 600
   :alt: Mautic login screen with fields for your credentials and the Login button
 
-Select **Login** to continue working on your Mautic instance.
+Click **Login** to continue working on your Mautic instance.
 
 After installation, configure your Email transport in **Settings** > **Configuration** > **Email Settings**. See :ref:`Email settings`.
 
