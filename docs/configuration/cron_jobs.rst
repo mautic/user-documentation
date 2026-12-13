@@ -334,6 +334,7 @@ Some Contacts that still need the Email have a lower ID than the cursor. These i
 
 * once per interval, every 300 seconds by default
 * on the next run after a run reaches the end of the Segment
+* in the same run, if the Email has a deactivation date and the run reaches the end of the Segment
 * on every run within one interval of the Email's deactivation date
 
 To change the interval, set it in seconds in your ``config/local.php`` file:
