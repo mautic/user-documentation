@@ -16,7 +16,7 @@ There are two ways to update Mautic:
 If your instance is in production, has a large number of Contacts and/or is  on shared hosting, it's **strongly** recommended that you update at the command line.
 
 .. warning::
-    Updating in the User interface requires a significant amount of resources, and can be error-prone if the server restricts resource allocation. A failed update or corrupted data can result from this. It's planned to remove this feature in Mautic 5.0, requiring updating at the command line.
+    Updating in the User interface requires a significant amount of resources, and can be error-prone if the server restricts resource allocation. A failed update or corrupted data can result from this. Mautic 4.2 deprecated this feature, and Mautic 7.0 removes it, so from Mautic 7.0 you have to update at the command line.
 
 Updating at the command line (non-Composer based installations)
 ***************************************************************
@@ -106,8 +106,7 @@ Follow the steps below to update your core files.
 .. code-block:: shell
 
     bin/console cache:clear
-    bin/console mautic:update:apply --finish
-    bin/console doctrine:migration:migrate --no-interaction
+    bin/console doctrine:migrations:migrate --no-interaction
     bin/console cache:clear
 
 Updating in the browser
@@ -121,7 +120,7 @@ When updating Mautic, there are several tasks which can take a long time to comp
 
 When updating within the browser, problems usually manifest as the update hanging part way through, or crashing with an error. They often arise as a result of resource limitation, particularly on shared hosting environments. 
 
-For this reason, it's **always recommended** that you :ref:`update at the command line<installing updates at the command line>` wherever possible. From Mautic 5.0 the ability to update in the browser is completely removed, and you have to update at the command line.
+For this reason, it's **always recommended** that you :ref:`update at the command line<installing updates at the command line>` wherever possible. Mautic 7.0 removes the ability to update in the browser, so from Mautic 7.0 you have to update at the command line.
 
 Before you commence updating, **please ensure that you have a tested backup of your Mautic instance**.
 
