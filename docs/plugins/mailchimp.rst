@@ -14,21 +14,21 @@ Get MailChimp API key
 
    |
 
-   .. image:: images/plugins-mailchimp-create-api-key-1-and-2.png
+   .. image:: images/plugins_mailchimp_create_api_key_1_and_2.png
       :width: 800
       :alt: MailChimp account screen with arrows pointing at the Extras menu and its API keys option
       :align: center
 
    |
 
-   .. image:: images/plugins-mailchimp-create-api-key-3a.png
+   .. image:: images/plugins_mailchimp_create_api_key_3a.png
       :width: 400
       :alt: Your API keys section in MailChimp with an arrow pointing at the Create A Key button
       :align: center
 
    |
 
-   .. image:: images/plugins-mailchimp-create-api-key-3b-and-3c.png
+   .. image:: images/plugins_mailchimp_create_api_key_3b_and_3c.png
       :width: 400
       :alt: Name New API Key screen in MailChimp with arrows pointing at the API Key Name field and the Generate Key button
       :align: center
@@ -46,9 +46,9 @@ Configure the Plugin
 
    |
 
-   .. image:: images/plugins-mailchimp-plugins-list.png
+   .. image:: images/plugins_mailchimp_plugins_list.png
       :width: 800
-      :alt: Manage Plugins page with the MailChimp Plugin highlighted
+      :alt: Manage Plugins page with the Plugins item in the Settings menu and the MailChimp Plugin highlighted
       :align: center
 
    |
@@ -58,7 +58,7 @@ Configure the Plugin
 
    |
 
-   .. image:: images/plugins-mailchimp-enabled-auth.png
+   .. image:: images/plugins_mailchimp_enabled_auth.png
       :width: 400
       :alt: MailChimp Plugin's highlighted Enabled/Auth tab with the enable switch set to Yes and an API key entered
       :align: center
@@ -70,7 +70,7 @@ Configure the Plugin
 
    |
 
-   .. image:: images/plugins-mailchimp-features.png
+   .. image:: images/plugins_mailchimp_features.png
       :width: 400
       :alt: MailChimp Plugin's highlighted Features tab with the push feature selected
       :align: center
@@ -96,7 +96,7 @@ Each push action has its own MailChimp list and field mapping, so different Camp
 
    |
 
-   .. image:: images/plugins-mailchimp-campaign-action-list.png
+   .. image:: images/plugins_mailchimp_campaign_action_list.png
       :width: 400
       :alt: Campaign Builder Actions list with the push action highlighted
       :align: center
@@ -104,14 +104,14 @@ Each push action has its own MailChimp list and field mapping, so different Camp
    |
 
 #. Select **MailChimp** as the Integration.
-#. In **List**, select the MailChimp list to add the Contacts to.
+#. In **List**, select the MailChimp list to add the Contacts to. The form lets you save the action without a list, but every push from the action then fails.
 #. Set **Enable double opt in** and **Send welcome email** to **Yes** or **No**.
 #. For each MailChimp field, select the Mautic field that provides its value. You must map a field to **Email**.
 #. Click **Add**.
 
    |
 
-   .. image:: images/plugins-mailchimp-push-action.png
+   .. image:: images/plugins_mailchimp_push_action.png
       :width: 400
       :alt: Push action settings with the MailChimp Integration, the list, the opt-in and welcome Email switches, and the Email field mapping highlighted
       :align: center
@@ -126,19 +126,21 @@ If you don't have a list in MailChimp yet, create one in MailChimp before you ad
 
 * **Contact ID**
 * **Contact's timeline link**
-* **Do not contact by email** - whether the Contact accepts Emails from Mautic
+* **Do not contact by email** - ``1`` if the Contact doesn't accept Emails from Mautic, or ``0`` if they do
 
 .. vale on
 
-The list options control what MailChimp sends to the Contact:
+If MailChimp requires a field and the Contact has no value in the Mautic field mapped to it, Mautic sends 'Unknown' for that field.
+
+The list options control how MailChimp handles the Contact:
 
 .. vale off
 
 * **Enable double opt in** - MailChimp sends a confirmation Email, and the Contact must confirm before joining the list. Until then, MailChimp lists the Contact as pending.
-* **Send welcome email** - MailChimp sends its welcome Email to the Contact.
+* **Send welcome email** - Mautic asks MailChimp to send its welcome Email to the Contact. MailChimp decides whether to send it.
 
 .. vale on
 
-If the Contact has no value in the field mapped to **Email**, or MailChimp rejects the Contact, the push fails. In a Campaign, the action fails and the reason appears on the failed event. Form and Point Trigger actions don't show the reason.
+If the action has no list, the Contact has no value in the field mapped to **Email**, or MailChimp rejects the Contact, the push fails. In a Campaign, the action fails and the reason appears on the failed event. Form and Point Trigger actions don't show the reason.
 
 If the Contact is already a member of the list, the push succeeds, but Mautic doesn't update the member's fields in MailChimp.
