@@ -47,6 +47,8 @@ Visits specific URL
 
 The **Visits specific URL** action awards Points when a Contact visits a tracked URL that matches an address you specify. When you choose this action from **Action taken by Contact**, Mautic displays these fields:
 
+.. vale off
+
 * **Page URL** - The address to track. Plain text matches anywhere in the visited URL, and Mautic ignores ``http://`` or ``https://``. For example, ``product/123`` matches ``https://example.com/product/1234``. Wildcard patterns such as ``*product/123*`` also work.
 
 * **Total time spent** - Awards Points once the Contact has spent at least this much time on the matching URL across all their visits.
@@ -68,6 +70,8 @@ Mautic evaluates the action on every tracked hit, including visits to Landing Pa
 These totals include only hits whose URL contains the **Page URL** as you enter it, including any ``http://`` or ``https://``. For example, if **Page URL** is ``https://example.com/product``, a visit to ``http://example.com/product`` matches the action but doesn't add to either total. To count visits over both ``http://`` and ``https://``, leave the scheme out of **Page URL**.
 
 **First visit only**, **Returns within**, and **Returns after** describe the current visit, so the Contact meets them only when the current hit matches the **Page URL**. If you combine them with **Total time spent**, Mautic evaluates the total time only on a visit to the matching URL.
+
+.. vale on
 
 .. vale off
 
