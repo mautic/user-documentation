@@ -27,7 +27,7 @@ The following fields are available:
 
 - **Disable search indexing** - If Yes, Mautic prevents search engines from finding and displaying the Form in search results by sending the ``noindex`` http header.
 
-- **Kiosk Mode** - Use this for a Form that several people fill in on the same device at a conference or event. Marketers may refer to this as 'data entry mode'. If you select **Protect visitor privacy**, Mautic doesn't track the people who submit the Form. The Form doesn't set tracking cookies, and Mautic doesn't store the IP address or device of the person submitting it, so the IP address column in the Form's Results stays empty. Mautic also doesn't link a submission to the Contact it tracks on the device. If the Form has no fields mapped to Contact fields, the submission has no Contact, so Mautic skips Form actions that change a Contact and doesn't trigger Campaigns or Point Actions. The default, **Track visitor data**, tracks the people who submit the Form as usual.
+- **Kiosk Mode** - Use this for a Form that several people fill in on the same device at a conference or event. Marketers may refer to this as 'data entry mode'. If you select **Protect visitor privacy**, Mautic doesn't track the people who submit the Form. The Form doesn't set tracking cookies, and Mautic doesn't store the IP address or device of the person submitting it, so the IP address column in the Form's Results stays empty. Mautic also doesn't link a submission to the Contact it tracks on the device. If the Form has no fields mapped to Contact or Company fields, the submission has no Contact, so Mautic skips Form actions that change a Contact and doesn't trigger Campaigns or Point Actions. The default, **Track visitor data**, tracks the people who submit the Form as usual. Mautic handles Form submissions the same way as **Protect visitor privacy** for visitors it doesn't track, such as visitors whose browsers send a ``Sec-GPC: 1`` or ``DNT: 1`` header. See :ref:`Form submissions from visitors Mautic doesn't track<Form submissions from visitors Mautic doesn't track>`.
 
 - **Use Theme style** - If Yes, the Form displays with the styling from either the selected Mautic Theme or the Attributes tab of the Form Fields. When No, the Form adopts the styling of where it's embedded.
 
@@ -188,8 +188,6 @@ To add a new field to your Form:
    - **Select: Single or multiple choices** - This option shows a dropdown list where a visitor may choose one option. This field also allows multiple selections, which changes the display to a box with the options listed. On a mobile device, a single select box shows a dialog box with radio buttons, and with checkboxes for a multi-select field.
 
    - **Slider** - This field provides an interactive slider control that allows visitors to select a numeric value from a predefined range by dragging a handle along a track. The slider displays the minimum and maximum values at each end and shows the current selected value as the visitor moves the handle.
-
-   - **Social login** - This allows the visitor to connect their Twitter, Facebook or LinkedIn profiles with their Contact record. You must configure the Plugin for the social network before using this field.
 
    - **Text: Short answer** - This field shows a text box with 255 characters available. Common uses include specifying the visitor's first name, last name, city, and so forth.
 
@@ -501,6 +499,31 @@ You can style the message itself as you like, and you can click to insert the su
 .. image:: images/forms/send_form_results.png
   :width: 600
   :alt: Screenshot showing the send Form results action.
+
+.. vale off
+
+Finding Forms with Form actions
+===============================
+
+.. vale on
+
+To review which Forms change Contacts or send notifications when someone submits them, filter the Forms list to Forms with Form actions.
+
+#. Go to **Components > Forms**.
+#. Click the **Quick filters** funnel icon next to the search box. The **Others** group contains **With actions**.
+#. Select **With actions** and click **Apply selected**.
+
+   .. image:: images/forms/forms_quick_filters_with_actions.png
+      :width: 600
+      :alt: Forms list with the Quick filters panel open, and the Quick filters icon, the With actions option, and the Apply selected button highlighted
+
+   Mautic adds the ``has:actions`` search filter to the search box and lists only Forms with at least one Form action.
+
+   .. image:: images/forms/forms_list_has_actions_filter.png
+      :width: 600
+      :alt: Forms list with has:actions in the search box, listing only the two Forms that have Form actions
+
+You can also type ``has:actions`` in the search box and combine it with other search filters. For the other Forms search filters, such as ``is:expired``, ``is:pending``, and ``has:results``, see :ref:`Forms search filters <Forms search filters>`.
 
 .. vale off
 
