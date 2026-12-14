@@ -1013,7 +1013,9 @@ The copy opens in a browser, and its link is the same for every recipient of the
 * Contact field tokens show their default value, such as ``Friend`` in ``{contactfield=firstname|Friend}``, or nothing when the token has no default. A token that formats its value, such as ``{contactfield=date_added|date}`` or ``{contactfield=country|label}``, is empty. Contact field tokens in link URLs also show their default value. Contact Owner tokens are empty, and Dynamic Content shows its default content. In the subject of the new message, Contact field tokens show their default value. The subject leaves out other tokens, such as Contact Owner tokens.
 * ``{webview_url}`` and ``{webview_text}`` link to the copy itself.
 
-Anyone with the link can open the copy, and search engines don't index it. The link doesn't expire. Mautic builds the copy from the Email's current content, so a copy opened after you edit the Email shows your edits. To withdraw the copy, remove the ``{forward_text}`` and ``{forward_url}`` tokens from the Email, or deactivate the Email. The copy's link then shows a not-found error.
+Adding ``{forward_text}`` or ``{forward_url}`` makes the copy public at a permanent link, whatever the Email's public preview setting is. Anyone with the link can open the copy, and search engines don't index it. The link doesn't expire. Mautic builds the copy from the Email's current content, so a copy opened after you edit the Email shows your edits. Before you reuse the Email for content that shouldn't be public, withdraw the copy.
+
+To withdraw the copy, remove the ``{forward_text}`` and ``{forward_url}`` tokens from the Email, or set **Active** to **No** in the Email's settings. The copy's link then shows a not-found error.
 
 Bounce management
 *****************
