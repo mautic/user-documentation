@@ -65,7 +65,7 @@ Mautic evaluates the action on every tracked hit, including visits to Landing Pa
 
 * **Total time spent** only - on the hit that follows a visit to the matching URL.
 * **Page hits** only - on a visit to the matching URL.
-* Both - on a visit to the matching URL and on the hit that follows it. The Contact must meet both thresholds on the same hit.
+* Both - on the hit that follows a visit to the matching URL. Mautic also evaluates a visit to the matching URL when the Contact's previous hit wasn't on the matching URL, but only if that visit is the one that brings the Contact to the **Page hits** threshold. The Contact must meet both thresholds on the same hit.
 
 These totals include only hits whose URL contains the **Page URL** as you enter it, including any ``http://`` or ``https://``. For example, if **Page URL** is ``https://example.com/product``, a visit to ``http://example.com/product`` matches the action but doesn't add to either total. To count visits over both ``http://`` and ``https://``, leave the scheme out of **Page URL**.
 
