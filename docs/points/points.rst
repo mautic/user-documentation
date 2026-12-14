@@ -57,11 +57,17 @@ The **Visits specific URL** action awards Points when a Contact visits a tracked
 
 * **Returns within** and **Returns after** - Award Points when the Contact returns to the matching URL within, or after, the time period you set.
 
-Mautic checks the action on every tracked hit, including visits to Landing Pages, and awards Points only when the Contact meets every condition you set.
+Mautic evaluates the action on every tracked hit, including visits to Landing Pages, and awards Points only when the Contact meets every condition you set.
 
-**Total time spent** and **Page hits** count activity on the matching URL across all the Contact's visits. Mautic measures time spent with the tracking script, so a visit's time counts only after the Contact loads another tracked URL. Mautic checks **Total time spent** on that next hit. That hit can be on any tracked URL, so the Contact doesn't need to return to the matching URL. Mautic checks **Page hits** when the Contact visits the matching URL.
+**Total time spent** and **Page hits** count activity on the matching URL across all the Contact's visits. Mautic measures time spent with the tracking script, so a visit's time counts only after the Contact loads another tracked URL. That next hit can be on any tracked URL, so the Contact doesn't need to return to the matching URL. When Mautic evaluates these thresholds depends on which ones you set:
 
-**First visit only**, **Returns within**, and **Returns after** describe the current visit, so the Contact meets them only when the current hit matches the **Page URL**. If you combine them with **Total time spent**, Mautic checks the total time only on a visit to the matching URL.
+* **Total time spent** only - on the hit that follows a visit to the matching URL.
+* **Page hits** only - on a visit to the matching URL.
+* Both - on a visit to the matching URL and on the hit that follows it. The Contact must meet both thresholds on the same hit.
+
+These totals include only hits whose URL contains the **Page URL** as you enter it, including any ``http://`` or ``https://``. For example, if **Page URL** is ``https://example.com/product``, a visit to ``http://example.com/product`` matches the action but doesn't add to either total. To count visits over both ``http://`` and ``https://``, leave the scheme out of **Page URL**.
+
+**First visit only**, **Returns within**, and **Returns after** describe the current visit, so the Contact meets them only when the current hit matches the **Page URL**. If you combine them with **Total time spent**, Mautic evaluates the total time only on a visit to the matching URL.
 
 .. vale off
 
