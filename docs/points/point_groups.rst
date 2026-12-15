@@ -88,7 +88,7 @@ Contact details
 The **Points** card on a Contact's detail page shows the Contact's Points and their score in every Point Group.
 
 .. image:: images/contact-group-points.png
-  :width: 600
+  :width: 400
   :alt: Points card with a total of 85 Points, five Point Groups and their scores, and a positive points distribution bar
 
 The card contains these parts:
