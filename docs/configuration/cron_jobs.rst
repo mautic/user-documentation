@@ -46,6 +46,24 @@ By default, the script processes Contacts in batches of 300. If this is too many
 
 You can also limit the number of Contacts to process per script execution using ``--max-contacts`` to further limit resources used.
 
+Segment rebuild intervals
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+By default, each run of ``mautic:segments:update`` rebuilds every Segment. To rebuild a Segment on its own schedule, set its **Rebuild interval (minutes)** when you :ref:`create or edit the Segment<creating a segment>`. Use a value from 15 to 1440. The command then skips the Segment until the interval has passed since its last rebuild started. Mautic doesn't wait for the interval in these cases:
+
+* You edited the Segment after its last rebuild started. Mautic rebuilds it on the next run.
+* The last rebuild didn't finish. Mautic tries again after 15 minutes.
+
+To rebuild one Segment straight away, whatever its interval, run the command with ``--list-id=X``, replacing X with the Segment ID.
+
+To rebuild only the active Segments that have a rebuild interval, and only when their interval has passed, use the ``--only-due`` option:
+
+.. code-block:: php
+
+    php /path/to/mautic/bin/console mautic:segments:update --only-due
+
+This option uses its own lock, so you can run it every minute alongside your regular Segment cron job. You can't combine ``--only-due`` with ``--list-id``.
+
 .. vale off
 
 Campaign cron jobs
