@@ -51,7 +51,7 @@ List of Plugins
 
 The list of Plugins available in the Marketplace is accessible from your Mautic administration menu. Click the **cog icon** in the top right hand corner to display the menu.
 
-The Marketplace lists Plugins, Themes, and Campaigns as cards. Each card shows the package's name, a short description, its type, its average community rating, and its downloads. You can search for specific keywords. The Packagist API doesn't support sorting, so you can't sort the list.
+The Marketplace lists Plugins, Themes, and Campaigns from the Marketplace registry as cards. Each card shows the package's name, a description, its type, its average community rating, and its downloads. The description is the package's headline, or its short description if it has no headline. You can search for specific keywords. The list doesn't offer sorting.
 
 * Click a package card to view details.
 
