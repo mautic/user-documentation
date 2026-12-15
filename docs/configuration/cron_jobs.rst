@@ -51,7 +51,7 @@ Segment rebuild intervals
 
 By default, each run of ``mautic:segments:update`` rebuilds every Segment. To rebuild a Segment on its own schedule, set its **Rebuild interval (minutes)** when you :ref:`create or edit the Segment<creating a segment>`. Use a value from 15 to 1440. The command then skips the Segment until the interval has passed since its last rebuild started. Mautic doesn't wait for the interval in these cases:
 
-* You edited the Segment after its last rebuild started. Mautic rebuilds it on the next run.
+* You changed the filters of the Segment after its last rebuild started. Mautic rebuilds it on the next run.
 * The last rebuild didn't finish. Mautic tries again after 15 minutes, or after ten times the last build time if that's longer. It never waits longer than the interval.
 
 To rebuild one Segment straight away, whatever its interval, run the command with ``--list-id=X``, replacing X with the Segment ID.
