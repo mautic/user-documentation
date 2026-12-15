@@ -258,6 +258,24 @@ Currently supported are audit log entries, visitors - anonymous Contacts - and v
 
 Use the ``--gdpr`` flag to delete data to fulfill GDPR European regulation. This deletes Contacts that have been inactive for 3 years.
 
+.. vale off
+
+The command also deletes old Form submissions when you enter a number of days in **Delete form submissions after (days)** under **Configuration > Form Settings**. It deletes the submissions older than that number of days, with their values in the Form results and their uploaded files. The ``--days-old`` and ``--gdpr`` options don't change this period.
+
+.. vale on
+
+The command deletes Form submissions by age only, so it also deletes submissions that belong to a Contact. It removes only the submission records and their uploaded files. The Contact, the values the submission saved to the Contact's fields, and the Contact's activity history stay. This cleanup doesn't erase a Contact's personal data from Mautic. The deleted submissions no longer count toward the Form's :ref:`submission limit <Submission limits>`, so a Form that reached its limit accepts new submissions again. When the field is empty, the command keeps all Form submissions. With ``--dry-run``, the **Form submissions** row shows how many submissions the command would delete.
+
+.. vale off
+
+In the Form's details, **Total submissions** and **Associated contacts** count only the submissions Mautic still stores, so they can drop after a cleanup. **Submissions recorded** stays the same.
+
+.. vale on
+
+When you run the command without ``--dry-run`` or ``--no-interaction``, it states the Form submission period before it asks you to confirm. The audit log entry for the run also records the period.
+
+If Mautic can't delete a submission's uploaded file, the command keeps that submission and shows it in a separate row of the results table. A later run tries to delete the file again.
+
 **This permanently deletes data. Be sure to verify database backups before using as appropriate.**
 
 .. code-block:: php
