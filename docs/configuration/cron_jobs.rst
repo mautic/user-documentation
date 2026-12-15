@@ -52,7 +52,7 @@ Segment rebuild intervals
 By default, each run of ``mautic:segments:update`` rebuilds every Segment. To rebuild a Segment on its own schedule, set its **Rebuild interval (minutes)** when you :ref:`create or edit the Segment<creating a segment>`. Use a value from 15 to 1440. The command then skips the Segment until the interval has passed since its last rebuild started. Mautic doesn't wait for the interval in these cases:
 
 * You edited the Segment after its last rebuild started. Mautic rebuilds it on the next run.
-* The last rebuild didn't finish. Mautic tries again after 15 minutes.
+* The last rebuild didn't finish. Mautic tries again after 15 minutes, or after ten times the last build time if that's longer. It never waits longer than the interval.
 
 To rebuild one Segment straight away, whatever its interval, run the command with ``--list-id=X``, replacing X with the Segment ID.
 
@@ -63,6 +63,8 @@ To rebuild only the active Segments that have a rebuild interval, and only when 
     php /path/to/mautic/bin/console mautic:segments:update --only-due
 
 This option uses its own lock, so you can run it every minute alongside your regular Segment cron job. You can't combine ``--only-due`` with ``--list-id``.
+
+Only one run of the command rebuilds a Segment at a time, even when the Segment has no interval. When another run is already rebuilding a Segment, the command skips it and shows 'Segment X skipped because another run started its rebuild'.
 
 .. vale off
 
