@@ -97,7 +97,7 @@ The **Description** section below the header shows the package's detailed descri
 Overview
 ========
 
-For Plugins and Themes, the **Overview** tab shows the command to install the package from the command line. Campaign packages don't show this command.
+For Plugins and Themes, the **Overview** tab shows the command to install the package from the command line. Campaign packages have no **Overview** tab and show only the **Details** tab.
 
 Latest stable version
 =====================
