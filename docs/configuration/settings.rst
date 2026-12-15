@@ -700,7 +700,7 @@ The *Path* field holds the RabbitMQ virtual host followed by the exchange name, 
 
 .. note::
 
-   The *Path* field shows the path as it appears in the DSN, with special characters percent-encoded. A path saved as ``%2f/emails`` shows as ``%2f/emails``, not as ``emails``. Keep the encoded form when you edit the settings, otherwise the virtual host changes.
+   The *Path* field shows the path as it appears in the DSN, with special characters percent-encoded. A path entered as ``%2f/emails`` shows as ``%2F/emails`` after you save it, not as ``emails``. The encoded forms ``%2f`` and ``%2F`` are both valid; Mautic normalizes the hexadecimal letters when it rebuilds the DSN. Keep the encoded form when you edit the settings, otherwise the virtual host changes.
 
 See :xref:`queue-amqp-transport` for the complete list of configuration options.
 
