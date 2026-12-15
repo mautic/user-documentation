@@ -52,9 +52,9 @@ For each type of Focus Item, there are settings to configure which control the t
 Cookies before Mautic tracking starts
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A Focus Item doesn't write its frequency and dismissal cookies, ``mautic_focus_{id}`` and ``mautic_focus_{id}_closed``, until Mautic tracking starts on the page. ``{id}`` is the Focus Item's ID. Until then, the Focus Item keeps these values on the current page only. Once Mautic tracking starts, it writes the cookies, and **How often to engage** and **Stop engaging after closing Focus** work as usual.
+A Focus Item doesn't write its frequency and dismissal cookies until Mautic tracking starts on the page. These are the ``mautic_focus_{id}`` and ``mautic_focus_{id}_closed`` cookies, where ``{id}`` is the Focus Item's ID. Until then, the Focus Item keeps these values on the current page only. Once Mautic tracking starts, it writes the cookies, and **How often to engage** and **Stop engaging after closing Focus** work as usual.
 
-Before Mautic tracking starts, nothing carries over to the next page. For example, a Focus Item set to show **Once per session** shows again on every page the visitor opens, and a visitor who closes it sees it again on the next page. The Bar style still sets a cookie to remember whether the visitor collapsed the bar.
+Before Mautic tracking starts, nothing carries over to the next page. For example, a Focus Item set to show **Once per session** shows again on every page the visitor opens. A visitor who closes it sees it again on the next page. The Bar style still sets a cookie to remember whether the visitor collapsed the bar.
 
 See :doc:`/configuration/tracking_script` for how to load Mautic tracking after consent.
 
