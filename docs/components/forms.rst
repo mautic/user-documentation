@@ -249,7 +249,7 @@ Phone number validation
 
 A Phone field's Validation tab has settings that reject phone numbers in the wrong format, so the numbers you collect are more reliable:
 
-* **Country-specific validation** - Select the country whose phone numbers the field accepts. Visitors can enter the number in the country's national format or in the international format with the country code. The list contains the countries that have a phone number format in Mautic. Select **None** to accept numbers from any country.
+* **Country-specific validation** - Select the country whose phone numbers the field accepts. Visitors can enter the number in the country's national format or in the international format with the country code. The list contains the countries that have a phone number format in Mautic. Select **None** to turn off only the country validation. **Validate as international format** still applies if you set it to **Yes**.
 
 * **Validation message** - The message the visitor sees when the number isn't valid for the selected country. If you leave it blank, Mautic shows 'Please enter a valid {country} phone number.' with the name of the selected country.
 
