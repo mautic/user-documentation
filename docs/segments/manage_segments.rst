@@ -135,7 +135,7 @@ To export Contacts of a Segment:
       :alt: Highlight of view 1 Contact label at Mautic Contact Segments interface.
 
    |
-#. Click the up and down icon next to the search bar to open the **Import/Export** options.
+#. Click **Data** next to the search bar.
 #. Click **Export to CSV** or **Export to Excel** to export the Contacts in your preferred format.
 
    |
@@ -321,7 +321,7 @@ If you have a list outside of Mautic, saved as a UTF-8 encoded CSV file, you can
 
 1. Click **Contact**.
 
-2. Click the menu in the upper-right hand corner and select **Import**.
+2. Click **Data** at the top of the Contacts table, then select **Import**.
 
 3. Ensure the file is in a UTF-8 CSV format. Select your file then click **Upload**.
 
