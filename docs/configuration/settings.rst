@@ -451,7 +451,7 @@ Message settings
 
 You can set the web view text, the default Email signature, the unsubscribe text, and the unsubscribed and resubscribed confirmation messages for each language, so Contacts see these texts in the language of the Email they received. Each of these settings is a list where each row pairs a language with its text. To add a language, select **Add translation**, choose the language, and enter its text.
 
-When Mautic sends an Email, it uses the text for the Email's language. If that language has no text, Mautic uses the text for its base language - for example, Portuguese for an Email in Brazilian Portuguese - and then the text for the **Default language** in **System settings**. The unsubscribed and resubscribed confirmation messages use the language of the Email that contained the link.
+When Mautic sends an Email, it uses the text for the Email's language. If that language has no text, Mautic tries its base language - for example, Portuguese for an Email in Brazilian Portuguese - then the **Default language** in **System settings**, and then the default language's base language. If none of these languages has text, Mautic uses the text of the first language in the list that has text. The unsubscribed and resubscribed confirmation messages use the language of the Email that contained the link. If Mautic can't find the record of that Email for the Contact, the unsubscribed confirmation message uses the Contact's preferred language.
 
 * **Text for the** ``{webview_text``} **token** - The message indicating the reader can view the Email in their browser. The default is; ``Having trouble reading this Email? Click here``.
   
