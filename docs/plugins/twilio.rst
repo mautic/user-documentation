@@ -36,7 +36,7 @@ In order to configure the text messages correctly, follow these steps:
 
    .. vale Google.Parens = YES
 
-#. Unlock and copy the **Auth Token** and paste it to **Auth Token** field in the Twilio Plugin configuration. The **Auth Token** field always appears empty after you save it. To keep the saved token when you edit the Plugin configuration later, leave the field blank.
+#. Unlock and copy the **Auth Token** and paste it to **Auth Token** field in the Twilio Plugin configuration. The **Auth Token** field always appears empty after you save it. To keep the saved token when you edit the Plugin configuration later, leave the field blank. If you change the **Account SID** to another Twilio account, also enter that account's Auth Token. Otherwise, Mautic keeps the old token.
 
 #. Go to **Phone Numbers** > **Manage** > **Active numbers** in Twilio, add a phone number if you haven't already commissioned one.
 
