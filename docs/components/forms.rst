@@ -726,7 +726,7 @@ This command deletes the submissions of deleted Contacts, their records in the F
 
 When you delete a Contact, Mautic also records the deleted Contact in the Contact's Form submissions. This applies when you delete Contacts one at a time or in a batch, in the Mautic UI or through the API. The command only deletes submissions with this record, so it keeps these submissions:
 
-* Submissions that never had a Contact, because Mautic didn't track the person who submitted the Form - for example, with Kiosk Mode, browser privacy signals, or bots. For more information, see :ref:`Automatic tracking filtering`.
+* Submissions that never had a Contact, because Mautic didn't track the person who submitted the Form. This happens with Kiosk Mode, when you set **Track submitters on form submission** to **No** in the :ref:`Form settings`, with browser privacy signals, and with bots. For more information, see :ref:`Automatic tracking filtering`.
 * Submissions of Contacts that you deleted before you updated to a Mautic version that includes this command.
 * Submissions of Contacts that the ``mautic:maintenance:cleanup`` command deletes, because it doesn't record them. This includes anonymous Contacts and the identified Contacts it deletes with the ``--gdpr`` option. For more information, see :ref:`Clean up old data cron job`.
 
@@ -743,7 +743,7 @@ The command accepts these options:
 
 After the command runs, some IP addresses might no longer belong to any record. To delete them, run ``bin/console mautic:unusedip:delete``.
 
-To keep the Form data of deleted Contacts out of your database, run this command as a Cron job, for example once a day.
+To keep the Form data of deleted Contacts out of your database, run this command as a Cron job, for example once a day. For how to set up Cron jobs, see :doc:`/configuration/cron_jobs`.
 
 .. note::
 
