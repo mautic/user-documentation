@@ -589,7 +589,7 @@ You can attach custom parameters or overwrite the automatically generated parame
 
 This code sends all the automatic data to Mautic and adds also ``email`` and ``firstname``. Your system must generate the values of those fields.
 
-The tracking script sets the ``do_not_track`` and ``global_privacy_control`` parameters from the visitor's browser. If your ``mt('send', 'pageview', {...})`` call sets either of them to ``true`` or ``1``, your value replaces the browser's and Mautic doesn't record that page view. For more information, see :ref:`Automatic tracking filtering<automatic tracking filtering>`.
+The tracking script sets the ``do_not_track`` and ``global_privacy_control`` parameters from the visitor's browser. If your ``mt('send', 'pageview', {...})`` call sets either of them to ``true`` or ``1``, Mautic doesn't record that page view. Your call can add an opt-out, but it can't turn off a signal the browser has on. When the browser sends a signal, the tracking script keeps it, whatever value your call sets. For more information, see :ref:`Automatic tracking filtering<automatic tracking filtering>`.
 
 The tracking code also supports Company fields. Mautic can assign a Company to your tracked Contact based on Company name. Then you have to add the ``**company**`` or ``**companyname**`` parameter to the tracking code, along with other Companies fields such as ``companyemail``, ``companyaddress1``, ``companyaddress2``, ``companyphone``, ``companycity``, ``companystate``, ``companyzipcode``, ``companycountry``, ``companywebsite``, ``companynumber_of_employees``, ``companyfax``, ``companyannual_revenue``, ``companyindustry``, ``companyindustry``, ``companydescription``.
 

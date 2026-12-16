@@ -870,7 +870,7 @@ To keep your analytics focused on real people, Mautic automatically excludes cer
 
 .. vale on
 
-The tracking script reads both settings from the visitor's browser. It sends them as the ``global_privacy_control`` and ``do_not_track`` parameters with its requests to ``/mtc/event`` and the ``/mtracking.gif`` tracking pixel. That way, Mautic respects these signals even when a proxy or content delivery network in front of Mautic removes the headers. Mautic ignores letter case and surrounding spaces in the parameter values, and treats any other value, such as ``false``, as no signal. Mautic reads these parameters only on those tracking requests. On a Landing Page, a redirect, or any other link, Mautic ignores them. There, the link's author sets them, not the visitor's browser.
+The tracking script reads both settings from the visitor's browser. It sends them as the ``global_privacy_control`` and ``do_not_track`` parameters with its requests to ``/mtc/event``, the ``/mtracking.gif`` tracking pixel, and the ``/mtc`` Contact lookup that follows the tracking pixel. That way, Mautic respects these signals even when a proxy or content delivery network in front of Mautic removes the headers. Mautic ignores letter case and surrounding spaces in the parameter values, and treats any other value, such as ``false``, as no signal. Mautic reads these parameters only on those tracking requests. On a Landing Page, a redirect, or any other link, Mautic ignores them. There, the link's author sets them, not the visitor's browser.
 
 This filtering is always on, and you can't turn it off. Because Mautic doesn't track these requests, it doesn't create anonymous Contacts for them, so your analytics reflect genuine human engagement and respect visitor privacy preferences.
 
