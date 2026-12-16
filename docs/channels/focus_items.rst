@@ -207,7 +207,7 @@ When you save the Focus Item, the Focus Item overview shows how to add it in the
 
   .. image:: images/focus_items/focus_item_embed.png
     :width: 400
-    :alt: Screenshot of the Focus implementation panel on the Focus Item overview, showing the Landing pages token and the External websites script.
+    :alt: Screenshot of the Focus implementation panel on the Focus Item overview, showing the tracking consent note, the Landing Page token, and the External websites script.
 
 .. note::
     You may need assistance from your web development team to implement the Focus Item tracking code on your website.
