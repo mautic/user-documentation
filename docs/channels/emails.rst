@@ -630,6 +630,8 @@ Just as it resolves the From address, Mautic determines the ``Reply-To`` header 
 
 This means replies to queued Emails route back to the Contact Owner when you send as the Owner, matching how Mautic already resolves the From address.
 
+.. _token default value:
+
 Default value
 -------------
 
@@ -704,7 +706,7 @@ Owner field tokens resolve to the field value of the Contact's assigned Owner, w
 
 .. note::
 
-   * Mautic resolves link URL tokens when the Contact clicks the link, so this only applies to tracked links. If you turn off tracking for a link, Mautic doesn't resolve the tokens in its URL.
+   * Mautic resolves link URL tokens when the Contact clicks the link, so this only applies to tracked links. If you turn off tracking for a link, Mautic doesn't resolve the tokens in its URL. If you turn off tracking for the whole Email, Contact field and Company field tokens in its other links get their default value or nothing - see :ref:`turn off tracking for an Email`.
    * If the Contact has no Owner, or the Owner field is empty, Mautic replaces the token with an empty string. This can produce a malformed URL, such as ``https://blog.example.com/author//``. Account for missing Owner values when you build link URLs with Owner field tokens.
 
 Contact replies
@@ -894,6 +896,8 @@ By default, Mautic adds the tracking pixel image at the end of the message, just
 
 It's possible to turn off the tracking pixel entirely if you don't need to use it, in the Global Settings.
 
+.. _turn off tracking for an Email:
+
 .. vale off
 
 Turning off tracking for an Email
@@ -908,7 +912,7 @@ Some Emails, such as password resets or messages with sensitive information, sho
 #. Set **Track opens and clicks** to **No**.
 #. Save the Email.
 
-With **Track opens and clicks** set to **No**, Mautic sends the Email without a tracking pixel, including one you placed with the ``{tracking_pixel}`` variable. Links in the Email point directly to their destinations instead of to trackable or shortened links, so Mautic doesn't record clicks. Mautic still adds any :doc:`UTM tags </utm_tags/utm_tags_emails>` you set for the Email to these links. Mautic also doesn't record opens for the Email, even when a Contact views it in the browser. The browser version, the resubscribe page, and the Preview URL when someone opens it without a Mautic login leave out the **Analytics script** from the :ref:`Landing Page settings`.
+With **Track opens and clicks** set to **No**, Mautic sends the Email without a tracking pixel, including one you placed with the ``{tracking_pixel}`` variable. Links in the Email point directly to their destinations instead of to trackable or shortened links, so Mautic doesn't record clicks. Mautic still adds any :doc:`UTM tags </utm_tags/utm_tags_emails>` you set for the Email to these links. A Contact field or Company field token in a link's URL, such as ``{contactfield=firstname|friend}``, gets its :ref:`default value <token default value>`, or nothing if it has none, so the link carries no Contact data. Mautic also doesn't record opens for the Email, even when a Contact views it in the browser. The browser version, the resubscribe page, and the Preview URL when someone opens it without a Mautic login leave out the **Analytics script** from the :ref:`Landing Page settings`.
 
 The setting also covers copies of the Email that Mautic sent while tracking was on. Mautic records no opens for them. When a Contact clicks one of their links, Mautic only redirects the Contact to the link's destination. It doesn't record the visit or the click, or store the Contact's IP address. Copies sent while the setting was **No** also stay without tracking after you set it to **Yes**.
 
