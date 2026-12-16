@@ -49,14 +49,14 @@ For each type of Focus Item, there are settings to configure which control the t
 - **Stop engaging after a conversion** - This option is only available for the types which track a conversion (Collect Data and Emphasize a Link).  If set to Yes, the Focus Item no longer displays if the visitor has either submitted the Form (Collect Data type) or clicked on the link (Emphasize a Link type).
 - **Stop engaging after closing Focus** - This option is available for Focus Items and uses cookies. If set to Yes, the Focus Item no longer displays to the visitor after they have interacted with it, until they clear their cookies.
 
-Cookies before Mautic tracking starts
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cookies before Mautic website tracking starts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A Focus Item doesn't write its frequency and dismissal cookies until Mautic tracking starts on the page. These are the ``mautic_focus_{id}`` and ``mautic_focus_{id}_closed`` cookies, where ``{id}`` is the Focus Item's ID. Until then, the Focus Item keeps these values on the current page only. Once Mautic tracking starts, it writes the cookies, and **How often to engage** and **Stop engaging after closing Focus** work as usual.
+A Focus Item doesn't write its frequency, conversion, and dismissal cookies until Mautic website tracking starts on the page. Until then, the Focus Item keeps these values on the current page only. The ``mautic_focus_{id}`` cookie records when the visitor last saw the Focus Item and whether they converted. The ``mautic_focus_{id}_closed`` cookie records that they closed it. ``{id}`` is the Focus Item's ID. Once Mautic website tracking starts, it writes the cookies, and **How often to engage**, **Stop engaging after a conversion**, and **Stop engaging after closing Focus** work as usual. On a Landing Page, Mautic website tracking starts straight away, so this delay doesn't apply there.
 
-Before Mautic tracking starts, nothing carries over to the next page. For example, a Focus Item set to show **Once per session** shows again on every page the visitor opens. A visitor who closes it sees it again on the next page. The Bar style still sets a cookie to remember whether the visitor collapsed the bar.
+Before Mautic website tracking starts, nothing carries over to the next page. For example, a Focus Item set to show **Once per session** shows again on every page the visitor opens. A visitor who closes it sees it again on the next page. The Bar style is the exception. When a visitor collapses or expands the bar, it sets the ``mf-bar-collapser-{id}`` cookie straight away. The bar then keeps its state from page to page, even before Mautic website tracking starts.
 
-See :doc:`/configuration/tracking_script` for how to load Mautic tracking after consent.
+See :doc:`/configuration/tracking_script` for how to load Mautic website tracking after consent.
 
 .. _focus items styles:
 
