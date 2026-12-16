@@ -211,7 +211,7 @@ When you save the Focus Item, the **Focus implementation** panel on the Focus It
 
 .. image:: images/focus_items/focus_item_embed.png
   :width: 400
-  :alt: Focus Item overview with the code to embed the Focus Item within a website
+  :alt: Screenshot of the Focus implementation panel on the Focus Item overview, showing the tracking consent message, the Landing Page token, and the External websites script.
 
 |
 
