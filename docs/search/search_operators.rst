@@ -190,7 +190,7 @@ Assets search filters
     is:audio
     is:document
 
-The file type filters match an Asset's MIME type. Mautic ignores MIME type parameters, so an Asset with the MIME type ``text/plain; charset=utf-8`` matches ``is:document``. If an Asset has no MIME type, or has the generic ``application/octet-stream`` type, Mautic matches its file extension instead.
+The file type filters match an Asset's MIME type. Mautic ignores MIME type parameters, so an Asset with the MIME type ``text/plain; charset=utf-8`` matches ``is:document``. If an Asset has no MIME type, or has the generic ``application/octet-stream`` type, Mautic matches its file extension instead. Start a file type filter with ``!``, for example ``!is:image``, to exclude that type.
 
 * ``is:image`` - MIME types that start with ``image/``, and Photoshop files. Extensions: ``jpg``, ``jpeg``, ``png``, ``gif``, ``webp``, ``svg``, ``bmp``, ``tif``, ``tiff``, ``psd``, and ``ico``.
 * ``is:video`` - MIME types that start with ``video/``. Extensions: ``mp4``, ``webm``, ``ogv``, ``mov``, ``wmv``, ``avi``, ``mkv``, and ``mpeg``.
