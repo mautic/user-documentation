@@ -251,15 +251,15 @@ A Phone field's Validation tab has settings that reject phone numbers in the wro
 
 * **Country-specific validation** - Select the country whose phone numbers the field accepts. Visitors can enter the number in the country's national format or in the international format with the country code. The list contains the countries that have a phone number format in Mautic. Select **None** to turn off only the country validation. **Validate as international format** still applies if you set it to **Yes**.
 
-* **Validation message** - The message the visitor sees when the number isn't valid for the selected country. If you leave it blank, Mautic shows 'Please enter a valid {country} phone number.' with the name of the selected country.
+* **Validation message** (for **Country-specific validation**) - The message the visitor sees when the number isn't valid for the selected country. If you leave it blank, Mautic shows 'Please enter a valid {country} phone number.' with the name of the selected country.
 
-* **Validate as international format** - Set to **Yes** to require the international format. A number in this format starts with ``+`` and the country code - for example ``+1`` for the United States of America or ``+44`` for the United Kingdom.
+* **Validate as international format** - Set to **Yes** to require the international format. A number in this format starts with ``+`` and the country code - for example ``+1`` for the United States of America or ``+44`` for the United Kingdom. This setting verifies the format only. It doesn't verify that the number is complete or exists. To verify that, use **Country-specific validation**.
 
-* **Validation message** - The message the visitor sees when the number isn't in the international format. If you leave it blank, Mautic shows a default message that describes the format and gives ``+14028650000`` as an example.
+* **Validation message** (for **Validate as international format**) - The message the visitor sees when the number isn't in the international format. If you leave it blank, Mautic shows a default message that describes the format and gives ``+14028650000`` as an example.
 
 If you use both settings, the number must be in the international format and valid for the selected country. If a visitor leaves the field blank, Mautic doesn't validate the number. To make the visitor enter a number, make the field mandatory.
 
-The Form builder shows a flag icon on Phone fields that use country-specific validation.
+The Form builder shows a flag icon on Phone fields that use country-specific validation, and a globe icon on Phone fields that use the international format.
 
 Properties
 ~~~~~~~~~~
