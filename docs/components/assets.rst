@@ -143,7 +143,7 @@ Asset download counts
 
 When you view an Asset, Mautic shows **Total downloads**, which counts every download, and **Unique downloads**, which counts the first download from each browser or device that Mautic tracks. A Contact who downloads the Asset on two devices adds two unique downloads. The Assets list shows the total in the **Download count** column. Mautic doesn't count a download a User makes while logged in to Mautic, so testing your own Asset links doesn't change the counts.
 
-Mautic counts only downloads that succeed. A request doesn't count when Mautic can't serve the file, for example because someone deactivated the Asset or its file is missing. A failed request also doesn't stop the Contact's next successful download from counting as unique. For a remote Asset, Mautic counts the download when it redirects the visitor to the remote URL, so the download still counts if the remote server then fails to serve the file.
+Mautic counts only downloads that succeed. A request doesn't count when Mautic can't serve the file, for example because the Asset isn't available for use or its file is missing. A failed request also doesn't stop the Contact's next successful download from counting as unique. For a remote Asset, Mautic counts the download when it redirects the visitor to the remote URL, so the download still counts if the remote server then fails to serve the file.
 
 .. vale off
 
@@ -152,6 +152,8 @@ Mautic counts downloads from visitors who send a Do Not Track or Global Privacy 
 * Record the download on a Contact or show it in the **Downloads** chart
 * Store an IP address or set tracking cookies such as ``mtc_id`` and ``mautic_device_id``
 * Trigger the **Downloads asset** Campaign decision or the **Downloads an asset** Point Action
+
+The same applies when an Asset's **Track downloads** option is **No**. Mautic counts each download of that Asset in **Total downloads** only, and doesn't link it to a Contact.
 
 Mautic doesn't count downloads from bots, from IP addresses excluded from tracking, or from ``HTTP HEAD``, prefetch, and prerender requests, because these requests don't come from a person downloading the file. For details, see :ref:`Automatic tracking filtering<automatic tracking filtering>`.
 
