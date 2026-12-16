@@ -136,7 +136,7 @@ The function is part of the tracking add-on. It's only available where the track
 
 Your website might be on a different domain than Mautic, with **Restrict Domains** set to **Yes** in the :ref:`CORS settings <CORS Settings>`. If so, add your website's domain to **Valid Domains**. Otherwise, the browser blocks Mautic's answer to the withdrawal request. The tracking script then sends the withdrawal again in a way that needs no answer. Mautic still stops recognizing the browser, and the script removes the device ID from your website, even though Mautic can't confirm the withdrawal.
 
-If the tracking add-on loads again later, for example after the visitor consents again, Mautic tracks the browser as a new anonymous visitor.
+Withdrawal stops tracking only on the current webpage. Neither Mautic nor the tracking script remembers the visitor's choice. The visitor might reload the webpage or open another one that loads the tracking add-on or the **Full tracking** script. Mautic then tracks the browser again as a new anonymous visitor. To keep tracking off, set up your consent manager to remember the visitor's choice. It then mustn't load the tracking add-on or the **Full tracking** script until the visitor consents again.
 
 What Mautic keeps
 -----------------
@@ -153,7 +153,7 @@ This data stays until you delete the Contact or remove the data yourself.
 Where withdrawal applies
 ------------------------
 
-Withdrawal covers pages on your website that use the tracking script. It doesn't stop tracking on Mautic Landing Pages or through tracked links:
+Your consent manager can only keep tracking off on pages of your website, where it controls whether the tracking script loads. It can't stop tracking on Mautic Landing Pages or through tracked links:
 
 * Mautic records every Landing Page view on the server, and Landing Pages load the tracking script themselves. If the visitor opens or reloads a Landing Page after withdrawing consent, Mautic tracks the browser again, whatever your consent manager does.
 * Mautic records clicks on tracked links on the server.
