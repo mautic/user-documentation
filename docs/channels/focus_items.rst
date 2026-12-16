@@ -207,7 +207,7 @@ When you save the Focus Item, the Focus Item overview shows how to add it in the
 
   .. image:: images/focus_items/focus_item_embed.png
     :width: 400
-    :alt: Screenshot showing the Focus Item code to embed within a website.
+    :alt: Screenshot of the Focus implementation panel on the Focus Item overview, showing the Landing pages token and the External websites script.
 
 .. note::
     You may need assistance from your web development team to implement the Focus Item tracking code on your website.
@@ -221,7 +221,7 @@ Focus Item tracking and consent
 
 .. vale on
 
-A Focus Item shows as soon as the page loads. Mautic tracks its views, clicks, and Form submissions only once Mautic website tracking starts on the page, for example after the visitor consents. Focus Items follow the same consent as Mautic website tracking, so you don't configure consent for them separately. Until then, links in the Focus Item's content go straight to their destination, and Mautic doesn't count clicks on them. See :doc:`/configuration/tracking_script` for how to load website tracking after consent.
+A Focus Item shows as soon as the page loads. Mautic tracks its views, clicks, and Form submissions only once Mautic website tracking starts on the page, for example after the visitor consents. Focus Items follow the same consent as Mautic website tracking, so you don't configure consent for them separately. Until then, links in the Focus Item's content go straight to their destination, and Mautic doesn't count clicks on them. A Form in a Focus Item still accepts submissions before then. Mautic saves them as ordinary Form submissions but doesn't count them in the Focus Item's statistics. Whether Mautic also tracks the person who submits the Form, by linking the submission to a tracked Contact and setting tracking cookies, depends on the **Track submitters on form submission** setting. It's on by default when you upgrade an existing installation and off on a new one, and the Focus Item's consent doesn't change it. See :doc:`/configuration/settings` for the setting, and :doc:`/configuration/tracking_script` for how to load website tracking after consent.
 
 * Mautic Landing Pages load the tracking script, so a Focus Item that you add with the ``{focus=ID}`` token tracks from the start.
 * On an external website, add the Focus Item script together with the Mautic tracking script. If the page doesn't load the Mautic tracking script, the Focus Item still shows, but Mautic doesn't record any statistics for it.
@@ -231,7 +231,7 @@ Mautic shows the Focus Item before it knows who the visitor is. Because of this,
 
 .. warning::
 
-   A Focus Item can contain a Form, custom content, or external resources. Review these before you show a Focus Item to visitors who haven't consented.
+   A Focus Item can contain a Form, custom content, or external resources. Review these before you show a Focus Item to visitors who haven't consented. A Bar Focus Item also sets a cookie when a visitor collapses it, even before Mautic tracking starts.
 
 .. vale off
 
