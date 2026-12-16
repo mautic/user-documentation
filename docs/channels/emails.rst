@@ -131,7 +131,9 @@ Managing variants
 
 You manage the whole test from the **A/B Test** panel in the right-hand column. The original Email counts as the first variant, so you need at least one more - two in total - before you can schedule the test. Until you add one, the panel shows a reminder.
 
-Each variant's **Traffic Weight** sets the percentage of the test audience that receives it. The original Email is also part of the test, so it goes to the remaining share of the test audience, not to all your Contacts. Only Active variants count: a deactivated variant doesn't reduce the original Email's share. For example, if two Active variants each have a **Traffic Weight** of 25%, the original Email goes to 50% of the test audience and each variant to 25%. The weights of all Active variants together can't be more than 100%.
+Each variant's **Traffic Weight** sets the percentage of the test audience that receives it. The original Email is also part of the test, so it goes to the remaining share of the test audience, not to all your Contacts. For example, if two Active variants each have a **Traffic Weight** of 25%, the original Email goes to 50% of the test audience and each variant to 25%. Mautic rounds each share to a whole percentage of your Contacts, so with a small test audience the split can differ slightly from your weights.
+
+A deactivated variant doesn't receive any of the test audience, so it doesn't reduce the original Email's share. To deactivate a variant, turn off its toggle in the list of Emails. The **Traffic Weight** of all your variants together, including any deactivated ones, can't be more than 100%. If the total is higher, Mautic shows 'The sum of weights between all variants cannot be more than 100%' when you save.
 
 .. vale off
 
