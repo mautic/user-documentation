@@ -232,7 +232,15 @@ To promote a variant, select its **Make winner** trophy, then select **Make winn
    * turns off the other variants
    * stops the A/B test
 
-Mautic then sends the winning Email to the remaining Contacts the next time the ``mautic:broadcasts:send`` command runs.
+If the Email has an active send schedule, Mautic sends the winning Email to the remaining eligible Contacts the next time the ``mautic:broadcasts:send`` command runs. An Email has an active send schedule when it's turned on, its start date has passed and its stop date, if you set one, hasn't passed.
+
+.. vale off
+
+If you set **Continue sending emails to contacts added to the segment after sending has started?** to **No** when you scheduled the test, the remaining eligible Contacts are only those who were already in the Segment by the Email's start date.
+
+.. vale on
+
+Making a variant the winner doesn't create or restart a schedule. If the Email had no active schedule when you made the winner, Mautic doesn't send it to the remaining Contacts.
 
 .. vale off
 
