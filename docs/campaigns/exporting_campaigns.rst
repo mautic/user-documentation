@@ -26,7 +26,7 @@ When you select a Campaign, the export feature extracts all Campaign data and en
 
    \* The exported Campaign includes only directly associated Assets.
 
-The export doesn't include Stages, other Campaigns, Focus Items, Marketing Messages, Text Messages, Web Notifications, or Mobile Notifications that the Campaign's events use. Instead, it records a unique identifier for each of them, so that the importing instance can find the same item if it already exists there. For more information, see :ref:`How Campaign import works`.
+The export doesn't include Stages, other Campaigns, Focus Items, Marketing Messages, Text Messages, Web Notifications, or Mobile Notifications that the Campaign's events use. Instead, it records a unique identifier for each of them, so that the importing instance can find the same item if it already exists there. Mautic gives each item its own identifier when it's created. An item that someone created by hand on the importing instance doesn't match, even if it has the same name. For more information, see :ref:`How Campaign import works`.
 
 The export command:
 
