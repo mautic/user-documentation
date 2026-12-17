@@ -20,7 +20,7 @@ Creating a Segment
 
    .. image:: images/create-segment.png
       :width: 700
-      :alt: Screenshot showing creating a Segment.
+      :alt: The New Segment form with the Active, Visible to other users and Available in Preference Center options.
 
    |
 
@@ -106,14 +106,13 @@ Batch updating Contacts
 
 2. Select the checkboxes next to those Contacts.
 
-3. Click the green arrow which appears at the top of the column.
+3. Click the three-dot menu in the toolbar that appears at the top of the list.
 
-4. Select **Change Segments** from the list.
+4. Select **Change Segments**.
 
 .. image:: images/batch-update-segment.png
-  :width: 500
-  :height: 500
-  :alt: Screenshot showing batch change Segment.
+  :width: 400
+  :alt: The Contacts list with Contacts selected and the three-dot menu in the toolbar open, showing Change Segments.
 
 5. Choose the **Segments** to add or remove Contacts from.
 
@@ -121,7 +120,7 @@ Batch updating Contacts
 
 .. image:: images/change-segment-batch-contact.png
   :width: 700
-  :alt: Screenshot showing Change Segment.
+  :alt: The Change Segments dialog with fields to choose the Segments to add Contacts to and to remove Contacts from.
 
 .. vale off
 
@@ -132,14 +131,13 @@ Adding individual Contacts
 
 1. Navigate to the Contact record you want to change.
 
-2. Click the arrow in the top right, next to **Edit/Send Email/Close**.
+2. Click the arrow in the top right, next to **Edit** and **Send email**.
 
-3. Select **Preference**.
+3. Select **Preferences**.
 
 .. image:: images/individual-contact-preference.png
- :width: 500
- :height: 300
- :alt: Screenshot showing individual change Segment.
+ :width: 345
+ :alt: The Contact record with the arrow next to Edit and Send email open, showing the Preferences menu item.
 
 4. Click **Segments**.
 
@@ -149,7 +147,7 @@ Adding individual Contacts
 
 .. image:: images/individual-change-segment.png
  :width: 700
- :alt: Screenshot showing individual change Segment.
+ :alt: The Contact preferences dialog with the Segments tab, where you choose the Segments the Contact belongs to.
 
 .. vale off
 
@@ -163,7 +161,7 @@ Inside a :ref:`Campaign<campaigns overview>`, you can add or remove Contacts fro
 1. In the Campaign builder, click the bottom connector.
 
   .. image:: images/campaign-builder-connector.png
-    :alt: Screenshot Campaign builder connector.
+    :alt: A Campaign builder canvas with a Contact source node named Visited Product A.
 
 2. Select **Action**.
 
@@ -172,9 +170,9 @@ Inside a :ref:`Campaign<campaigns overview>`, you can add or remove Contacts fro
 4. Choose from the list of existing Segments you want to add or remove your Contact from.
 
   .. image:: images/modify-segments.png
-    :alt: Screenshot showing list of existing Segments.
+    :alt: The Modify contact's segments dialog with a list of existing Segments to add the Contact to or remove them from.
 
-5. Click Save and close.
+5. Click **Add**.
 
 .. vale off
 
@@ -190,7 +188,7 @@ Form submit action
 2. From the **Add new submit action** menu, select **Modify Contact's Segments.**
 
 .. image:: images/form-submit-action.png
-    :alt: Screenshot showing Form submit action.
+    :alt: The Modify contact's segments dialog in a Form submit action, with a list of Segments to add or remove.
 
 3. Add a Title for the submit action and add a **Description** - optional.
 
@@ -208,7 +206,7 @@ Points trigger
 Once a Contact has accrued an assigned number of Points, the system can add them to a Segment. This may be a Segment for your most engaged Contacts who become eligible for special offers, or a Segment your sales team reviews to find strong prospects.
 
 .. image:: images/points-trigger.png
-    :alt: Screenshot showing Points trigger.
+    :alt: The New Trigger form for Points, with the trigger name and point threshold fields.
 
 1. In the **Points** section of the platform, select **Manage Triggers**.
 
@@ -270,8 +268,12 @@ Dynamic Segments
 
 .. vale on
 
+.. vale off
+
 .. image:: images/filtering.png
-    :alt: Screenshot showing Segment filters.
+    :alt: The Segment Filters tab with a Contact: State filter set to equals and the list of states open.
+
+.. vale on
 
 Mautic moves Contacts into and out of dynamic Segments based on the filters applied to the Segment. As the data associated with the Contact updates, including Company associations and behaviors, Mautic updates Segment membership.
 
@@ -280,7 +282,7 @@ Configuring Segment filters
 
 .. image:: images/filter-list.png
     :width: 400
-    :alt: Screenshot showing Segment Filters List.
+    :alt: The Choose one dropdown listing Contact fields to filter on, starting with Address Line 1 and Address Line 2.
 
 1. Create a new Segment by clicking the **+New** button.
 
@@ -427,8 +429,12 @@ Date options
 
 Date filters allow you to choose a date via DatePicker:
 
+.. vale off
+
 .. image:: images/date-filters.png
-    :alt: Screenshot showing DatePicker.
+    :alt: A Contact: Date last active filter set to equals, with the date and time picker open on August 1, 2026.
+
+.. vale on
 
 However, you can specify much more here. Mautic recognizes relative formats too - these string aren't translatable:
 
@@ -488,16 +494,13 @@ This is a performance precaution since deleting more Contacts at one time could 
 
 1. Select the checkboxes next to those Contacts.
 
-2. Click the green arrow which appears at the top of the column.
+2. Click **Delete selected** in the toolbar that appears at the top of the list.
 
-3. Select **Delete Selected** from the list.
-
-
-4. Click **Delete**.
+3. Click **Delete**.
 
 .. image:: images/select-delete.png
     :width: 200
-    :alt: Screenshot showing Deleting all Contacts in a Segment.
+    :alt: The toolbar in the Contacts list with Delete selected highlighted.
 
 Deleting thousands of Contacts this way in one Segment becomes a tedious task. Luckily, there is a trick how to let the background workers do the job for you.
 
@@ -514,7 +517,7 @@ It's necessary to configure the :ref:`cron jobs<segment cron jobs>`.
   You can't recover deleted Contacts unless you restore your entire Mautic database backup. **Use with extreme caution**.
 
 .. image:: images/mautic-delete-contacts-in-segment-88b77f09.png
-    :alt: Screenshot showing deleting used Segment.
+    :alt: A Campaign builder canvas with the Contact source Visited Product A connected to a Delete contact action.
 
 .. vale off
 
