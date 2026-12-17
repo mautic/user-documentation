@@ -38,9 +38,81 @@ To add a new action:
 
    * **Active and Activate/Deactivate at date/time** - Once you have a Point action, Mautic awards Points when a Contact completes the action. Points aren't given for inactive actions. If you have target behaviors that you want to award Points for within a certain time period, you can set the activate and deactivate dates
 
-   * **Is repeatable** - To award Points each time a Contact completes an action, select **Yes**. If you want to award Points **only** the first time someone completes the action, select **No** - this is the default.
+   * **Is repeatable** - To award Points each time a Contact completes an action, set the toggle to **Allow multiple scores**. To award Points **only** the first time someone completes the action, leave it set to **One-time scoring only** - this is the default.
 
 4. Click **Save** or **Save & Close**.
+
+Visits specific URL
+===================
+
+The **Visits specific URL** action awards Points when a Contact visits a tracked URL that matches an address you specify. When you choose this action from **Action taken by Contact**, Mautic displays these fields:
+
+.. vale off
+
+* **Page URL** - The address to track. Plain text matches anywhere in the visited URL, and Mautic ignores ``http://`` or ``https://``. For example, ``product/123`` matches ``https://example.com/product/1234``. Wildcard patterns such as ``*product/123*`` also work.
+
+* **Total time spent** - Awards Points once the Contact has spent at least this much time on the matching URL across all their visits.
+
+* **Page hits** - Awards Points once the Contact has visited the matching URL at least this many times.
+
+* **First visit only** - Awards Points only on the Contact's first visit to the matching URL.
+
+* **Returns within** and **Returns after** - Award Points when the Contact returns to the matching URL within, or after, the time period you set.
+
+Mautic evaluates the action on every tracked hit, including visits to Landing Pages, and awards Points only when the Contact meets every condition you set.
+
+**Total time spent** and **Page hits** count activity on the matching URL across all the Contact's visits. Mautic measures time spent with the tracking script, so a visit's time counts only after the Contact loads another tracked URL. That next hit can be on any tracked URL, so the Contact doesn't need to return to the matching URL. When Mautic evaluates these thresholds depends on which ones you set:
+
+* **Total time spent** only - on the hit that follows a visit to the matching URL.
+* **Page hits** only - on a visit to the matching URL.
+* Both - on the hit that follows a visit to the matching URL. Mautic also evaluates a visit to the matching URL when the Contact's previous hit wasn't on the matching URL, but only if that visit is the one that brings the Contact to the **Page hits** threshold. The Contact must meet both thresholds on the same hit.
+
+These totals include only hits whose URL contains the **Page URL** as you enter it, including any ``http://`` or ``https://``. For example, if **Page URL** is ``https://example.com/product``, a visit to ``http://example.com/product`` matches the action but doesn't add to either total. To count visits over both ``http://`` and ``https://``, leave the scheme out of **Page URL**.
+
+**First visit only**, **Returns within**, and **Returns after** describe the current visit, so the Contact meets them only when the current hit matches the **Page URL**. If you combine them with **Total time spent**, Mautic evaluates the total time only on a visit to the matching URL.
+
+.. vale on
+
+.. vale off
+
+Filter Point Actions with Quick filters
+=======================================
+
+.. vale on
+
+Use **Quick filters** on the Point Actions list to find actions by how they change a Contact's Points, or to find the actions that can run more than once.
+
+#. Go to **Points** > **Manage Actions**.
+
+#. Next to the search box, click the **Quick filters** button.
+
+   .. image:: images/points-actions-quick-filters-button.png
+      :align: center
+      :alt: Point Actions list with the Quick filters funnel icon highlighted next to the search box
+
+#. Select one or more filters:
+
+   * **Point gain** under **Point change** - shows actions that add Points, and adds the ``type:gain`` command to the search box.
+
+   * **Point loss** under **Point change** - shows actions that deduct Points, and adds the ``type:loss`` command to the search box.
+
+   * **Repeatable** under **Others** - shows actions with **Is repeatable** set to **Allow multiple scores**, and adds the ``is:repeatable`` command to the search box.
+
+   You can't select **Point gain** and **Point loss** together. Actions set to change Points by ``0`` don't match either option.
+
+   .. image:: images/points-actions-quick-filters-options.png
+      :align: center
+      :alt: Quick filters popover with Point gain and Repeatable selected, and the Apply selected button highlighted
+
+#. Click **Apply selected**.
+
+   The list shows only the matching actions, and the search box shows the commands for the selected filters.
+
+   .. image:: images/points-actions-quick-filters-applied.png
+      :align: center
+      :alt: Point Actions list filtered to repeatable actions that add Points, with type:gain is:repeatable in the search box
+
+You can also type these commands in the search box. To find one-time actions, search for ``!is:repeatable``. For the full list of search commands and operators, see :doc:`Searching Mautic </search/search_operators>`.
 
 .. vale off
 
