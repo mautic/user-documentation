@@ -144,7 +144,7 @@ To add a variant:
 
 #. Select **Add variant +**. Mautic creates a copy that you can edit.
 #. Change the subject line, content, or design you want to test.
-#. In the right-hand column, use the **Traffic Weight** slider to set the percentage of the test audience that receives this variant. Mautic suggests an even share, but it doesn't change the weights of the existing variants.
+#. In the right-hand column, use the **Traffic Weight** slider to set the percentage of the test audience that receives this variant. The slider starts at a weight Mautic suggests. Adding the variant doesn't change the weights of the existing variants.
 #. Click **Save & Close**.
 
 To change a variant's share later, edit the variant and move its **Traffic Weight** slider.
