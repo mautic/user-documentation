@@ -267,7 +267,7 @@ Clean up old data cron job
 ==========================
 
 Clean up a Mautic installation by purging old data. Note that you can't purge some types of data within Mautic. 
-Currently supported are audit log entries, visitors - anonymous Contacts - and visitor Landing Page hits. Use ``--dry-run`` to view the number of records impacted before making any changes.
+Currently supported are audit log entries, visitors - anonymous Contacts - visitor Landing Page hits, and Email scanner diagnostic records. See :ref:`How to collect link scanner diagnostics<how to collect link scanner diagnostics>`. Use ``--dry-run`` to view the number of records impacted before making any changes.
 
 Use the ``--gdpr`` flag to delete data to fulfill GDPR European regulation. This deletes Contacts that have been inactive for 3 years.
 
