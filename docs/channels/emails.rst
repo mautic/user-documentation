@@ -107,7 +107,7 @@ Converting an Email to an A/B test
 
    * **How to pick the winner** - the criteria Mautic uses to choose the winning variant, such as **Read rate** or **Clickthrough rate**.
    * **Wait before picking winner** - how long Mautic waits - in hours - after sending the test Emails before it picks the winner. This gives Contacts time to open and click. The default is 24 hours.
-   * **Test audience size** - the percentage of your Contacts that receive the test Emails, split evenly between variants. The remaining Contacts receive the winning version. The default is 10%.
+   * **Test audience size** - the percentage of your Contacts that receive the test Emails. Mautic splits the test audience between the variants by their **Traffic Weight**. The remaining Contacts receive the winning version. The default is 10%.
 
      |
 
@@ -131,7 +131,9 @@ Managing variants
 
 You manage the whole test from the **A/B Test** panel in the right-hand column. The original Email counts as the first variant, so you need at least one more - two in total - before you can schedule the test. Until you add one, the panel shows a reminder.
 
-Mautic divides the test audience evenly between all Active variants, including the original Email.
+Each variant's **Traffic Weight** sets the percentage of the test audience that receives it. The original Email is also part of the test, so it goes to the remaining share of the test audience, not to all your Contacts. For example, if two Active variants each have a **Traffic Weight** of 25%, the original Email goes to 50% of the test audience and each variant to 25%. Mautic rounds each share to a whole percentage of your Contacts, so with a small test audience the split can differ slightly from your weights.
+
+A deactivated variant doesn't receive any of the test audience, so it doesn't reduce the original Email's share. To deactivate a variant, turn off its toggle in the list of Emails. The **Traffic Weight** of all your variants together, including any deactivated ones, can't be more than 100%. If the total is higher, Mautic shows 'The sum of weights between all variants cannot be more than 100%' when you save.
 
 .. vale off
 
@@ -144,7 +146,18 @@ To add a variant:
 
 #. Select **Add variant +**. Mautic creates a copy that you can edit.
 #. Change the subject line, content, or design you want to test.
+#. In the right-hand column, use the **Traffic Weight** slider to set the percentage of the test audience that receives this variant. The slider starts at a weight Mautic suggests. Adding the variant doesn't change the weights of the existing variants.
+
+   |
+
+   .. image:: images/emails/ab_test_variant_traffic_weight.png
+      :alt: The Traffic Weight slider in the right-hand column of the variant editor, set to 50%.
+
+   |
+
 #. Click **Save & Close**.
+
+To change a variant's share later, edit the variant and move its **Traffic Weight** slider.
 
 Each variant appears in the panel tagged as an 'A/B variant' of the original Email. In the list of Emails, a variant has a symbol. When you hover over the symbol, it shows 'Is A/B variant'.
 
