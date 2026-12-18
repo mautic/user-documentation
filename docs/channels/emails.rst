@@ -914,6 +914,8 @@ For example:
 
    Use ``data-mautic-disable-tracking="true"`` for all new Emails and templates, as Mautic has deprecated the ``mautic:disable:tracking`` attribute.
 
+To keep counting clicks without linking them to Contacts, set **Track link clicks** to **No** in the :ref:`Mautic tracking settings`.
+
 Link validation
 ***************
 
