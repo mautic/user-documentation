@@ -96,7 +96,7 @@ You can customize the unsubscribe page to display a Contact's preferences by adj
 
 4. Additionally, you can choose to hide or show different Segments in the User preferences by adjusting the corresponding settings.
 
-Please note that if you turn off any of these options in the global settings, they won't appear on the Contact's personal preferences page. When the preference setting option is turn off, Mautic shows the default unsubscribe message, and the Contact gets directly unsubscribed without the ability to manage their preferences.
+Please note that if you turn off any of these options in the global settings, they won't appear on the Contact's personal preferences page. When you turn off the preference setting option, Contacts can't manage their preferences. After a Contact confirms, Mautic unsubscribes them and shows the default unsubscribe message - see :ref:`Unsubscribing` for details.
 
 .. image:: images/unsubscribe.png
     :align: center
