@@ -103,4 +103,6 @@ linkcheck_ignore = [
     r"https://www.howtoforge.com/a-short-introduction-to-cron-jobs",
     # 415 client error from this domain (WAF rejects the checker; URL works in a browser)
     r"https://aivie.ch/*",
+    # HTTPS requests to this domain time out for the checker (read timeout=30)
+    r"https://www.nano-editor.org/*",
 ]
