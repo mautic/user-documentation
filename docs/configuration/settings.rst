@@ -696,6 +696,12 @@ The AMQP transport requires the AMQP PHP extension and a running AMQP service li
   :width: 600
   :alt: Example of AMQP transport
 
+From Mautic 7.3.1, the **Path** field holds the RabbitMQ virtual host followed by the exchange name, separated by ``/``. Enter the default virtual host ``/`` as ``%2f``, for example ``%2f/emails``. A plain ``/`` at the start of the path doesn't select the default virtual host, because Mautic treats the slash as a separator. Mautic then saves the DSN as ``amqp://user:password@localhost:5672/%2F/emails``.
+
+.. note::
+
+   The **Path** field shows the path as it appears in the DSN, with special characters percent-encoded. A path entered as ``%2f/emails`` shows as ``%2F/emails`` after you save it, not as ``emails``. Both ``%2f`` and ``%2F`` work, and Mautic normalizes the letters when it rebuilds the DSN. Keep the percent-encoded value when you edit the settings, otherwise the virtual host changes. If an earlier save removed your virtual host, enter it again once, for example ``%2f/emails``. Later saves keep it.
+
 See :xref:`queue-amqp-transport` for the complete list of configuration options.
 
 Beanstalkd
