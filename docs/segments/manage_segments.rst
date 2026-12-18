@@ -29,6 +29,7 @@ Creating a Segment
    * **Visible to other Users** - This option determines if the Segment is available for all Users to see and use, or only the User who created the Segment.
    * **Available in Preference Center** - If set to **Yes**, Contacts can see and opt into or out of the Segment on a **Preference Center** interface. The Segments display if the Preference Center has the **Segment List** slot type.
    * **Active** - If set to **No**, the Segment won't be available for use in filters for other Segments, as a Contact source in Campaigns, modify Segment actions, etc. You still see the Segment in your Segments list, but it won't exist anywhere else in Mautic.
+   * **Rebuild interval (minutes)** - How often Mautic rebuilds the Segment's Contacts, from 15 to 1440 minutes. Leave it empty to rebuild the Segment every time the Segment cron job runs. Use an interval for a Segment that needs to stay current, or for a slow Segment that doesn't need rebuilding as often. For more information, see :ref:`Segment rebuild intervals`.
 
    * **Public name** - Users can set a different name for the Segment, which is visible to Contacts in the Preference Center options.
 
@@ -404,7 +405,7 @@ Configuring Segment filters
 
 .. note::
 
-    Segments are rebuilt according to how frequently you fire your :ref:`cron jobs<segment cron jobs>`.
+    Mautic rebuilds Segments each time your :ref:`Segment cron job<segment cron jobs>` runs. A Segment with a **Rebuild interval (minutes)** waits until its interval passes - see :ref:`Segment rebuild intervals`.
 
     * If a Segment fails to rebuild for a predetermined length of time, Mautic displays a notification alerting you of an error. For information on defining this time period, see :ref:`Segment settings<segment settings>`
     * Mautic supports include/exclude operators with pipe-separated ``|`` values in the Text field types in Segment filters. You can paste the values from a spreadsheet.
