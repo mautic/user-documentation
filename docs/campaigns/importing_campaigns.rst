@@ -76,6 +76,14 @@ Activating an imported Campaign
 
 .. vale on
 
+Before you activate an imported Campaign, restore or review what Mautic cleared during the import:
+
+* Open each Campaign event that uses a Stage, another Campaign, Focus Item, Marketing Message, Text Message, Web Notification, Mobile Notification, Contact owner, or User recipient, and select the correct item.
+* Open the actions of each imported Form that sends an Email to a User or downloads the latest Asset from a Category, and select the correct User or Category.
+* Review the filters of any imported Segment that the import deactivated, and activate the Segment again.
+
+For details on what the import changes, see :ref:`How Campaign import works`.
+
 Follow the steps below to activate an imported Campaign:
       
 #. Click on the **Campaigns** menu.
@@ -241,5 +249,13 @@ During the import process, Mautic performs a comprehensive analysis of the data:
   * Update existing entities, allowing Administrators to update existing Campaigns.
   * Create new entities using a new ID.
 
-* **Automatic data mapping:** the system maps imported data to the correct locations and automatically creates any necessary dependent entities.
+* **Automatic data mapping:** the system maps imported data to the correct locations and automatically creates any necessary dependent entities. Campaign events point to the imported Assets, Dynamic Content, Emails, Forms, Landing Pages, Point Groups, and Segments, not to the IDs from the source instance.
+* **Custom Fields:** the import creates the Custom Fields that the Campaign uses and that don't exist on your instance yet. It matches Custom Fields by their unique identifier, and updates a Custom Field that already has the same identifier. If another Custom Field already uses the same alias, the import gives the new Custom Field a unique alias and updates the Campaign events to use it. If a Custom Field also has the same label, the import adds the new alias to the label in brackets, so that you can tell them apart in lists.
+* **Tags:** the import creates the Tags that the Campaign's events use and that don't exist yet.
+* **Items not included in the export:** the import looks for the Stages, other Campaigns, Focus Items, Marketing Messages, Text Messages, Web Notifications, and Mobile Notifications that the Campaign's events use on your instance. It matches each item by the unique identifier that Mautic gives it when it's created. An item that someone created by hand on your instance doesn't match, even if it has the same name. If no item with the same identifier exists, the import clears that selection in the event.
+* **Companies:** the import looks for the Companies that the Campaign's events use by name, and creates the ones that don't exist yet.
+* **Form actions:** the import updates the actions of the imported Forms to use the imported Assets, Emails, Point Groups, and Segments, and creates the Tags they use. It looks for the Categories that **Download an Asset** actions use by their unique identifier, and clears the selection if the Category doesn't exist.
+* **Users:** the import clears the Contact owner selections in Campaign events and the User recipients in **Send Email to User** events and Form actions, because Mautic can't match Users across instances.
+* **Segment filters:** the import updates the filters of the imported Segments to use the matching items on your instance. If the import can't find an item that a filter selects, it removes that item from the filter and deactivates the Segment, so that Mautic doesn't build the Segment with different rules than on the source instance. This also applies when a filter selects several items and only some of them are missing, and to every filter on **Owner**, because Mautic can't match Users across instances. Review the filters before you activate the Segment again.
+* **Form aliases:** the import stops with an error, and saves nothing, if the alias of a Form or Form Field in the ZIP file isn't valid. Aliases can only use lowercase letters, numbers, and underscores, up to 64 characters. A Form Field alias also can't be only a number or a word that the database reserves. Correct the alias in the file and import it again.
 * **Campaign activation:** after a successful import, the Campaign remains inactive by default.
