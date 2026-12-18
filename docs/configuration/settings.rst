@@ -702,6 +702,8 @@ From Mautic 7.3.1, the **Path** field holds the RabbitMQ virtual host followed b
 
    The **Path** field shows the path as it appears in the DSN, with special characters percent-encoded. A path entered as ``%2f/emails`` shows as ``%2F/emails`` after you save it, not as ``emails``. Both ``%2f`` and ``%2F`` work, and Mautic normalizes the letters when it rebuilds the DSN. Keep the percent-encoded value when you edit the settings, otherwise the virtual host changes. If an earlier save removed your virtual host, enter it again once, for example ``%2f/emails``. Later saves keep it.
 
+   Use only letters, digits, ``-``, ``_``, ``.``, and ``~`` in the exchange name. Other characters, including ``:``, are percent-encoded and change the exchange name that the transport uses. This limitation doesn't affect the ``%2f`` virtual host.
+
 See :xref:`queue-amqp-transport` for the complete list of configuration options.
 
 Beanstalkd
