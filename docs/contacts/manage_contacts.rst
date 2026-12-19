@@ -490,7 +490,9 @@ Send Email to Contact
 
 .. vale on
 
-This option lets Users send an individual Email, either manually created with the builder or from a template Email. The **From Name** and **From Email Address** default to the User sending the message.
+Use this option to send an individual Email to a Contact. Write the Email in the builder, or select a Template or Segment Email in **Import from an existing template**. Mautic fills in the subject and content from that Email. Edits you make before sending apply only to this message and don't change the stored Email. The **From Name** and **From Email Address** default to the User sending the message.
+
+To send a Segment Email to a Contact who missed it, select it in **Import from an existing template**. Mautic counts the Contact as sent, so later sends of that Segment Email skip them.
 
 .. vale off
 
