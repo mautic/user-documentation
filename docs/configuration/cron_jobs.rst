@@ -210,6 +210,29 @@ To export Contacts to CSV - sending the results via Email - use the following co
 
 The time taken for this command to execute depends on the number of Contacts in the CSV file. However, on successful completion of the export operation, Mautic sends an email with the link to download the CSV.
 
+.. vale off
+
+Export Form results cron job
+============================
+
+When **Export CSV form results in the background** is on in :ref:`Form results settings`, use the following command to process queued CSV exports of Form results:
+
+.. vale on
+
+.. code-block:: bash
+
+    php /path/to/mautic/bin/console mautic:forms:scheduled_export
+
+Each run processes up to 10 queued exports. For each export, Mautic saves the results as a CSV file inside a ZIP file and sends the User who requested the export an Email with a link to download it. Until this cron job runs, Users don't receive their exports.
+
+To delete old Form results export files from the server, use the following command:
+
+.. code-block:: bash
+
+    php /path/to/mautic/bin/console mautic:forms:cleanup_exported_files
+
+The command deletes export files older than the ``clear_export_files_after_days`` configuration parameter, which defaults to 7 days. To use a different number of days, pass it as an argument - for example, ``mautic:forms:cleanup_exported_files 14``. After Mautic deletes a file, its download link no longer works.
+
 Webhooks cron job
 =================
 
