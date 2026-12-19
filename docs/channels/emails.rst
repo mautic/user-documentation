@@ -629,6 +629,8 @@ Just as it resolves the From address, Mautic determines the ``Reply-To`` header 
 
 This means replies to queued Emails route back to the Contact Owner when you send as the Owner, matching how Mautic already resolves the From address.
 
+.. _token default value:
+
 Default value
 -------------
 
@@ -703,7 +705,7 @@ Owner field tokens resolve to the field value of the Contact's assigned Owner, w
 
 .. note::
 
-   * Mautic resolves link URL tokens when the Contact clicks the link, so this only applies to tracked links. If you turn off tracking for a link, Mautic doesn't resolve the tokens in its URL.
+   * Mautic resolves link URL tokens when the Contact clicks the link, so this only applies to tracked links. If you turn off tracking for a link, Mautic doesn't resolve the tokens in its URL. If you turn off tracking for the whole Email, Contact field and Company field tokens in all its links, including links with tracking turned off, get their default value or nothing - see :ref:`turn off tracking for an Email`.
    * If the Contact has no Owner, or the Owner field is empty, Mautic replaces the token with an empty string. This can produce a malformed URL, such as ``https://blog.example.com/author//``. Account for missing Owner values when you build link URLs with Owner field tokens.
 
 Contact replies
@@ -892,6 +894,34 @@ Mautic automatically tags each Email with a tracking pixel image. This allows Ma
 By default, Mautic adds the tracking pixel image at the end of the message, just before the ``</body>`` tag. If needed, one could use the ``{tracking_pixel}`` variable within the body content token to have it placed elsewhere. Beware that you shouldn't insert this directly after the opening ``<body>`` because this prevents correct display of pre-header text on some Email clients.
 
 It's possible to turn off the tracking pixel entirely if you don't need to use it, in the Global Settings.
+
+.. _turn off tracking for an Email:
+
+.. vale off
+
+Turning off tracking for an Email
+=================================
+
+.. vale on
+
+Some Emails, such as password resets or messages with sensitive information, shouldn't track the people who receive them. To send an Email without open and click tracking:
+
+#. Open the Email you want to edit.
+#. Click the **Advanced** tab.
+#. Set **Track opens and clicks** to **No**.
+#. Save the Email.
+
+With **Track opens and clicks** set to **No**, Mautic sends the Email without a tracking pixel, including one you placed with the ``{tracking_pixel}`` variable. Links in the Email point directly to their destinations instead of to trackable or shortened links, so Mautic doesn't record clicks. Mautic still adds any :doc:`UTM tags </utm_tags/utm_tags_emails>` you set for the Email to these links. A Contact field or Company field token in a link's URL, such as ``{contactfield=firstname|friend}``, gets its :ref:`default value <token default value>`, or nothing if it has none, so the link carries no Contact data. Mautic also doesn't record opens for the Email, even when a Contact views it in the browser. The browser version, the resubscribe page, and the Preview URL when someone opens it without a Mautic login leave out the **Analytics script** from the :ref:`Landing Page settings`.
+
+The setting also covers copies of the Email that Mautic sent while tracking was on. Mautic records no opens for them. When a Contact clicks one of their links, Mautic only redirects the Contact to the link's destination. It doesn't record the visit or the click, or store the Contact's IP address. Copies sent while the setting was **No** also stay without tracking after you set it to **Yes**.
+
+Translations and A/B test variants follow their parent Email. When **Track opens and clicks** is **No** on the parent, Mautic sends its translations and variants without tracking too, even if their own setting is **Yes**. When you edit such a translation or variant, it keeps its own setting, and a note under **Track opens and clicks** explains why tracking is off.
+
+The Email's detail view shows a **Tracking off** tag next to the Email type. Translations and variants that inherit the setting from their parent show the tag too. In place of the read percentage, the **Read** card says 'New opens aren't counted'.
+
+Mautic records no opens or clicks for these Emails. So the **Opens Email** and **Clicks Email** Campaign decisions can't happen for them, and neither can Point Actions for opening an Email or clicking its links. An A/B test that picks its winner by **Read rate** or **Clickthrough rate** has no opens or clicks to compare either.
+
+**Track opens and clicks** is **Yes** by default, including for Emails created before the option existed. When it's **Yes**, the tracking settings under :ref:`Message settings` apply. Clones and new A/B test variants of an Email start with its **Track opens and clicks** setting.
 
 .. vale off
 
