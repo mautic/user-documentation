@@ -49,7 +49,7 @@ Use any of those actions to test the Plugin and see if the Contact appears in th
 
 1. Create a Form with some fields. For example, an ``email`` and a ``firstname`` field.
 
-2. Add the Push Contact to Integration action. For example, ``Hubspot CRM``.
+2. Add the Push Contact to Integration action and select the Integration.
 
 3. Browse to the Form's public URL ``https://example.com/form/[formID]``
 

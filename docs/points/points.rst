@@ -178,10 +178,6 @@ Add-on triggers
 .. image:: images/push_contact_to_integration.png
     :alt: Screenshot of Push Contact to Integration
 
-.. note:: 
-
-    The Push Contact to Integration action isn't supported with the Salesforce Plugin.
-
 Email triggers
 ==============
 

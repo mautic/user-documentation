@@ -174,22 +174,15 @@ There are different types of documentation available to help you navigate your w
    plugins/plugin_resources
    plugins/amazon
    plugins/clearbit
-   plugins/connectwise
    plugins/fullcontact
-   plugins/hubspot
    plugins/icontact
    plugins/mailchimp
-   plugins/microsoft_dynamics_crm
    plugins/microsoft_outlook
    plugins/pipedrive
-   plugins/salesforce
-   plugins/sugar_crm
    plugins/tag_manager
    plugins/twilio
-   plugins/vtiger
    plugins/wordpress
    plugins/zapier
-   plugins/zoho_crm
 
 .. toctree::
    :maxdepth: 2
