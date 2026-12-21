@@ -172,7 +172,7 @@ The Mautic Marketplace shows community ratings and reviews for Plugins. This hel
 Viewing ratings
 ===============
 
-Each Plugin card in the list view shows its average Mautic Marketplace community rating as a number. A dash means nobody has rated the Plugin yet. The rating gives you a quick sense of community feedback before viewing full details.
+Each Plugin card in the list view shows its average Mautic Marketplace community rating and number of reviews, such as '4.5 / 5 (12 reviews)'. A Plugin that nobody has rated yet shows 'No ratings yet'. The rating gives you a quick sense of community feedback before viewing full details.
 
 When you open a Plugin, the Reviews panel shows the average rating out of five and the number of reviews, then lists individual reviews from other community members. Each review has a 1 to 5 star rating, the review text, and the reviewer's username.
 
