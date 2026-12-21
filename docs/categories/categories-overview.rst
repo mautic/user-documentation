@@ -25,9 +25,9 @@ To create new Categories, go to settings menu in the top right corner of Mautic.
 
 .. vale off
 
-When creating a new Category you can select type, title, description, alias, color and availability status. The color helps you quickly find Mautic elements by their Category when viewing other areas within Mautic.
+When you create a Category, you can set its type, title, description, alias, color, and availability status. The color helps you quickly find Mautic elements by their Category in other areas of Mautic.
 
-The color is optional. Click the **Color** field to pick a color, or type a hex color code with 3 or 6 characters, such as ``4e5d9d`` or ``#abc``. A hex color code uses the numbers 0 to 9 and the letters A to F. If you type any other value, Mautic may empty the field or change it to a different color, without showing an error. Check the **Color** field before you save.
+The color is optional. Click the **Color** field to pick a color, or type a hex color code with three or six characters, such as ``4e5d9d`` or ``#abc``. A hex color code uses the numbers 0 to 9 and the letters A to F. If you type any other value, Mautic might empty the field or change it to a different color, without showing an error. Before you save, make sure that the **Color** field shows the color that you want.
 
 To show only the items in specific Categories on a list view, such as Segments or Emails, use the Category filter. For more information, see :ref:`Filter list views by Category`.
 
