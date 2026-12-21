@@ -87,7 +87,7 @@ The detail page gives you enough information together with links to additional r
 
 The header shows the package type, such as **Plugin**, **Theme**, or **Campaign**. Packages of any other type show **Other**. Click **Plugin**, **Theme**, or **Campaign** to open the Marketplace list, filtered to packages of that type. **Other** isn't a link.
 
-If the package's latest version declares the Mautic versions it supports, the header also shows them as labels, such as **v7.0+**. A label like **v7.0+** covers Mautic 7.0 and later Mautic 7 releases, but not Mautic 8. Click a version label to open the :xref:`Mautic Marketplace website` with a list of packages that declare the same version constraint, such as ``^7.0`` for **v7.0+**.
+If the package's latest version declares the Mautic versions it supports, the header also shows each declared version constraint as a label. Examples include ``^7.0|^8.0`` and ``>=7.1 <8.0``. A caret constraint such as ``^7.0`` covers Mautic 7.0 and later Mautic 7 releases, but not Mautic 8. Click a version label to open the :xref:`Mautic Marketplace website` in a new tab, filtered by that constraint.
 
 .. image:: images/marketplace-detail.png
   :width: 800
