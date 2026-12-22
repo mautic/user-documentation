@@ -998,6 +998,10 @@ For example:
 
 Only Emails that contain one of these tokens have a copy, so Contacts can't forward a copy of any other Email.
 
+.. warning::
+
+   Adding ``{forward_text}`` or ``{forward_url}`` to an Email makes that Email readable by anyone with the link to its copy, whatever the Email's public preview setting is. The link doesn't expire, and the copy always shows the Email's current content. Before you reuse the Email for content that shouldn't be public, withdraw the copy as described at the end of this section.
+
 .. vale off
 
 When the Contact selects the link, their mail client opens a new message with a link to a copy of the Email. By default, the subject is 'Fwd:' followed by the Email's subject, and the text is 'I thought you might like this email:' followed by the link. The Contact adds the addresses and sends the message from their own mail client, so Mautic doesn't send anything and doesn't learn who receives it. To change the subject and text for Emails in a given language, use the forwarded message settings in :ref:`Message settings`.
@@ -1008,12 +1012,12 @@ The link only works when the Contact's browser or device has a mail client set u
 
 The copy opens in a browser, and its link is the same for every recipient of the Email. It has nothing that acts on or identifies the original Contact:
 
-* It has no unsubscribe, resubscribe, or Do Not Contact links. If you use ``{unsubscribe_url}``, ``{resubscribe_url}``, or ``{dnc_url}`` in your own link, such as ``<a href="{unsubscribe_url}">Unsubscribe</a>``, the copy leaves out the whole link, including its text.
+* It has no unsubscribe, resubscribe, or Do Not Contact links. If you use ``{unsubscribe_url}``, ``{resubscribe_url}``, or ``{dnc_url}`` in your own link, such as ``<a href="{unsubscribe_url}">Unsubscribe</a>``, the copy leaves out the whole link, including its text. It also leaves out one ``|`` separator next to the link.
 * It has no tracking pixel and no trackable links. Links go straight to their destination and keep the Email's UTM tags. Opening the copy or clicking its links doesn't add anything to the Contact's history.
 * Contact field tokens show their default value, such as ``Friend`` in ``{contactfield=firstname|Friend}``, or nothing when the token has no default. A token that formats its value, such as ``{contactfield=date_added|date}`` or ``{contactfield=country|label}``, is empty. Contact field tokens in link URLs also show their default value. Contact Owner tokens are empty, and Dynamic Content shows its default content. In the subject of the new message, Contact field tokens show their default value. The subject leaves out other tokens, such as Contact Owner tokens.
 * ``{webview_url}`` and ``{webview_text}`` link to the copy itself.
 
-Adding ``{forward_text}`` or ``{forward_url}`` makes the copy public at a permanent link, whatever the Email's public preview setting is. Anyone with the link can open the copy, and search engines don't index it. The link doesn't expire. Mautic builds the copy from the Email's current content, so a copy opened after you edit the Email shows your edits. Before you reuse the Email for content that shouldn't be public, withdraw the copy.
+Search engines don't index the copy. Mautic builds it from the Email's current content, so a copy opened after you edit the Email shows your edits.
 
 To withdraw the copy, remove the ``{forward_text}`` and ``{forward_url}`` tokens from the Email, or set **Active** to **No** in the Email's settings. The copy's link then shows a not-found error.
 
