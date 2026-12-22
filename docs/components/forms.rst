@@ -722,17 +722,24 @@ When you delete a Contact, Mautic keeps the Contact's Form submissions and the v
 
    bin/console mautic:forms:delete-submissions-of-deleted-contacts
 
-This command deletes the submissions of deleted Contacts, their records in the Form results tables, and the files that the Contacts uploaded through **File** fields, for all Forms. It deletes them in batches. In the same transaction as each batch, it updates the Form's submission count, so a Form that reached its :ref:`submission limit <Submission limits>` accepts submissions again when the count drops below the limit. If a batch fails, Mautic rolls back the whole batch, and the next run tries the batch again.
+This command deletes the submissions of deleted Contacts, their records in the Form results tables, and the files that the Contacts uploaded through **File** fields, for all Forms. It deletes them in batches. After each batch, it updates the Form's submission count, so a Form that reached its :ref:`submission limit <Submission limits>` accepts submissions again when the count drops below the limit. If a batch fails, the command stops and keeps the submissions of that batch, and the next run tries them again.
 
 When you delete a Contact, Mautic also records the deleted Contact in the Contact's Form submissions. This applies when you delete Contacts one at a time or in a batch, in the Mautic UI or through the API. The command only deletes submissions with this record, so it keeps these submissions:
 
-* Submissions that never had a Contact, because Mautic didn't track the person who submitted the Form. This happens with Kiosk Mode, when you set **Track submitters on form submission** to **No** in the :ref:`Form settings`, with browser privacy signals, and with bots. For more information, see :ref:`Automatic tracking filtering`.
+* Submissions that never had a Contact. A submission has no Contact when the Form doesn't map any field to a Contact or Company field and Mautic doesn't track the person who submitted it. Mautic doesn't track the submitter in these cases:
+
+  * The Form uses Kiosk Mode, or you set **Track submitters on form submission** to **No** in the :ref:`Form settings`.
+  * The browser sends a privacy signal.
+  * The request comes from a bot.
+
+  For more information, see :ref:`Automatic tracking filtering`.
+
 * Submissions of Contacts that you deleted before you updated to a Mautic version that includes this command.
 * Submissions of Contacts that the ``mautic:maintenance:cleanup`` command deletes, because it doesn't record them. This includes anonymous Contacts and the identified Contacts it deletes with the ``--gdpr`` option. For more information, see :ref:`Clean up old data cron job`.
 
 When you merge two Contacts, Mautic moves the Form submissions to the Contact that remains, so the command doesn't delete them.
 
-The command deletes the uploaded files of a submission before it deletes the submission. If it can't delete a file, it keeps the submission so that the next run can try again, and shows how many submissions it kept for each Form. Check the Mautic log for the files that it couldn't delete.
+The command deletes the uploaded files of a submission before it deletes the submission. If it can't delete a file, it keeps the submission so that the next run can try again, and shows how many submissions it kept for each Form. Look in the Mautic log for the files that it couldn't delete.
 
 The command accepts these options:
 
