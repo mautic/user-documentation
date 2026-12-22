@@ -135,10 +135,10 @@ The funnel shows every active Stage in order of ascending weight. A Stage counts
 
 The funnel appears when:
 
-* Your Role can view other Users' Contacts.
+* Your Role has the **View Others** permission for Contacts.
 * You have at least two active Stages.
 
-The funnel shows the Contact counts from when the Stages list loaded. Reload the Stages list in your browser to refresh them.
+The funnel shows the Contact counts from when the Stages list loaded. If no active Stage has any Contacts yet, the funnel area shows 'No data found'. Reload the Stages list in your browser to refresh the counts.
 
 .. vale off
 
