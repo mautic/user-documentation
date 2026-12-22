@@ -131,14 +131,14 @@ The Stages list shows a funnel chart between the title and the search box, so yo
 
 |
 
-The funnel shows every active Stage in order of ascending weight. A Stage counts as active when it's turned on and the current time falls within its activation and deactivation dates, if you set them. A Stage with a future activation date or a past deactivation date doesn't appear. Searching, filtering, sorting, or paginating the list doesn't change which Stages it shows or their order. Each band shows the number of Contacts currently in that Stage. From the second band onward, a percentage compares that count with the count in the previous band. The percentage compares current counts only - it isn't a historical conversion rate. Hover over a band to see the Stage name and its Contact count.
+The funnel shows every active Stage in order of ascending weight. A Stage counts as active when it's turned on and the current time falls within its activation and deactivation dates, if you set them. A Stage with a future activation date or a past deactivation date doesn't appear. Searching, filtering, sorting, or paginating the list doesn't change which Stages it shows or their order. Each band shows the number of Contacts currently in that Stage. From the second band onward, a percentage compares that count with the count in the previous band. The percentage compares current counts only. It isn't a historical conversion rate. Hover over a band to see the Stage name and its Contact count.
 
 The funnel appears when:
 
-* Your Role can view other Users' Contacts.
+* Your Role has the **View Others** permission for Contacts.
 * You have at least two active Stages.
 
-The funnel shows the Contact counts from when the Stages list loaded. Reload the Stages list in your browser to refresh them.
+The funnel shows the Contact counts from when the Stages list loaded. If no active Stage has any Contacts yet, the funnel area shows 'No data found'. Reload the Stages list in your browser to refresh the counts.
 
 .. vale off
 
