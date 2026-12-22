@@ -27,7 +27,7 @@ The following fields are available:
 
 - **Disable search indexing** - If Yes, Mautic prevents search engines from finding and displaying the Form in search results by sending the ``noindex`` http header.
 
-- **Kiosk Mode** - Use this for a Form that several people fill in on the same device at a conference or event. Marketers may refer to this as 'data entry mode'. If you select **Protect visitor privacy**, Mautic doesn't track the people who submit the Form. The Form doesn't set tracking cookies, and Mautic doesn't store the IP address or device of the person submitting it, so the IP address column in the Form's Results stays empty. Mautic also doesn't link a submission to the Contact it tracks on the device. If the Form has no fields mapped to Contact fields, the submission has no Contact, so Mautic skips Form actions that change a Contact and doesn't trigger Campaigns or Point Actions. The default, **Track visitor data**, tracks the people who submit the Form as usual.
+- **Kiosk Mode** - Use this for a Form that several people fill in on the same device at a conference or event. Marketers may refer to this as 'data entry mode'. If you select **Protect visitor privacy**, Mautic doesn't track the people who submit the Form. The Form doesn't set tracking cookies, and Mautic doesn't store the IP address or device of the person submitting it, so the IP address column in the Form's Results stays empty. Mautic also doesn't link a submission to the Contact it tracks on the device. If the Form has no fields mapped to Contact or Company fields, the submission has no Contact, so Mautic skips Form actions that change a Contact and doesn't trigger Campaigns or Point Actions. The default, **Track visitor data**, tracks the people who submit the Form as usual. Mautic handles Form submissions the same way as **Protect visitor privacy** for visitors it doesn't track, such as visitors whose browsers send a ``Sec-GPC: 1`` or ``DNT: 1`` header. See :ref:`Form submissions from visitors Mautic doesn't track<Form submissions from visitors Mautic doesn't track>`.
 
 - **Use Theme style** - If Yes, the Form displays with the styling from either the selected Mautic Theme or the Attributes tab of the Form Fields. When No, the Form adopts the styling of where it's embedded.
 
@@ -75,6 +75,30 @@ When a Form reaches its submission limit:
 .. note::
 
    The submission count updates in real time. Deleting submissions reduces the count, potentially reopening a Form that was previously at its limit.
+
+Form submission stats
+*********************
+
+The Form detail view shows these submission stats:
+
+.. vale off
+
+* **Total submissions** - the number of results the Form has. Deleting results lowers this number.
+* **Associated contacts** - the number of different Contacts linked to the Form's results. Deleting results can lower this number, so it doesn't always include everyone who has submitted the Form.
+* **Submissions recorded** - the number of submissions Mautic has recorded for the Form. Deleting results doesn't lower this number.
+
+.. vale on
+
+The **Submissions** chart shows recorded submissions over time and uses the same totals as **Submissions recorded**.
+
+Mautic doesn't add a submission to **Submissions recorded** or the **Submissions** chart when:
+
+* Someone submits the Form from the preview that the **Preview** button opens in Mautic. Mautic treats these as test submissions. Submissions from the Form's public URL, which the iframe embed code loads, still count.
+* You've set **Record aggregate analytics** to **No** in the :ref:`Mautic tracking settings`. If you turn the setting back on later, Mautic doesn't add the submissions it received while the setting was off.
+
+When you upgrade Mautic to a version that shows **Submissions recorded**, Mautic starts these totals from the results each Form has at that time. The starting totals include any preview submissions Mautic saved as results before the upgrade.
+
+Mautic still saves these submissions as results and runs the Form actions. The submissions also count toward **Total submissions**, the **Results** column in the Forms list, and the Form's submission limit.
 
 .. vale off
 
@@ -501,6 +525,31 @@ You can style the message itself as you like, and you can click to insert the su
 .. image:: images/forms/send_form_results.png
   :width: 600
   :alt: Screenshot showing the send Form results action.
+
+.. vale off
+
+Finding Forms with Form actions
+===============================
+
+.. vale on
+
+To review which Forms change Contacts or send notifications when someone submits them, filter the Forms list to Forms with Form actions.
+
+#. Go to **Components > Forms**.
+#. Click the **Quick filters** funnel icon next to the search box. The **Others** group contains **With actions**.
+#. Select **With actions** and click **Apply selected**.
+
+   .. image:: images/forms/forms_quick_filters_with_actions.png
+      :width: 600
+      :alt: Forms list with the Quick filters panel open, and the Quick filters icon, the With actions option, and the Apply selected button highlighted
+
+   Mautic adds the ``has:actions`` search filter to the search box and lists only Forms with at least one Form action.
+
+   .. image:: images/forms/forms_list_has_actions_filter.png
+      :width: 600
+      :alt: Forms list with has:actions in the search box, listing only the two Forms that have Form actions
+
+You can also type ``has:actions`` in the search box and combine it with other search filters. For the other Forms search filters, such as ``is:expired``, ``is:pending``, and ``has:results``, see :ref:`Forms search filters <Forms search filters>`.
 
 .. vale off
 
