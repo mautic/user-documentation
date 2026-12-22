@@ -136,9 +136,8 @@ Mautic inserts the copied sections directly after the section you selected. The 
 
 Keep in mind how copying and pasting behaves:
 
-* When you select more than one Component, Mautic copies section, wrapper, and hero Components only. If your selection includes other Components, such as a text or image block, Mautic leaves them out of the copy.
-* To copy a single text, image, or button block, select only that Component, then copy it. To paste it after another block, select that block before you paste. To add it to the end of a column, select the column.
-* Mautic pastes a copied Component only where it's valid in the Email. For example, if you copy a text block and select a section, Mautic doesn't paste it. Select a block or column in that section instead.
+* When you select more than one Component, Mautic copies section, wrapper, and hero Components only. If your selection includes other Components, such as a text or image block, Mautic leaves them out of the copy. If none of the selected Components is a section, wrapper, or hero, Mautic copies nothing and clears your previous copy.
+* To copy a single text, image, or button block, select only that Component, then copy it. To paste it, select the block you want the copy to follow.
 * Mautic doesn't paste anything while you have more than one Component selected. Select a single section, then paste again.
 * Mautic stores the copied sections in your browser's local storage, so you can paste them into an Email in another browser tab. The copy isn't available in a different browser.
 
