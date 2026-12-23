@@ -486,7 +486,7 @@ When you merge Contacts, the main Contact receives the following data:
 
   .. vale off
 
-* **Do Not Contact** - Do Not Contact records from the merged Contact transfer to the main Contact. If both Contacts have a record for the same Channel, the main Contact keeps only one. A record where the Contact unsubscribed takes priority over a record with another reason, such as a bounce or a manual change. Among records with the same priority, Mautic keeps the most recent one. If both records have the same date, the main Contact keeps its own.
+* **Do Not Contact** - Do Not Contact records from the merged Contact transfer to the main Contact. If both Contacts have a record for the same Channel, the main Contact keeps only one. A record where the Contact unsubscribed takes priority over a record with another reason, such as a bounce or a manual change. Among records with the same priority, Mautic keeps the most recent one. If both records have the same date and time, the main Contact keeps its own.
 
 .. vale on
 
