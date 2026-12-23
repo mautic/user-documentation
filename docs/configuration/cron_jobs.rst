@@ -64,7 +64,7 @@ To rebuild only the active Segments that have a rebuild interval, and only when 
 
 This option uses its own lock, so you can run it every minute alongside your regular Segment cron job. You can't combine ``--only-due`` with ``--list-id``.
 
-Only one run of the command rebuilds a Segment at a time, even when the Segment has no interval. When another run is already rebuilding a Segment, the command skips it and shows 'Segment X skipped because another run started its rebuild'.
+Only one run of the command rebuilds a Segment at a time, even when the Segment has no interval. When another run is already rebuilding a Segment, the command skips it and shows 'Segment X skipped because another run started its rebuild'. A run with ``--bypass-locking`` or ``--force`` ignores this lock, so it rebuilds the Segment even while another run is rebuilding it.
 
 .. vale off
 
