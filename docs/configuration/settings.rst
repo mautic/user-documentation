@@ -534,7 +534,7 @@ Form settings
 
 .. image:: images/form-settings.png
   :width: 600
-  :alt: Form Settings tab of Mautic's Configuration, with the Delete form submissions after (days) field highlighted
+  :alt: Form Settings tab of Mautic's Configuration, with the Form submission retention field highlighted
 
 .. vale off
 
