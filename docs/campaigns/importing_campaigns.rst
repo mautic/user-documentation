@@ -46,7 +46,7 @@ You can import a Campaign in three ways.
 
    .. vale off
 
-   * **Update entity** - Overwrites the existing Campaign or Segment in Mautic with the imported data. Use this option to update configuration, but note that it can overwrite or destroy existing changes on your instance.
+   * **Update entity** - Overwrites the existing Campaign or Segment in Mautic with the imported data. An existing Segment keeps its own filters and stays active or inactive as before. Use this option to update configuration, but note that it can overwrite or destroy existing changes on your instance.
    * **Create new entity** - Forces Mautic to create a brand-new Campaign or Segment, even if a matching one already exists. This is the safer option to prevent data loss, but it can lead to duplicate resources.
 
    .. vale on
