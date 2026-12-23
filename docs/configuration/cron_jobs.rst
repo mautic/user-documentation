@@ -254,7 +254,7 @@ Clean up old data cron job
 ==========================
 
 Clean up a Mautic installation by purging old data. Note that you can't purge some types of data within Mautic. 
-Currently supported are audit log entries, visitors - anonymous Contacts - and visitor Landing Page hits. Use ``--dry-run`` to view the number of records impacted before making any changes.
+Currently supported are audit log entries, visitors - anonymous Contacts - visitor Landing Page hits, and old Form submissions. Use ``--dry-run`` to view the number of records impacted before making any changes.
 
 Use the ``--gdpr`` flag to delete data to fulfill GDPR European regulation. This deletes Contacts that have been inactive for 3 years.
 
@@ -262,11 +262,7 @@ Use the ``--gdpr`` flag to delete data to fulfill GDPR European regulation. This
 
 The command also deletes old Form submissions when you enter a number of days in **Delete form submissions after (days)** under **Configuration > Form Settings**. It deletes the submissions older than that number of days, with their values in the Form results and their uploaded files. The ``--days-old`` and ``--gdpr`` options don't change this period.
 
-.. vale on
-
-The command deletes Form submissions by age only, so it also deletes submissions that belong to a Contact. It removes only the submission records and their uploaded files. The Contact, the values the submission saved to the Contact's fields, and the Contact's activity history stay. This cleanup doesn't erase a Contact's personal data from Mautic. The deleted submissions no longer count toward the Form's :ref:`submission limit <Submission limits>`, so a Form that reached its limit accepts new submissions again. When the field is empty, the command keeps all Form submissions. With ``--dry-run``, the **Form submissions** row shows how many submissions the command would delete.
-
-.. vale off
+The command deletes Form submissions by age only, so it also deletes submissions that belong to a Contact. It removes the submission records and their uploaded files. It also removes the **Form submitted** entries for those submissions from the Contact's activity history. The Contact, the values the submissions saved to the Contact's fields, and the other entries in the activity history stay. Mautic can't find deleted submissions anymore. For example, the **Form field value** Campaign condition and the ``form:`` Contact search no longer match a Contact based on a deleted submission. The deleted submissions no longer count toward the Form's :ref:`submission limit <Submission limits>`, so a Form that reached its limit accepts new submissions again. When the field is empty, the command keeps all Form submissions. With ``--dry-run``, the **Form submissions** row shows how many submissions the command would delete.
 
 In the Form's details, **Total submissions** and **Associated contacts** count only the submissions Mautic still stores, so they can drop after a cleanup. **Submissions recorded** stays the same.
 
@@ -274,13 +270,23 @@ In the Form's details, **Total submissions** and **Associated contacts** count o
 
 When you run the command without ``--dry-run`` or ``--no-interaction``, it states the Form submission period before it asks you to confirm. The audit log entry for the run also records the period.
 
-If Mautic can't delete a submission's uploaded file, the command keeps that submission and shows it in a separate row of the results table. A later run tries to delete the file again.
+.. vale off
+
+If Mautic can't delete a file uploaded with a submission, the command keeps that submission. The **Form submissions kept because a file could not be deleted** row then shows how many submissions the command kept. A later run tries to delete the files again.
+
+.. vale on
 
 **This permanently deletes data. Be sure to verify database backups before using as appropriate.**
 
 .. code-block:: php
 
     php /path/to/mautic/bin/console mautic:maintenance:cleanup --days-old=365 --dry-run
+
+To delete old data automatically, add a Cron job that runs the command without ``--dry-run`` and with ``--no-interaction``. This also deletes the other old data that this command cleans up.
+
+.. code-block:: php
+
+    php /path/to/mautic/bin/console mautic:maintenance:cleanup --days-old=365 --no-interaction
 
 MaxMind CCPA compliance cron job
 ================================
