@@ -26,6 +26,55 @@ The search box allows many different search types and follows the same search pr
 
 .. vale off
 
+Filtering Contacts with Quick filters
+=====================================
+
+.. vale on
+
+Use **Quick filters** to narrow the Contacts list without typing search commands.
+
+#. Go to **Contacts**.
+
+#. Next to the search box, click the **Quick filters** button - the funnel icon.
+
+   |
+
+   .. image:: images/contacts-quick-filters-button.png
+      :align: center
+      :alt: Contacts list with Contacts highlighted in the main menu and the Quick filters funnel icon highlighted next to the search box
+
+   |
+
+#. Select the filters you want, then click **Apply selected**.
+
+   |
+
+   .. image:: images/contacts-quick-filters-apply-selected.png
+      :align: center
+      :alt: Open Quick filters panel with the Unsegmented filter selected under Others and the Apply selected button highlighted
+
+   |
+
+The following filters are available:
+
+.. vale off
+
+* **My items** - Contacts assigned to you. Adds the ``is:mine`` command.
+
+* **Unowned** - Contacts that aren't assigned to any User. Adds the ``is:unowned`` command.
+
+* **Unsegmented** - Contacts that aren't in any Segment. Adds the ``is:unsegmented`` command. Contacts that you removed manually from a Segment don't count as members of that Segment.
+
+* **Do Not Contact** - Contacts marked as Do Not Contact on any Channel. Adds the ``dnc:any`` command.
+
+.. vale on
+
+Use **Unsegmented** to find Contacts that no Segment-based Campaign or Segment Email reaches, so you can add them to a Segment. To show only Contacts that belong to at least one Segment, search for ``!is:unsegmented``.
+
+For the full list of search commands, see :doc:`Searching Mautic </search/search_operators>`.
+
+.. vale off
+
 Working with Contacts
 *********************
 
@@ -427,11 +476,18 @@ If you have two Contacts in the Mautic database who are physically one person, y
 
 When you merge Contacts, the main Contact receives the following data:
 
+.. vale off
+
 * **Field data** - Values from the merged Contact fill empty fields on the main Contact.
 * **Owner** - If the main Contact doesn't have an owner, it inherits the merged Contact's owner.
+* **Stage** - If the main Contact doesn't have a Stage, it inherits the merged Contact's Stage. If both Contacts have a Stage, the main Contact keeps its own.
 * **Points** - Points from both Contacts combine.
 * **Tags** - Tags from both Contacts combine.
 * **Company associations** - Company associations from the merged Contact transfer to the main Contact. If both Contacts have a primary Company, the main Contact keeps its primary. If only the merged Contact has a primary Company, the main Contact inherits that primary designation.
+* **Audit log** - Audit log entries from the merged Contact transfer to the main Contact. The main Contact's **Audit log** tab shows the history of both Contacts.
+* **Do Not Contact** - Do Not Contact records from the merged Contact transfer to the main Contact. If both Contacts have a record for the same Channel, the main Contact keeps only one. A record where the Contact unsubscribed takes priority over a record with another reason, such as a bounce or a manual change. Among records with the same priority, Mautic keeps the most recent one. If both records have the same date and time, the main Contact keeps its own.
+
+.. vale on
 
 .. vale off
 
