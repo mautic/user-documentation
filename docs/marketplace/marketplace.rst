@@ -85,6 +85,10 @@ Plugin detail page
 
 The detail page gives you enough information together with links to additional resources to decide whether you want to install the Plugin or not.
 
+The header shows the package type, such as **Plugin**, **Theme**, or **Campaign**. Packages of any other type show **Other**. Click **Plugin**, **Theme**, or **Campaign** to open the Marketplace list, filtered to packages of that type. **Other** isn't a link.
+
+If the package's latest version declares the Mautic versions it supports, the header also shows a label for each version constraint, such as ``^7.0`` or ``>=7.1 <8.0``. When the package declares alternatives, such as ``^7.0|^8.0``, each alternative gets its own label. A caret constraint such as ``^7.0`` covers Mautic 7.0 and later Mautic 7 releases, but not Mautic 8. Click a version label to open the :xref:`Mautic Marketplace website` in a new tab, filtered by that constraint.
+
 .. image:: images/marketplace-detail.png
   :width: 800
   :alt: Screenshot of the Overview tab for a Marketplace package
