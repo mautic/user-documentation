@@ -12,6 +12,8 @@ You can update Mautic at the command line, or with Composer for Composer-based i
 
 Before you update, make sure your server meets the requirements for the version you're updating to. Read more in :xref:`Mautic's Requirements`.
 
+Mautic 8.0 requires the ``bcmath`` PHP extension. Install and enable it before you update.
+
 Updating at the command line (non-Composer based installations)
 ***************************************************************
 

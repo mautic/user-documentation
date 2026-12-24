@@ -155,7 +155,7 @@ The ``step`` argument sets the step the installation starts from. After each ste
 
 Any other value, including the ``4`` the help text lists, starts at step ``0``.
 
-Whichever step you start from, the command first verifies that the server meets the installation requirements, such as the required PHP extensions. If a requirement isn't met, the command lists the missing requirements, cancels the installation, and exits with code ``1``. Fix each listed requirement, then run the command again. For the full list of requirements, see :xref:`Mautic's Requirements`.
+Whichever step you start from, the command first verifies that the server meets the installation requirements, such as the required PHP extensions. Mautic 8.0 also requires the ``bcmath`` PHP extension. If the server doesn't meet a requirement, the command lists the missing requirements, cancels the installation, and exits with code ``1``. Fix each listed requirement, then run the command again. For other server requirements, see :xref:`Mautic's Requirements`.
 
 If step ``0`` finds missing optional settings, such as a low PHP ``memory_limit``, the command lists them and asks 'Continue with install anyway? [yes/no]'. Enter ``yes`` to continue the installation. To skip the question, add ``--force`` to the command. Without ``--force``, a run that can't ask the question, such as one with ``--no-interaction``, stops without installing Mautic.
 
