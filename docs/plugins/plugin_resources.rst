@@ -11,6 +11,8 @@ You can find the Plugins in the right Admin menu.
 
 .. vale off
 
+On the Plugins page, Mautic lists enabled Integrations in the **Enabled integrations** section at the top. When you haven't enabled any Integrations, Mautic hides this section. All other cards appear in the **Other plugins** section below it, including disabled Integrations and bundled Plugins such as Mautic Focus and Zapier Integration. Both sections list cards in alphabetical order. Each Integration card shows an **Enabled** or **Disabled** label, while bundled Plugins show no label. When you turn an Integration's **Active** switch on or off and click **Save** or **Save & Close**, its card changes label and moves to the matching section.
+
 Install Plugins
 ***************
 
