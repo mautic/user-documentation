@@ -51,13 +51,13 @@ List of Plugins
 
 The list of Plugins available in the Marketplace is accessible from your Mautic administration menu. Click the **cog icon** in the top right hand corner to display the menu.
 
-The Marketplace lists Plugins, Themes, and Campaigns. The list view shows each package's type, the vendor who developed it, its downloads, and how many stars it has in :xref:`Packagist`. You can search for specific keywords. The Packagist API doesn't support sorting, so you can't sort the list by its columns.
+The Marketplace lists Plugins, Themes, and Campaigns from the Marketplace registry as cards. Each card shows the package's name, a description, its type, its average community rating, and its downloads. The description is the package's headline, or its short description if it has no headline. You can search for specific keywords. The list doesn't offer sorting.
 
-* Click a package name to view details.
+* Click a package card to view details.
 
 .. image:: images/marketplace-list.png
   :width: 800
-  :alt: Screenshot of the Marketplace list with the Type column
+  :alt: Screenshot of the Marketplace list with packages shown as cards
 
 Filtering by package type
 =========================
@@ -172,7 +172,7 @@ The Mautic Marketplace shows community ratings and reviews for Plugins. This hel
 Viewing ratings
 ===============
 
-Each Plugin in the list view shows its average Mautic Marketplace community rating, as a number rather than star icons, and its total review count. This community rating is separate from the Packagist stars shown in the same list, and gives you a quick sense of community feedback before viewing full details.
+Each Plugin card in the list view shows its average Mautic Marketplace community rating and number of reviews, such as '4.5 / 5 (12 reviews)'. A Plugin that nobody has rated yet shows 'No ratings yet'. The rating gives you a quick sense of community feedback before viewing full details.
 
 When you open a Plugin, the Reviews panel shows the average rating out of five and the number of reviews, then lists individual reviews from other community members. Each review has a 1 to 5 star rating, the review text, and the reviewer's username.
 
