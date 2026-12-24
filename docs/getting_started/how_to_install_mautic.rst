@@ -74,16 +74,19 @@ Mautic assumes that the database is on the same server as Mautic.
 
 For setting the database server on the **Mautic Installation-Database Setup** window:
 
-* Select **Database Driver**.
-  
+* Select **Database Driver**:
+
+  * ``MySQL PDO`` - for MySQL and MariaDB databases
+  * ``PostgreSQL PDO`` - for PostgreSQL databases
+
 * Enter **Database Host**.
-  
+
 * Enter **Database Name**.
-  
+
 * Enter **Database Username**.
-  
-* If desired, you can also enter values for **Database Port**, **Database Table Prefix**, **Database Password**, and **Prefix for backup tables**.
-  
+
+* If desired, you can also enter values for **Database Port** - ``3306`` for MySQL/MariaDB, ``5432`` for PostgreSQL, **Database Table Prefix**, **Database Password**, and **Prefix for backup tables**.
+
 * **Backup existing tables?** is on by default, but you should turn it off for a new installation.
 
 .. image:: images/mautic-database-configuration.png
@@ -131,9 +134,9 @@ Use the command ``path/to/php bin/console mautic:install --help`` for the list o
 
   Options:
     -f, --force                              Do not ask confirmation if recommendations triggered.
-        --db_driver=DB_DRIVER                Database driver.
+        --db_driver=DB_DRIVER                Database driver - "pdo_mysql" or "pdo_pgsql".
         --db_host=DB_HOST                    Database host.
-        --db_port=DB_PORT                    Database port.
+        --db_port=DB_PORT                    Database port - 3306 for MySQL/MariaDB, 5432 for PostgreSQL.
         --db_name=DB_NAME                    Database name.
         --db_user=DB_USER                    Database user.
         --db_password=DB_PASSWORD            Database password.
@@ -161,17 +164,38 @@ If step ``0`` finds missing optional settings, such as a low PHP ``memory_limit`
 
    Unless you add ``--db_backup_tables=true`` to the command, the installation deletes existing Mautic tables without a backup. This covers any table in the database with the same name as a table Mautic creates. The command ignores ``db_backup_tables`` in ``local.php``, so setting it to ``true`` there doesn't keep your tables. With ``--db_backup_tables=true``, the installation keeps those tables by renaming them with the backup prefix, ``bak_`` by default. Before it renames them, it deletes any existing tables that already use those backup names, such as ``bak_`` tables from an earlier installation. As a result, running the installation again with this option replaces the previous backup. If you need an earlier backup, copy its tables to another database before you run the installation again.
 
-Use the syntax below within a ``local.php`` file:
+Use the syntax below within a ``local.php`` file.
+
+MySQL/MariaDB example:
 
 .. code-block:: php
 
   <?php
-  // Example local.php to test install (to adapt of course)
+  // Example local.php for MySQL/MariaDB (to adapt of course)
   $parameters = array(
     // Do not set db_driver and site_url as they are used to assume Mautic is installed
     'db_host' => 'localhost',
     'db_table_prefix' => null,
     'db_port' => 3306,
+    'db_name' => 'mautic',
+    'db_user' => 'mautic',
+    'db_password' => 'mautic',
+    'db_backup_prefix' => 'bak_',
+    'admin_email' => 'admin@example.com',
+    'admin_password' => '{admin password}',
+  );
+
+PostgreSQL example:
+
+.. code-block:: php
+
+  <?php
+  // Example local.php for PostgreSQL (to adapt of course)
+  $parameters = array(
+    // Do not set db_driver and site_url as they are used to assume Mautic is installed
+    'db_host' => 'localhost',
+    'db_table_prefix' => null,
+    'db_port' => 5432,
     'db_name' => 'mautic',
     'db_user' => 'mautic',
     'db_password' => 'mautic',
@@ -189,12 +213,22 @@ Run the following command after replacing the path to PHP bin and Mautic instanc
 
 ``path/to/php bin/console mautic:install https://m.example.com``
 
-If desired, you can also add parameters in the install command:
+If desired, you can also add parameters in the install command.
+
+MySQL/MariaDB example:
 
 .. code-block:: shell
 
   path/to/php bin/console mautic:install https://m.example.com \
     --db_driver="pdo_mysql" --db_host="db" --db_port="3306" --db_name="db" --db_user="db" --db_password="db" \
+    --db_backup_tables="false" --admin_email="admin@mautic.local" --admin_password="{admin password}"
+
+PostgreSQL example:
+
+.. code-block:: shell
+
+  path/to/php bin/console mautic:install https://m.example.com \
+    --db_driver="pdo_pgsql" --db_host="db" --db_port="5432" --db_name="db" --db_user="db" --db_password="db" \
     --db_backup_tables="false" --admin_email="admin@mautic.local" --admin_password="{admin password}"
 
 As the installation process begins, it flags up warnings and aborts if there are any critical errors.
