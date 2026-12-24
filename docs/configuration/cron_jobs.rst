@@ -410,12 +410,12 @@ or
 
     php /path/to/mautic/bin/console mautic:integration:pushleadactivity
 
-These commands work with all available Plugins. To avoid performance issues when using multiple Integrations, you must specify the name of the Integration by adding the ``-integration`` suffix to the command. For instance, for integration of Mautic with HubSpot, use the following command:
+These commands work with Plugins whose Integrations support fetching Contacts or pushing Contact activity. To avoid performance issues when you use multiple Integrations, specify the name of the Integration with the ``--integration`` option:
 
 .. code-block:: php
 
-    php /path/to/mautic/bin/console mautic:integration:fetchleads --integration=Hubspot
-    php /path/to/mautic/bin/console mautic:integration:pushactivity --integration=Hubspot
+    php /path/to/mautic/bin/console mautic:integration:fetchleads --integration={integration name}
+    php /path/to/mautic/bin/console mautic:integration:pushactivity --integration={integration name}
 
 **To install, update, turn on or turn off Plugins:**
 
