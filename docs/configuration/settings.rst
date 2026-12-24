@@ -855,7 +855,15 @@ Mautic tracking settings
 
   Mautic still counts these downloads. Downloads from the Asset's link add to the Asset's **Total downloads**, but not to its **Unique downloads**. Downloads from bots, from addresses in **List of IPs not to track Contacts with**, and from ``HTTP HEAD`` or speculative loading requests don't count. For more information, see :ref:`Automatic tracking filtering<automatic tracking filtering>`. Download counts are aggregate analytics, so the **Record aggregate analytics** setting controls them, not this one.
 
-  The **Track downloads** option covers only the download. When Mautic tracks the links in an Email, a click on a link to an Asset still passes through Mautic's link tracking first. Mautic records that click on the Contact and can set tracking cookies before it serves the file.
+  The **Track downloads** option covers only the download. When Mautic tracks the links in an Email and **Track link clicks** is **Yes**, a click on a link to an Asset still passes through Mautic's link tracking first. Mautic records that click on the Contact and can set tracking cookies before it serves the file.
+
+* **Track link clicks** - This setting is **Yes** by default. Select **No** to stop linking clicks on tracked links in Emails and Text Messages to the people who click them. Tracked links still take visitors to their destination, but Mautic doesn't recognize the Contact from the link or from existing ``mtc_id`` and ``mautic_device_id`` cookies. It also doesn't set tracking cookies, store an IP address, or record the click on the Contact. Because Mautic doesn't know who clicked, the click doesn't trigger Campaign decisions such as **Clicks Email**.
+
+  Mautic still counts these clicks. They add to the link's total clicks, overall and for each Email or Text Message, but not to its unique clicks. Mautic doesn't count clicks from bots, from addresses in **List of IPs not to track Contacts with**, from ``HTTP HEAD``, prefetch, and prerender requests, or from a User who is logged in to Mautic. For more information, see :ref:`Automatic tracking filtering<automatic tracking filtering>`. Click counts are aggregate analytics, so the **Record aggregate analytics** setting controls them, not this one.
+
+  Mautic doesn't fill Contact field values into a tracked link's URL either. When the link still carries the tracking information Mautic added, each Contact field token in the URL changes to its default value, or to nothing if it has no default. For example, ``{contactfield=firstname|there}`` becomes ``there`` and ``{contactfield=email}`` becomes empty. Mautic leaves Owner field tokens in the URL as written. Before you set this to **No**, check that the links in your Emails and Text Messages still work without Contact field values.
+
+  Links to Assets work differently. Mautic still passes the Contact details from the link to the Asset download. An Asset with **Track downloads** set to **Yes** then recognizes the Contact, sets tracking cookies, and links the download to the Contact who clicked, unless the visitor sends a Do Not Track or Global Privacy Control signal. Set **Track downloads** to **No** on an Asset to count its downloads without linking them to anyone.
 
 .. vale on
 
