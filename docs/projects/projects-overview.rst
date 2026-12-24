@@ -151,7 +151,10 @@ There are two ways to assign entities to a Project.
 
 #. **From the Project**:
 
-   #. Open a Project and select **Add Entities to Project**.
+   #. Open a Project and select the button for adding entities. Its label depends on the entity types you can edit:
+
+      * If you can edit only one entity type, the button names that type, for example **Add new to project Email**. Selecting it opens the picker for that entity type directly.
+      * Otherwise, the button reads **Add Entities to Project**.
 
       |
 
@@ -161,8 +164,8 @@ There are two ways to assign entities to a Project.
 
       |
 
-   #. Choose the type of entity you want to add.
-   #. Select the entity you want to add to the Project.
+   #. If the button reads **Add Entities to Project**, choose the entity type you want to add, such as Email, Form, or Campaign.
+   #. Select the specific entity of that type to add to the Project.
 
 .. vale off
 
@@ -203,6 +206,71 @@ If you have many Projects, use the search bar at the top of the Projects list to
    :alt: Projects list with a Project name typed in the search bar and the entities label highlighted
 
 |
+
+.. vale off
+
+Filtering Projects with Quick filters
+=====================================
+
+.. vale on
+
+Use **Quick filters** on the Projects list to narrow it to the Projects you own or the Projects that already contain a given entity type, without typing search commands.
+
+#. Go to **Projects**.
+#. Next to the search box, click the **Quick filters** button.
+
+   .. image:: images/projects-quick-filters-button.png
+      :align: center
+      :alt: Projects list with the Quick filters funnel button highlighted next to the search box
+
+   |
+
+#. Select one or more filters in the **Ownership** or **Associated resources** section.
+#. Click **Apply selected**.
+
+   .. image:: images/projects-quick-filters-options.png
+      :align: center
+      :alt: Quick filters popover on the Projects list with the Email and Campaign filters selected and the Apply selected button highlighted
+
+   |
+
+Each filter adds its search command to the search box.
+
+.. vale off
+
+.. list-table::
+   :header-rows: 1
+
+   * - Group
+     - Quick filter
+     - Search command
+     - Shows
+   * - **Ownership**
+     - **My items**
+     - ``is:mine``
+     - Projects you own
+   * - **Associated resources**
+     - **With emails**
+     - ``has:emails``
+     - Projects with at least one Email assigned
+   * - **Associated resources**
+     - **With campaigns**
+     - ``has:campaigns``
+     - Projects with at least one Campaign assigned
+   * - **Associated resources**
+     - **With landing pages**
+     - ``has:pages``
+     - Projects with at least one Landing Page assigned
+   * - **Associated resources**
+     - **With assets**
+     - ``has:assets``
+     - Projects with at least one Asset assigned
+
+.. vale on
+
+When you select more than one filter, the list shows only the Projects that match all of them. For example, selecting both Email and Campaign filters shows the Projects that contain both Emails and Campaigns. You can also type these commands in the search box yourself. Add ``!`` in front of a command to exclude matching Projects, for example ``!has:assets`` shows the Projects without any Assets. To clear the filters, click the **Quick filters** button and click **Reset**.
+
+For more search commands and operators, see :doc:`Searching Mautic </search/search_operators>`.
 
 .. vale off
 

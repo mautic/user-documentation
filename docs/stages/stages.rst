@@ -70,6 +70,46 @@ For more information on setting up Campaigns, see :ref:`triggering campaign even
 
 .. vale off
 
+Viewing Contacts in a Stage
+***************************
+
+.. vale on
+
+The Stages list shows how many Contacts are in each Stage, so you can see where Contacts sit in your funnel without building a Report.
+
+.. vale off
+
+The **# contacts** column shows a label such as **View 3 Contacts** for each Stage. Click the label to open the Contacts list filtered to the Contacts in that Stage. A Stage without Contacts shows 'No Contacts', which isn't a link.
+
+.. vale on
+
+You can also open the same filtered Contacts list from the Stage's **Options** menu. Click the three-dots icon on the Stage's row and select **View Contacts**.
+
+.. vale off
+
+|
+
+.. image:: images/stage_contact_count.png
+   :align: center
+   :alt: Stages list with the # contacts column highlighted and the Options menu open on a Stage row with View Contacts highlighted
+
+|
+
+.. vale on
+
+What you see depends on your Contact permissions:
+
+.. vale off
+
+* The **# contacts** column appears only if your Role can view other Users' Contacts. Mautic hides the column on small screens.
+* The **View Contacts** option appears if your Role can view your own Contacts or other Users' Contacts.
+
+.. vale on
+
+The filtered Contacts list uses the ``stage_id:STAGE_ID`` search filter, which you can also type in the Contacts search box. Replace ``STAGE_ID`` with the Stage's ID, which you can find in the **ID** column of the Stages list. For more information, see :ref:`Contacts search filters`.
+
+.. vale off
+
 Merging Stages
 **************
 
@@ -113,6 +153,32 @@ Mautic confirms the merge with the message **Stage 'name' was successfully merge
 .. warning::
 
    Merging a Stage can't be undone. Mautic reassigns every Contact from the merged Stage to the target Stage, moves the related Stage change history, and then permanently deletes the merged Stage.
+
+.. vale off
+
+Viewing the Stages funnel
+*************************
+
+.. vale on
+
+The Stages list shows a funnel chart between the title and the search box, so you can see at a glance how many Contacts are in each Stage right now.
+
+|
+
+.. image:: images/stages_funnel.png
+   :align: center
+   :alt: Stages list with a funnel chart between the title and the search box, where Contact counts narrow from 1,000 in the first Stage to 60 in the last
+
+|
+
+The funnel shows every active Stage in order of ascending weight. A Stage counts as active when it's turned on and the current time falls within its activation and deactivation dates, if you set them. A Stage with a future activation date or a past deactivation date doesn't appear. Searching, filtering, sorting, or paginating the list doesn't change which Stages it shows or their order. Each band shows the number of Contacts currently in that Stage. From the second band onward, a percentage compares that count with the count in the previous band. The percentage compares current counts only. It isn't a historical conversion rate. Hover over a band to see the Stage name and its Contact count.
+
+The funnel appears when:
+
+* Your Role has the **View Others** permission for Contacts.
+* You have at least two active Stages.
+
+The funnel shows the Contact counts from when the Stages list loaded. If no active Stage has any Contacts yet, the funnel area shows 'No data found'. Reload the Stages list in your browser to refresh the counts.
 
 .. vale off
 
