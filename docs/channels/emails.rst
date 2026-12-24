@@ -31,7 +31,7 @@ Segment (Broadcast) Emails
 
 .. vale on
 
-Segment Emails are marketing Emails by default. On creation the marketer assigns Segments to the Email. This determines which Contacts receive the communication. Note that each Contact can only receive the Email once - it's like a mailing list.
+Segment Emails are marketing Emails by default. On creation the marketer assigns Segments to the Email. This determines which Contacts receive the communication. Note that each Contact can only receive the Email once - it's like a mailing list. You can also send a Segment Email to a single Contact from the Contact's profile. Mautic records that send, so the Contact doesn't receive the Email again when Mautic sends the Email to its Segments.
 
 .. image:: images/emails/email-segments.jpg
   :width: 400
