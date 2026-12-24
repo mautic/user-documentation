@@ -808,7 +808,7 @@ Privacy Centre settings
 
 .. vale on
 
-The Privacy Centre controls which external services receive data about your Contacts. To open it, go to **Settings** > **Configuration** and select **Privacy Centre**.
+The Privacy Centre controls which external services receive data about your Contacts, and whether browser privacy signals stop Mautic from tracking visitors. To open it, go to **Settings** > **Configuration** and select **Privacy Centre**.
 
 Third-party services
 ====================
@@ -820,6 +820,19 @@ Third-party services
 .. note::
 
    After you upgrade to a Mautic version that includes the Privacy Centre, profile images that Mautic loaded from Gravatar show the default placeholder until you set **Load profile images from Gravatar** to **Yes**.
+
+Browser privacy signals
+=======================
+
+.. vale off
+
+* **Respect Global Privacy Control** - Whether Mautic stops tracking visitors whose browsers send a Global Privacy Control signal. This setting is **Yes** by default. Select **No** to ignore the signal and track these visitors like any other visitor. In some places this signal is a legal opt-out, for example under the California Consumer Privacy Act. Select **No** only if your legal basis for tracking doesn't depend on it. Mautic shows a warning under the setting while it's set to **No**.
+
+* **Respect Do Not Track** - Whether Mautic stops tracking visitors whose browsers send a Do Not Track signal. This setting is **Yes** by default. Select **No** to ignore the signal and track these visitors like any other visitor. Select **No** only if you honor the visitor's choice another way, such as with a consent tool. Mautic shows a warning under the setting while it's set to **No**.
+
+  Each of these settings covers only its own signal. For example, when **Respect Do Not Track** is **No**, Mautic still doesn't track a visitor whose browser sends Global Privacy Control. For more information, see :ref:`Automatic tracking filtering<automatic tracking filtering>`.
+
+.. vale on
 
 Tracking settings
 *****************
@@ -878,12 +891,18 @@ To keep your analytics focused on real people, Mautic automatically excludes cer
 * **Bots and crawlers** - Requests Mautic identifies as bots through the IP and User Agent filtering described in :ref:`Miscellaneous Settings<miscellaneous settings>`.
 * **HEAD requests** - Requests that use the ``HTTP HEAD`` method, which monitoring and uptime tools commonly send.
 * **Speculative loading requests** - The prefetch and prerender requests browsers make to load links a visitor hasn't actually opened.
-* **Global Privacy Control signals** - Requests that send a ``Sec-GPC: 1`` header. Honoring this signal is a legal requirement under privacy laws such as the California Consumer Privacy Act.
-* **Do Not Track signals** - Requests that send a ``DNT: 1`` header.
+* **Global Privacy Control signals** - Requests that send a ``Sec-GPC: 1`` header, unless you set **Respect Global Privacy Control** to **No**. Honoring this signal is a legal requirement under privacy laws such as the California Consumer Privacy Act.
+* **Do Not Track signals** - Requests that send a ``DNT: 1`` header, unless you set **Respect Do Not Track** to **No**.
 
 .. vale on
 
-This filtering is always on, and you can't turn it off. Because Mautic doesn't track these requests, it doesn't create anonymous Contacts for them, so your analytics reflect genuine human engagement and respect visitor privacy preferences.
+Because Mautic doesn't track these requests, it doesn't create anonymous Contacts for them, so your analytics reflect genuine human engagement and respect visitor privacy preferences.
+
+.. vale off
+
+Mautic always filters bots, ``HTTP HEAD`` requests, and speculative loading requests, and you can't turn that off. Mautic filters both privacy signals by default. To track visitors who send one of them, set **Respect Global Privacy Control** or **Respect Do Not Track** in the :ref:`Privacy Centre<browser privacy signals>` to **No**.
+
+.. vale on
 
 .. vale off
 
