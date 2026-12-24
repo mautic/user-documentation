@@ -963,7 +963,7 @@ Mautic has a built in means of allowing a Contact to unsubscribe from Email comm
 - ``{unsubscribe_text}``: inserts a sentence with a link instructing the Contact to click to unsubscribe.
 - ``{unsubscribe_url}``: inserts the URL to the Preference Center when you activate it, or to the unsubscribe page if you don't. When the Contact clicks the link, they first confirm their Email address, described later in this section.
 - ``{resubscribe_url}``: inserts the URL to the resubscribe page regardless of whether there's a preference centre in use. It resubscribes the Contact. Useful for double opt out Campaigns. As with unsubscribe links, the Contact confirms their Email address first, described later in this section.
-- ``{dnc_url}``: inserts the URL to unsubscribe from all Marketing Messages when you activate the preference center.
+- ``{dnc_url}``: inserts the URL to unsubscribe from all Marketing Messages when you activate the preference center. The Contact confirms before Mautic unsubscribes them, described later in this section.
 
 .. vale on
 
@@ -983,6 +983,8 @@ You can find the configuration of the unsubscribe text in the global settings.
 Mautic resolves the ``{unsubscribe_url}``, ``{unsubscribe_text}``, and ``{resubscribe_url}`` tokens to a validation page rather than executing the action immediately. When a Contact clicks the link they first land on a 'Confirm your email address' page and must type the Email address Mautic sent the message to. Mautic completes the unsubscribe or resubscribe only if the entered Email address matches. The Contact's Email address is no longer embedded in the link itself, which protects against leaked or forwarded links. The confirmation step also blocks bot-triggered unsubscribes: some Email inbox providers run bots that open every link in a message to scan it, so before this page such a bot could silently unsubscribe the Contact just by opening the link. Because someone has to confirm the Email address, a bot can't complete the action. If the entered address doesn't match, Mautic shows the error 'This email address does not match the email address that was used to generate this link.' and makes no change.
 
 This validation step is on by default and you can turn it off with the **Require email validation for unsubscribe** setting in **Email Settings**, documented in :doc:`/configuration/settings`.
+
+Unsubscribe links that don't open the Preference Center also ask the Contact to confirm. This applies to the ``{dnc_url}`` link, and to ``{unsubscribe_url}`` and ``{unsubscribe_text}`` links when you turn off the validation step. The page asks 'Do you want to stop receiving marketing emails from us?', and Mautic unsubscribes the Contact only after they click **Unsubscribe**. Opening or refreshing the page makes no change, so a bot that opens the link can't unsubscribe the Contact. When the validation step is on, confirming the Email address is enough, and Mautic doesn't ask again. One-click unsubscribe in Email clients that support the ``List-Unsubscribe`` headers still unsubscribes the Contact directly.
 
 .. note::
 
