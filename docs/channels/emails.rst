@@ -703,9 +703,13 @@ Owner field tokens resolve to the field value of the Contact's assigned Owner, w
 
 .. note::
 
+   .. vale off
+
    * Mautic resolves link URL tokens when the Contact clicks the link, so this only applies to tracked links. If you turn off tracking for a link, Mautic doesn't resolve the tokens in its URL.
-   * Mautic doesn't add the Contact's details to link URLs when the click comes from a visitor who opts out of tracking with a browser privacy signal, because that would send their details to another site. Instead, Mautic replaces each Contact field token with its default value, or with an empty string if the token has no default, and leaves Owner field tokens in the URL as written. For example, ``{contactfield=firstname|there}`` becomes ``there``. A link that relies on an Owner field token can therefore break for these visitors. For details, see :ref:`Clicks from visitors Mautic doesn't track<clicks from visitors Mautic doesn't track>`.
+   * Mautic doesn't add the Contact's details to link URLs when the click comes from a visitor who sends a Do Not Track or Global Privacy Control signal, because that would send their details to another site. Instead, Mautic replaces each Contact field token with its default value, or with an empty string if the token has no default, and leaves Owner field tokens in the URL as written. For example, ``{contactfield=firstname|there}`` becomes ``there``. A link that relies on an Owner field token can therefore break for these visitors. For details, see :ref:`Clicks from visitors Mautic doesn't track<clicks from visitors Mautic doesn't track>`.
    * If the Contact has no Owner, or the Owner field is empty, Mautic replaces the token with an empty string. This can produce a malformed URL, such as ``https://blog.example.com/author//``. Account for missing Owner values when you build link URLs with Owner field tokens.
+
+   .. vale on
 
 Contact replies
 ===============
