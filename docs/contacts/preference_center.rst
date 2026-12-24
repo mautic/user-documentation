@@ -111,7 +111,7 @@ Contact's tracking choice
 
 .. vale on
 
-Contacts can stop Mautic from recording when they open your Emails.
+Contacts can stop Mautic from recording what they do, such as opening your Emails, clicking links, and downloading Assets.
 
 .. vale off
 
@@ -119,13 +119,16 @@ Below the Segments and Categories, the Preference Center shows **Record when I o
 
 .. vale on
 
-The choice only covers Email opens. Mautic still records other activity, such as link clicks and Landing Page visits, for Contacts who select **No**.
+When a Contact selects **No**, Mautic records none of their activity on their profile. This includes activity from a link in an Email or a Text Message that identifies the Contact. Links and Assets still work for the Contact as usual.
 
 The choice works as follows:
 
 * The choice starts on **Yes**, so Mautic records a Contact's Email opens as usual until they select **No**.
 * When a Contact selects **No** and saves their preferences, Mautic stops recording their Email opens. The Email still displays normally, but Mautic doesn't mark it as read or add the open to the Contact's history. Mautic also doesn't store the Contact's IP address or device, or trigger the **Opens Email** Campaign decision.
-* The Contact can return to the Preference Center and select **Yes** at any time to resume Email open tracking.
+* The Contact can still click tracked links, visit Landing Pages, and download Assets. Mautic doesn't add the click, visit, or download to the Contact's history. Mautic doesn't store the Contact's IP address or device, change their fields or Tags, or add them to a Company. The activity doesn't trigger Points, Campaign decisions, or Webhooks.
+* The click or download still adds to the total count of the link or the Asset. It doesn't add to the unique count, because Mautic doesn't link it to the Contact. See :ref:`Asset download counts<asset download counts>`.
+* Mautic doesn't add the Contact's data to the URL of a tracked link. Contact field tokens in the URL resolve to their default value, or to nothing when the token has no default. See :ref:`Tokens in link URLs`.
+* The Contact can return to the Preference Center and select **Yes** at any time to resume tracking.
 * When two Contacts merge, the merged Contact keeps **No** if either Contact selected it. See :ref:`Merge two Contacts`.
 
 A Contact's current choice is **Yes** until they select **No**. When the Contact saves their preferences, Mautic saves the choice only if it differs from the current choice. Saving preferences without changing the choice doesn't record a choice the Contact never made.
@@ -167,7 +170,7 @@ You can use :ref:`Preference Center Landing Page tokens` to insert the different
 
 See the :ref:`Variables<preference center landing page tokens>` documentation for a full list of tokens available for use with a Preference Center.
 
-To let Contacts turn Email open tracking on or off from a Preference Center Landing Page, add the ``{trackingpreference}`` token. In the Builder, the token shows as **Tracking choice**. If the Landing Page doesn't include this token, it doesn't show the choice, and saving preferences there keeps the Contact's existing choice. See :ref:`Contact's tracking choice` for how the choice works.
+To let Contacts turn tracking on or off from a Preference Center Landing Page, add the ``{trackingpreference}`` token. In the Builder, the token shows as **Tracking choice**. If the Landing Page doesn't include this token, it doesn't show the choice, and saving preferences there keeps the Contact's existing choice. See :ref:`Contact's tracking choice` for how the choice works.
 
 In addition, add a **Save preferences** button if you wish to save the preferences, otherwise the Contact can't save their preferences:
 
