@@ -78,10 +78,6 @@ See :doc:`managing custom fields </contacts/custom_fields>` for more information
      - ``{contactfield=fax}``
    * - First Name
      - ``{contactfield=firstname}``
-   * - Foursquare
-     - ``{contactfield=foursquare}``
-   * - Google+
-     - ``{contactfield=googleplus}``
    * - Instagram
      - ``{contactfield=instagram}``
    * - IP Address
@@ -96,16 +92,18 @@ See :doc:`managing custom fields </contacts/custom_fields>` for more information
      - ``{contactfield=phone}``
    * - Position
      - ``{contactfield=position}``
-   * - Skype
-     - ``{contactfield=skype}``
    * - State
      - ``{contactfield=state}``
-   * - Twitter
-     - ``{contactfield=twitter}``
+   * - TikTok
+     - ``{contactfield=tiktok}``
    * - Title
      - ``{contactfield=title}``
    * - Website
      - ``{contactfield=website}``
+   * - X
+     - ``{contactfield=twitter}``
+   * - YouTube
+     - ``{contactfield=youtube}``
    * - Zip Code
      - ``{contactfield=zipcode}``
   
@@ -394,10 +392,6 @@ Alphabetical list
      - ``{contactfield=companyfax}`` 
    * - First Name
      - ``{contactfield=firstname}``
-   * - Foursquare
-     - ``{contactfield=foursquare}``
-   * - Google+
-     - ``{contactfield=googleplus}``
    * - Instagram
      - ``{contactfield=instagram}``
    * - IP Address
@@ -432,16 +426,12 @@ Alphabetical list
      - ``{segmentlist}`` 
    * - Signature
      - ``{signature}`` 
-   * - Skype
-     - ``{contactfield=skype}``
    * - State
      - ``{contactfield=state}``
    * - State (Company)
      - ``{contactfield=companystate}``
    * - Subject
      - ``{subject}`` 
-   * - Twitter
-     - ``{contactfield=twitter}``
    * - Preference Center Tracking Choice
      - ``{trackingpreference}``
    * - Preferred Channel (Preference Center)
@@ -452,6 +442,8 @@ Alphabetical list
      - ``{sharebuttons}``
    * - Success Message
      - ``{successmessage}`` 
+   * - TikTok
+     - ``{contactfield=tiktok}``
    * - Title
      - ``{contactfield=title}``
    * - Title (Landing Page)
@@ -468,6 +460,10 @@ Alphabetical list
      - ``{webview_text}`` 
    * - Web View URL
      - ``{{webview_url}`` 
+   * - X
+     - ``{contactfield=twitter}``
+   * - YouTube
+     - ``{contactfield=youtube}``
    * - Zip Code
      - ``{contactfield=zipcode}``
    * - Zip Code (Company)
