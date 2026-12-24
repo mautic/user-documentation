@@ -134,7 +134,7 @@ Exporting Contact lists
 
 .. vale on
 
-Mautic supports exporting Contact lists in CSV and Excel formats.
+Mautic supports exporting Contact lists in CSV and Excel formats. To export a Contact list, click **Data** at the top of the Contacts table, then select one of these options:
 
 * **Export to CSV** - Sends a downloadable link containing the CSV file of the Contact list to the Email address on your Mautic User profile.
 
@@ -241,14 +241,14 @@ Find and Replace for all Contacts
 
 To update every Contact that matches a specific Find and Replace value, you don't need to select any checkboxes. In the Contacts list table:
 
-#. Click the gear icon at the top of the table to open **Options**.
+#. Click **Data** at the top of the table.
 #. Select **Find and Replace**.
 #. Choose the **Contact field** to update. Search or scroll to find it in the list.
 #. Enter the value to find in **Find value**.
 #. Enter the new value in **Replace with**.
 
 .. image:: images/contacts_find_and_replace_list_view.png
-   :alt: Contacts list view with the gear icon menu open, showing the Find and Replace option
+   :alt: Contacts list with the Data menu open and the Find and Replace option highlighted
 
 Case sensitivity and Role permission requirements are the same as for selected Contacts.
 
