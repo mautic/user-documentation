@@ -704,7 +704,7 @@ Owner field tokens resolve to the field value of the Contact's assigned Owner, w
 .. note::
 
    * Mautic resolves link URL tokens when the Contact clicks the link, so this only applies to tracked links. If you turn off tracking for a link, Mautic doesn't resolve the tokens in its URL.
-   * Mautic doesn't add the Contact's details to link URLs when the click comes from a visitor who sends a Do Not Track or Global Privacy Control signal, because that would send their details to another site. Instead, Mautic replaces each Contact field token with its default value, or with an empty string if the token has no default, and leaves Owner field tokens in the URL as written. For example, ``{contactfield=firstname|there}`` becomes ``there``. A link that relies on an Owner field token can therefore break for these visitors. For details, see :ref:`Clicks from visitors Mautic doesn't track<clicks from visitors Mautic doesn't track>`.
+   * Mautic doesn't add the Contact's details to link URLs when the click comes from a visitor who opts out of tracking with a browser privacy signal, because that would send their details to another site. Instead, Mautic replaces each Contact field token with its default value, or with an empty string if the token has no default, and leaves Owner field tokens in the URL as written. For example, ``{contactfield=firstname|there}`` becomes ``there``. A link that relies on an Owner field token can therefore break for these visitors. For details, see :ref:`Clicks from visitors Mautic doesn't track<clicks from visitors Mautic doesn't track>`.
    * If the Contact has no Owner, or the Owner field is empty, Mautic replaces the token with an empty string. This can produce a malformed URL, such as ``https://blog.example.com/author//``. Account for missing Owner values when you build link URLs with Owner field tokens.
 
 Contact replies
@@ -918,15 +918,19 @@ For example:
 Clicks from visitors Mautic doesn't track
 *****************************************
 
+.. vale off
+
 Mautic counts clicks through tracked links in Emails and Text Messages from visitors who send a Do Not Track or Global Privacy Control signal, even though it doesn't track those visitors. These clicks add to the link's **Clicks** count, but not to **Unique Clicks**, because Mautic can't tell whether the visitor clicked the link before. Mautic redirects the visitor to the link's URL as usual, but to respect their privacy it doesn't:
+
+.. vale on
 
 * Record the click for a Contact or in the Contact's activity history
 * Store an IP address or set tracking cookies such as ``mtc_id`` and ``mautic_device_id``
 * Replace Contact field tokens in the link's URL with the Contact's details. A Contact field token uses its default value instead, or an empty string if it has no default. Owner field tokens stay in the URL as written.
 
-Mautic only counts these clicks when the link still carries the tracking information it added when it sent the message. If that information is damaged, for example because someone copied only part of the link, Mautic redirects the visitor without counting the click. If the information is missing entirely, Mautic also doesn't count the click, and it leaves the link's Contact field tokens in the URL as written instead of replacing them with their default values.
+Mautic only counts these clicks when the link still carries the tracking information it added when it sent the message. If that information is incomplete or invalid, for example because someone copied only part of the link, Mautic redirects the visitor without counting the click. If the information is missing entirely, Mautic also doesn't count the click, and it leaves the link's Contact field tokens in the URL as written instead of replacing them with their default values.
 
-Mautic doesn't count clicks from bots, from IP addresses excluded from tracking, or from ``HTTP HEAD``, prefetch, and prerender requests, because these requests don't come from a person opening the link. It also doesn't count a click from a User who is logged in to Mautic, so testing your own links doesn't change the counts. For details, see :ref:`Automatic tracking filtering<automatic tracking filtering>`.
+Mautic doesn't count clicks from bots, from IP addresses excluded from tracking, or from ``HTTP HEAD``, prefetch, and prerender requests, because these requests don't come from a person opening the link. It also doesn't count a click from a browser where a User has logged in to Mautic, so testing your own links doesn't change the counts. For details, see :ref:`Automatic tracking filtering<automatic tracking filtering>`.
 
 Link click counts are aggregate analytics. If you set **Record aggregate analytics** to **No** in the :ref:`Mautic tracking settings`, Mautic stops adding to the **Clicks** and **Unique Clicks** counts for every click, including clicks from tracked Contacts. Mautic still records clicks from tracked Contacts on the Contact and in the Contact's activity history.
 
