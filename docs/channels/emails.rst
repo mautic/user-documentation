@@ -1035,6 +1035,8 @@ To fetch and process the messages, run the following command:
 
 Note that it's best to create an Email address specifically for this purpose, as Mautic reads each message it finds in the given folder.
 
+Mautic saves each bounce it finds on the Contact's stats for that Email. It marks the Contact as Do Not Contact after a permanent bounce, such as an unknown recipient, or after five bounces of the same Email. A temporary bounce, such as a full mailbox or a delayed delivery, doesn't stop Mautic from sending Emails to the Contact.
+
 If sending mail through GMail, the Return Path of the Email is automatically rewritten as the GMail address. It's best to use a sending method other than GMail, although Mautic can monitor a GMail account for bounces.
 
 If you select an Unsubscribe folder, Mautic also appends the Email as part of the "List-Unsubscribe" header. It then parses messages it finds in that folder and automatically unsubscribe the Contact.
