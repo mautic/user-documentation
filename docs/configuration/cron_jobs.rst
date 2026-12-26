@@ -109,14 +109,26 @@ The ``mautic:campaigns:resume-stuck`` command performs the following actions:
 * Skips pending scheduled Events
 * Excludes decision Events because decision Events require Contact interaction
 
+Unlock Events of a stopped run
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``mautic:campaigns:trigger`` command locks scheduled Events while it executes them. If the process stops before it finishes, for example because the server kills it, the Events stay locked and later runs skip them. To unlock these Events so that the next ``mautic:campaigns:trigger`` run executes them, run ``mautic:campaigns:resume-stuck`` with the ``--unlock-scheduled`` option. Without the option, the command leaves locked Events locked.
+
+.. warning::
+
+   Use ``--unlock-scheduled`` only while no ``mautic:campaigns:trigger`` run for the Campaign is in progress. A running process locks its Events the same way, and the command can't tell it apart from a stopped one. If you unlock the Events of a running process, Contacts might receive the same action twice. As an extra safeguard, the command keeps Events locked that were due less than an hour ago.
+
+   The next ``mautic:campaigns:trigger`` run executes the unlocked Events from the start, including for Contacts that the stopped run already reached. For example, those Contacts might receive the same Email twice. Run the command with ``--unlock-scheduled --dry-run`` first to see how many locked Events it finds.
+
 Command parameters
 ~~~~~~~~~~~~~~~~~~
 
 * ``<campaign-id>`` - **required**: the ID of the Campaign to process.
-* ``--dry-run``: finds stuck Contacts and next Events without actual execution. Useful for previewing command results.
+* ``--dry-run``: finds stuck Contacts and next Events without actual execution. With ``--unlock-scheduled``, counts locked scheduled Events without unlocking them. Useful for previewing command results.
 * ``--batch-limit=X`` or ``-l X``: sets the batch size of Contacts to process per round. Defaults to 100.
 * ``--min-contact-id=X``: processes only Contacts with ID greater than or equal to this value.
 * ``--max-contact-id=X``: processes only Contacts with ID less than or equal to this value.
+* ``--unlock-scheduled``: unlocks scheduled Events that a stopped ``mautic:campaigns:trigger`` run left locked. Use it only while no ``mautic:campaigns:trigger`` run for the Campaign is in progress.
 
 **Example usage:**
 
@@ -130,6 +142,9 @@ Command parameters
 
     # Process a specific range of contacts
     php /path/to/mautic/bin/console mautic:campaigns:resume-stuck 5 --min-contact-id=1000 --max-contact-id=2000
+
+    # Count the locked events of a stopped run without unlocking them
+    php /path/to/mautic/bin/console mautic:campaigns:resume-stuck 5 --unlock-scheduled --dry-run
 
 .. note::
 
