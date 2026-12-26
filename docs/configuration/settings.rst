@@ -184,7 +184,7 @@ Campaign settings
   :width: 600
   :alt: Screenshot showing Campaign Settings Configuration in Mautic
 
-* **Wait time before retrying a failed action** - If for any reason a Campaign action doesn't execute, this is the length of time Mautic waits before trying again.
+* **Wait time before retrying a failed action** - If a Campaign action doesn't execute, this is the length of time Mautic waits before trying again. Mautic also waits this long before it evaluates a condition again for a Contact when an error stops the evaluation.
 
 * **Use date range for all views** - When viewing a Campaign, the date range of actions, conditions, decisions, and Contacts displayed in the tabs, Mautic uses this date range by default.
 
