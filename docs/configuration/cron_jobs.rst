@@ -333,7 +333,8 @@ The send cursor only applies to runs of the command that use ``--batch`` and don
 Some Contacts that still need the Email have a lower ID than the cursor. These include Contacts added to the Segment later and Contacts whose send failed. Mautic reaches them when it reads the Segment again from the lowest Contact ID. For each cursor, Mautic does this:
 
 * once per interval, every 300 seconds by default
-* on the next run after a run reaches the end of the Segment
+* on the next run after a run that started at the cursor reaches the end of the Segment
+* two runs later, if the run that reached the end started from the lowest Contact ID. The run in between only looks for Contacts with a higher ID than the cursor.
 * in the same run, if the Email has a deactivation date and the run reaches the end of the Segment
 * on every run within one interval of the Email's deactivation date
 
