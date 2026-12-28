@@ -996,7 +996,7 @@ For example:
 
     <a href="{forward_url}">Send this Email to a colleague</a>
 
-Only Emails that contain one of these tokens have a copy, so Contacts can't forward a copy of any other Email.
+Only Emails that contain one of these tokens have a copy, so Contacts can't forward a copy of any other Email. A token in Dynamic Content counts only when the Email also contains that Dynamic Content's own token, such as ``{dynamiccontent="Dynamic Content 1"}``. Every variant of that Dynamic Content counts. If only the Contacts who match one variant get the link, the copy still opens for whoever they forward it to.
 
 .. warning::
 
@@ -1019,7 +1019,7 @@ The copy opens in a browser, and its link is the same for every recipient of the
 
 Search engines don't index the copy. Mautic builds it from the Email's current content, so a copy opened after you edit the Email shows your edits.
 
-To withdraw the copy, remove the ``{forward_text}`` and ``{forward_url}`` tokens from the Email, or set **Active** to **No** in the Email's settings. The copy's link then shows a not-found error.
+To withdraw the copy, remove the ``{forward_text}`` and ``{forward_url}`` tokens from the Email and its Dynamic Content, or set **Active** to **No** in the Email's settings. The copy's link then shows a not-found error.
 
 Bounce management
 *****************
