@@ -337,6 +337,8 @@ Some Contacts that still need the Email have a lower ID than the cursor. These i
 * in the same run, if the Email has a deactivation date and the run reaches the end of the Segment
 * on every run within one interval of the Email's deactivation date
 
+Sometimes a read from the lowest Contact ID finds no Contacts to send to. After that, reaching the end of the Segment doesn't start another read from the lowest Contact ID. Runs only look for Contacts with a higher ID than the cursor until the next interval starts or Mautic sends the Email to a Contact. Within one interval of the deactivation date, every run still reads from the lowest Contact ID.
+
 To change the interval, set it in seconds in your ``config/local.php`` file:
 
 .. code-block:: php
