@@ -112,7 +112,11 @@ Instead of uploading a file from your computer, you can either provide a link to
 
 You can enable optional remote URL validation by adding ``'validate_remote_domains' => true`` to the ``config/local.php`` file.
 
-When you enable this validation, Mautic only allows domains listed in **Configuration > System Settings > Miscellaneous Settings > Allowed remote domains**. The validation also considers the domain of your Mautic instance valid.
+When you enable this validation, Mautic only allows domains listed in **Configuration > System Settings > Miscellaneous Settings > Allowed remote domains**. The validation also considers the domain of your Mautic instance valid. Mautic rejects a URL on any other domain before it sends a request to that domain.
+
+The list also applies to redirects. If the remote URL redirects to another domain - for example, to a content delivery network that hosts the file - add both domains to the list. Otherwise, Mautic doesn't follow the redirect and shows an error that names the domain that isn't allowed. For a saved Asset, Mautic doesn't request file details such as the size from a domain that's no longer in the list.
+
+Whether or not you enable this validation, Mautic requests remote files and follows redirects only for URLs that start with ``http://`` or ``https://``.
 
 .. vale off
 
