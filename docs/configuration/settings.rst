@@ -336,11 +336,13 @@ This works for any API transport that needs only one credential, not only SendGr
 
 When you reopen the Email settings, **User** is empty, **Password** shows the key masked, and the current DSN shows ``sendgrid+api://SECRET@default``. A configuration saved earlier with the key in **User** shows the same way. Opening the settings doesn't change the saved configuration, so you don't need to regenerate or reconfigure existing configurations. To replace the key, enter the new key in **Password** and save.
 
+If you change **Scheme**, **Host**, or **Port**, enter the credentials again before you save. Mautic doesn't reuse the saved, masked credentials for a different transport or server, and shows 'The mail transport or server changed. Enter fresh credentials.' until you do.
+
 .. note::
 
    For compatibility with earlier configurations, Mautic also accepts a single API key in **User** and saves the same DSN. For new configurations, enter the key in **Password**.
 
-SMTP transports, and API transports that need two credentials, such as ``ses+api``, need both **User** and **Password**.
+Entering only **Password** doesn't work for SMTP transports, including a provider's SMTP schemes such as ``sendgrid`` and ``sendgrid+smtp``. Enter SMTP credentials in the fields their DSN uses. For example, ``sendgrid://KEY@default`` takes the key in **User**. API transports that need two credentials, such as ``ses+api``, need both **User** and **Password**.
 
 .. warning::
   It's a nice perk that Mautic can use any transport provided by Symfony Mailer. However, be aware that such transports from Symfony **don't support batch sending, even via API**. They only send one Email per request, as opposed to a thousand Emails per request as is the case with some Mautic transports, which can make them slow at scale. They also **don't support transport callback handling used for bounce management**. If you plan to send larger volumes of Emails or need to use features which require callback handling, please consider using Email transports built specifically for such use. These Plugins are available in the :doc:`Mautic Marketplace </marketplace/marketplace>`.
