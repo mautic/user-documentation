@@ -157,6 +157,8 @@ Mautic counts downloads from visitors who send a Do Not Track or Global Privacy 
 
 The same applies when an Asset's **Track downloads** option is **No**. Mautic counts each download of that Asset in **Total downloads** only, and doesn't link it to a Contact.
 
+The same also applies to downloads from a Contact who turned off tracking in the Preference Center, even when a link in an Email identifies them. See :ref:`Contact's tracking choice`.
+
 Mautic doesn't count downloads from bots, from IP addresses excluded from tracking, or from ``HTTP HEAD``, prefetch, and prerender requests, because these requests don't come from a person downloading the file. For details, see :ref:`Automatic tracking filtering<automatic tracking filtering>`.
 
 .. vale on
