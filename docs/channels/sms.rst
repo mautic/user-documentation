@@ -4,7 +4,7 @@ SMS Text Messages
 With the SMS Channel it's possible to send text messages from Campaigns in Mautic.
 
 .. note::
-    To use this Channel you must first set up an SMS transport, such as :doc:`/plugins/twilio`.
+    To use this Channel you must first set up an SMS transport, such as :doc:`/plugins/twilio` or :doc:`/plugins/farazsms`.
 
 .. vale off
 
