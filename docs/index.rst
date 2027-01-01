@@ -175,6 +175,7 @@ There are different types of documentation available to help you navigate your w
    plugins/amazon
    plugins/clearbit
    plugins/connectwise
+   plugins/farazsms
    plugins/fullcontact
    plugins/hubspot
    plugins/icontact
